@@ -627,7 +627,7 @@ fn render_fists_form(slug: &str, view: &fists::View) -> String {
     let exhausted = exhausted_keal_means(card, slug);
     for (place, km) in card.keal_means.iter().enumerate() {
         let idx = place as u8 + 1;
-        let genetics_str = km.genetics.join("-");
+        let genetics_str = km.adaptations.join("-");
         if exhausted[place] {
             // Disabled: all checkboxes used up
             h.push_str(&format!(
@@ -1035,7 +1035,7 @@ fn render_fists_result() -> String {
         let atk_card = atk_card.unwrap();
         let def_card = def_card.unwrap();
 
-        // Get keal means genetics
+        // Get keal means adaptations
         let atk_km_idx = (atk.keal_idx as usize).saturating_sub(1);
         let def_km_idx = (def.keal_idx as usize).saturating_sub(1);
 
@@ -1050,14 +1050,14 @@ fn render_fists_result() -> String {
         let atk_km = atk_km.unwrap();
         let def_km = def_km.unwrap();
 
-        // Parse genetics into Archetypes
+        // Parse adaptations into Archetypes
         let atk_types: Vec<typing::Archetype> = atk_km
-            .genetics
+            .adaptations
             .iter()
             .filter_map(|g| typing::parse_archetype(g))
             .collect();
         let def_types: Vec<typing::Archetype> = def_km
-            .genetics
+            .adaptations
             .iter()
             .filter_map(|g| typing::parse_archetype(g))
             .collect();
@@ -1137,8 +1137,8 @@ fn render_final_blows_result() -> String {
     let result = typing::type_matchup(&[], &[], atk_motive, def_motive);
 
     // What the two archetypal genes and the motives add to the attacker's roll
-    let atk_genetic = atk_card.genetic_disposition.and_then(|g| typing::parse_archetype(g));
-    let def_genetic = def_card.genetic_disposition.and_then(|g| typing::parse_archetype(g));
+    let atk_genetic = atk_card.core_adaptation.and_then(|g| typing::parse_archetype(g));
+    let def_genetic = def_card.core_adaptation.and_then(|g| typing::parse_archetype(g));
     let from_cards = typing::final_blow_modifier(atk_genetic, def_genetic, atk_motive, def_motive);
 
     // Affinity is a bonus to every roll made for a card, these too.
@@ -1158,7 +1158,7 @@ fn render_final_blows_result() -> String {
     } else {
         h.push_str(r#"<p class="text-sm text-slate-400">No motivation</p>"#);
     }
-    if let Some(gd) = atk_card.genetic_disposition {
+    if let Some(gd) = atk_card.core_adaptation {
         h.push_str(&format!(r#"<p class="text-xs">Disposition: {}</p>"#, gd));
     }
     let rolls = die_for(atk_card, CombatRole::Attacking);
@@ -1176,7 +1176,7 @@ fn render_final_blows_result() -> String {
     } else {
         h.push_str(r#"<p class="text-sm text-slate-400">No motivation</p>"#);
     }
-    if let Some(gd) = def_card.genetic_disposition {
+    if let Some(gd) = def_card.core_adaptation {
         h.push_str(&format!(r#"<p class="text-xs">Disposition: {}</p>"#, gd));
     }
     let rolls = die_for(def_card, CombatRole::Defending);
@@ -1261,7 +1261,7 @@ fn affinity_note(who: &str, bonus: i32, card: &crate::catalog::Card) -> String {
         r#"<p class="text-xs text-amber-600 mt-1" data-affinity="{}">+{} from affinity ({})</p>"#,
         who,
         bonus,
-        card.genetic_disposition.unwrap_or_default()
+        card.core_adaptation.unwrap_or_default()
     )
 }
 
@@ -1270,14 +1270,14 @@ fn affinity_note(who: &str, bonus: i32, card: &crate::catalog::Card) -> String {
 /// ("Brutal vs Angelic = +3, +10 motives interact"). Nothing when the cards
 /// have neither.
 fn final_blow_breakdown(atk_card: &crate::catalog::Card, def_card: &crate::catalog::Card) -> Option<String> {
-    let gene = |card: &crate::catalog::Card| card.genetic_disposition.and_then(typing::parse_archetype);
+    let gene = |card: &crate::catalog::Card| card.core_adaptation.and_then(typing::parse_archetype);
     let motive = |card: &crate::catalog::Card| card.motivation.and_then(typing::parse_motive);
     let mut parts: Vec<String> = Vec::new();
     if let (Some(atk), Some(def)) = (gene(atk_card), gene(def_card)) {
         parts.push(format!(
             "{} vs {} = {}",
-            atk_card.genetic_disposition.unwrap_or("?"),
-            def_card.genetic_disposition.unwrap_or("?"),
+            atk_card.core_adaptation.unwrap_or("?"),
+            def_card.core_adaptation.unwrap_or("?"),
             signed(typing::final_blow_modifier(Some(atk), Some(def), None, None))
         ));
     }
@@ -1343,7 +1343,7 @@ fn build_result_html(
     ));
     h.push_str(&format!(
         r#"<p class="text-xs">Adaptations: {}</p>"#,
-        atk_km.genetics.join(", ")
+        atk_km.adaptations.join(", ")
     ));
     let rolls = die_for(atk_card, CombatRole::Attacking);
     if !rolls.is_empty() {
@@ -1364,7 +1364,7 @@ fn build_result_html(
     ));
     h.push_str(&format!(
         r#"<p class="text-xs">Adaptations: {}</p>"#,
-        def_km.genetics.join(", ")
+        def_km.adaptations.join(", ")
     ));
     let rolls = die_for(def_card, CombatRole::Defending);
     if !rolls.is_empty() {
@@ -1405,8 +1405,8 @@ fn build_result_html(
     let atk_exhausted = all_keal_means_exhausted(atk_slug);
     let def_exhausted = all_keal_means_exhausted(def_slug);
     if atk_exhausted || def_exhausted {
-        let atk_genetic = atk_card.genetic_disposition.and_then(|g| typing::parse_archetype(g));
-        let def_genetic = def_card.genetic_disposition.and_then(|g| typing::parse_archetype(g));
+        let atk_genetic = atk_card.core_adaptation.and_then(|g| typing::parse_archetype(g));
+        let def_genetic = def_card.core_adaptation.and_then(|g| typing::parse_archetype(g));
         let atk_motive = atk_card.motivation.and_then(|m| typing::parse_motive(m));
         let def_motive = def_card.motivation.and_then(|m| typing::parse_motive(m));
         let from_cards = typing::final_blow_modifier(atk_genetic, def_genetic, atk_motive, def_motive);
@@ -2373,7 +2373,7 @@ mod tests {
     const LILIEL: &str = "liliel_healing_fairy";
 
     fn archetype_of(slug: &str) -> &'static str {
-        find_card(slug).unwrap().genetic_disposition.unwrap()
+        find_card(slug).unwrap().core_adaptation.unwrap()
     }
 
     /// An archetype that is neither Brox's nor Liliel's.
@@ -2557,8 +2557,8 @@ mod tests {
     fn final_blow_of(attacker: &str, defender: &str) -> i32 {
         let (attacker, defender) = (find_card(attacker).unwrap(), find_card(defender).unwrap());
         typing::final_blow_modifier(
-            attacker.genetic_disposition.and_then(typing::parse_archetype),
-            defender.genetic_disposition.and_then(typing::parse_archetype),
+            attacker.core_adaptation.and_then(typing::parse_archetype),
+            defender.core_adaptation.and_then(typing::parse_archetype),
             attacker.motivation.and_then(typing::parse_motive),
             defender.motivation.and_then(typing::parse_motive),
         )
@@ -2587,8 +2587,8 @@ mod tests {
 
         // The genes' matchup is the chart's, not twice it, and is said so.
         let genes = typing::final_blow_modifier(
-            liliel.genetic_disposition.and_then(typing::parse_archetype),
-            find_card("brox_the_defiant").unwrap().genetic_disposition.and_then(typing::parse_archetype),
+            liliel.core_adaptation.and_then(typing::parse_archetype),
+            find_card("brox_the_defiant").unwrap().core_adaptation.and_then(typing::parse_archetype),
             None,
             None,
         );

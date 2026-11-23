@@ -14,7 +14,7 @@
 #[derive(Debug, Clone)]
 pub struct KealMeans {
     pub name: &'static str,
-    pub genetics: &'static [&'static str],
+    pub adaptations: &'static [&'static str],
     pub count: u8,
 }
 
@@ -36,7 +36,7 @@ pub struct Card {
     /// Where the binder's grid cuts the art from: top, center or bottom.
     pub thumbnail: &'static str,
     pub tags: &'static str,
-    pub genetic_disposition: Option<&'static str>,
+    pub core_adaptation: Option<&'static str>,
     pub motivation: Option<&'static str>,
     pub habitat: Option<&'static str>,
     /// The card's address as written, e.g. `/timebattle/`.
@@ -47,11 +47,11 @@ pub struct Card {
 
     // What a card page shows (game::card_panel). The game logic reads none of
     // these.
-    pub variation: Option<&'static str>,
+    pub card_variation: Option<&'static str>,
     /// Movement as written. May be text, for a card that moves some other way
     /// than by a number of spaces.
-    pub movement_text: Option<&'static str>,
-    pub play_style: Option<&'static str>,
+    pub movement_range_text: Option<&'static str>,
+    pub game_effects: Option<&'static str>,
     pub atk_die: Option<&'static str>,
     pub def_die: Option<&'static str>,
     pub criteria: Option<&'static str>,
@@ -60,7 +60,7 @@ pub struct Card {
     pub activation: Option<&'static str>,
     pub detection: Option<&'static str>,
     pub scarcity: Option<&'static str>,
-    pub description: Option<&'static str>,
+    pub history: Option<&'static str>,
     pub promotion: Option<&'static str>,
     pub promotion_conditions: Option<&'static str>,
 
@@ -68,13 +68,13 @@ pub struct Card {
     pub injury_tolerance: u8,
     pub keal_means: &'static [KealMeans],
     /// Movement in spaces; 0 if the card's movement is text.
-    pub movement: u8,
+    pub movement_range: u8,
     pub die: &'static str,
-    pub brawl_sequence: &'static str,
+    pub brawl_power: &'static str,
     /// Species cards only: what the player's stack must come to for the
     /// species to be under their control (`game::control`). More than a
     /// stack can come to is a species that cannot be tamed.
-    pub tamability: Option<u32>,
+    pub tameability: Option<u32>,
     /// How many days of play bring the card to its full loyalty, where the
     /// card names its own (`game::control`). No page shows it.
     pub loyalty_days: Option<u32>,

@@ -89,7 +89,7 @@ pub fn loyalty_points(days: u32, full: u32) -> u8 {
 /// Whether `declared`, the archetype a player declared an affinity for, is
 /// this card's own.
 fn is_own(card: &Card, declared: Option<&str>) -> bool {
-    declared.is_some() && declared == card.genetic_disposition
+    declared.is_some() && declared == card.core_adaptation
 }
 
 /// The bonus to every roll made for `card` in a fight, its player having
@@ -119,7 +119,7 @@ pub fn stack(card: &Card, key: &str) -> Stack {
 /// Where the copy of this card kept under `key` stands with its player.
 /// None for a card that is not a species with a tameability.
 pub fn of(card: &Card, key: &str) -> Option<Control> {
-    let tameability = card.tamability.filter(|_| card.layout == "Species")?;
+    let tameability = card.tameability.filter(|_| card.layout == "Species")?;
     let stack = stack(card, key);
     let standing = match tameability {
         0 => Standing::Free,
@@ -153,7 +153,7 @@ mod tests {
     fn species(tameability: u32) -> &'static Card {
         CARDS
             .iter()
-            .find(|card| card.layout == "Species" && card.tamability == Some(tameability))
+            .find(|card| card.layout == "Species" && card.tameability == Some(tameability))
             .unwrap_or_else(|| panic!("no species of tameability {}", tameability))
     }
 
@@ -196,7 +196,7 @@ mod tests {
         reset();
         let card = species(5);
         // Its own archetype declared: three.
-        player_doc::declare_affinity(card.genetic_disposition.unwrap(), "2026-11-21").unwrap();
+        player_doc::declare_affinity(card.core_adaptation.unwrap(), "2026-11-21").unwrap();
         assert_eq!(of(card, card.slug).unwrap().stack, Stack { affinity: 3, effects: 0, loyalty: 0 });
         assert_eq!(of(card, card.slug).unwrap().standing, Standing::Rogue);
         // A card in play adds one.
@@ -219,15 +219,15 @@ mod tests {
     fn a_soul_of_the_declared_archetype_has_three_on_every_roll() {
         assert_eq!(AFFINITY_ROLL_BONUS, 3);
         // A character as much as a species.
-        for card in CARDS.iter().filter(|card| card.genetic_disposition.is_some()) {
-            let own = card.genetic_disposition.unwrap();
+        for card in CARDS.iter().filter(|card| card.core_adaptation.is_some()) {
+            let own = card.core_adaptation.unwrap();
             let other = player_doc::valid_archetypes().iter().find(|a| **a != own).unwrap();
             assert_eq!(roll_bonus(card, Some(own)), 3, "{}", card.slug);
             assert_eq!(roll_bonus(card, Some(other)), 0, "{}", card.slug);
             assert_eq!(roll_bonus(card, None), 0, "{}", card.slug);
         }
         // A card of no archetype has none, whatever is declared, or nothing.
-        let plain = CARDS.iter().find(|card| card.genetic_disposition.is_none()).unwrap();
+        let plain = CARDS.iter().find(|card| card.core_adaptation.is_none()).unwrap();
         assert_eq!(roll_bonus(plain, Some("Brutal")), 0);
         assert_eq!(roll_bonus(plain, None), 0);
     }
@@ -236,7 +236,7 @@ mod tests {
     fn another_archetype_declared_adds_nothing() {
         reset();
         let card = species(5);
-        let other = player_doc::valid_archetypes().iter().find(|a| Some(**a) != card.genetic_disposition).unwrap();
+        let other = player_doc::valid_archetypes().iter().find(|a| Some(**a) != card.core_adaptation).unwrap();
         player_doc::declare_affinity(other, "2026-11-21").unwrap();
         assert_eq!(of(card, card.slug).unwrap().stack.affinity, 0);
         reset();
@@ -266,7 +266,7 @@ mod tests {
     fn new_game_clears_affinity_and_card_effects_and_keeps_loyalty() {
         reset();
         let card = species(5);
-        player_doc::declare_affinity(card.genetic_disposition.unwrap(), "2026-11-21").unwrap();
+        player_doc::declare_affinity(card.core_adaptation.unwrap(), "2026-11-21").unwrap();
         adjust_effects(card, card.slug, 2);
         for day in 1..=6 {
             player_doc::increment_loyalty(card.slug, &format!("2026-11-{:02}", day)).unwrap();
@@ -284,9 +284,9 @@ mod tests {
         reset();
         assert_eq!(of(species(0), species(0).slug).unwrap().standing, Standing::Free);
         let mut beyond = species(5).clone();
-        beyond.tamability = Some(STACK_MAX + 1);
+        beyond.tameability = Some(STACK_MAX + 1);
         // Everything a player can bring: still rogue.
-        player_doc::declare_affinity(beyond.genetic_disposition.unwrap(), "2026-11-21").unwrap();
+        player_doc::declare_affinity(beyond.core_adaptation.unwrap(), "2026-11-21").unwrap();
         player_doc::set_effects(beyond.slug, CARD_EFFECTS_MAX);
         for day in 1..=28 {
             player_doc::increment_loyalty(beyond.slug, &format!("2026-10-{:02}", day)).unwrap();
@@ -295,7 +295,7 @@ mod tests {
         assert_eq!(control.stack.total(), STACK_MAX);
         assert_eq!(control.standing, Standing::Untameable);
         // The hardest there can be is met by all of it.
-        beyond.tamability = Some(STACK_MAX);
+        beyond.tameability = Some(STACK_MAX);
         assert_eq!(of(&beyond, beyond.slug).unwrap().standing, Standing::Held);
         reset();
     }

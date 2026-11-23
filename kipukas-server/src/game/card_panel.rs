@@ -77,9 +77,9 @@ impl Field {
     pub fn text(self, card: &Card) -> Option<String> {
         let own = |value: Option<&'static str>| value.map(str::to_string);
         match self {
-            Field::Variation => own(card.variation),
-            Field::Movement => own(card.movement_text),
-            Field::PlayStyle => own(card.play_style),
+            Field::Variation => own(card.card_variation),
+            Field::Movement => own(card.movement_range_text),
+            Field::PlayStyle => own(card.game_effects),
             Field::DieRolls => {
                 if !card.die.is_empty() {
                     Some(format!("Always Rolls: {}", card.die))
@@ -95,14 +95,14 @@ impl Field {
             }
             Field::Combat => None,
             Field::BrawlPower => {
-                if card.brawl_sequence.is_empty() {
+                if card.brawl_power.is_empty() {
                     None
                 } else {
-                    Some(card.brawl_sequence.to_string())
+                    Some(card.brawl_power.to_string())
                 }
             }
             Field::Habitat => own(card.habitat),
-            Field::Genetics => own(card.genetic_disposition),
+            Field::Genetics => own(card.core_adaptation),
             Field::Motivation => own(card.motivation),
             Field::Criteria => own(card.criteria),
             Field::Success => own(card.success),
@@ -110,7 +110,7 @@ impl Field {
             Field::Activation => own(card.activation),
             Field::Detection => own(card.detection),
             Field::Scarcity => own(card.scarcity),
-            Field::History => own(card.description),
+            Field::History => own(card.history),
         }
     }
 }
@@ -450,7 +450,7 @@ mod tests {
         // Text in a card file that its type has no row for is never seen by a
         // player. Any such case fails here instead of going unnoticed: either
         // the type should show the field, or the text should come out of the
-        // card file. (This is how Timebattle's `play_style` was found: no Trap
+        // card file. (This is how Timebattle's `game_effects` was found: no Trap
         // showed that field until it was added to the Trap's rows.)
         const KNOWN: &[(&str, Field)] = &[];
 
@@ -557,7 +557,7 @@ mod tests {
         // A trap's game effects are optional: shown when the card has them.
         let plain_trap = CARDS
             .iter()
-            .find(|c| c.layout == "Trap" && c.play_style.is_none())
+            .find(|c| c.layout == "Trap" && c.game_effects.is_none())
             .expect("a trap without game effects");
         assert_eq!(
             labels(&render_card_panel(plain_trap.slug)),

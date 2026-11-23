@@ -15,7 +15,7 @@ use crate::site;
 #[derive(Serialize)]
 struct KealMeans<'a> {
     name: &'a str,
-    genetics: &'a [&'a str],
+    adaptations: &'a [&'a str],
     count: u8,
 }
 
@@ -26,20 +26,20 @@ struct Entry<'a> {
     title: &'a str,
     #[serde(rename = "type")]
     kind: &'a str,
-    variation: Option<&'a str>,
-    genetic_disposition: Option<&'a str>,
+    card_variation: Option<&'a str>,
+    core_adaptation: Option<&'a str>,
     motivation: Option<&'a str>,
     habitat: Option<&'a str>,
     injury_tolerance: u8,
-    movement: u8,
+    movement_range: u8,
     die: String,
-    brawl_sequence: &'a str,
+    brawl_power: &'a str,
     keal_means: Vec<KealMeans<'a>>,
-    tamability: Option<u32>,
+    tameability: Option<u32>,
     scarcity: Option<&'a str>,
     tags: &'a str,
-    description: Option<&'a str>,
-    play_style: Option<&'a str>,
+    history: Option<&'a str>,
+    game_effects: Option<&'a str>,
     url: String,
 }
 
@@ -66,24 +66,24 @@ pub fn catalog(cards: &[Card]) -> String {
             slug: card.slug,
             title: card.title,
             kind: card.layout,
-            variation: card.variation,
-            genetic_disposition: card.genetic_disposition,
+            card_variation: card.card_variation,
+            core_adaptation: card.core_adaptation,
             motivation: card.motivation,
             habitat: card.habitat,
             injury_tolerance: card.injury_tolerance,
-            movement: card.movement,
+            movement_range: card.movement_range,
             die: dice(card),
-            brawl_sequence: card.brawl_sequence,
+            brawl_power: card.brawl_power,
             keal_means: card
                 .keal_means
                 .iter()
-                .map(|km| KealMeans { name: km.name, genetics: km.genetics, count: km.count })
+                .map(|km| KealMeans { name: km.name, adaptations: km.adaptations, count: km.count })
                 .collect(),
-            tamability: card.tamability,
+            tameability: card.tameability,
             scarcity: card.scarcity,
             tags: card.tags,
-            description: card.description,
-            play_style: card.play_style,
+            history: card.history,
+            game_effects: card.game_effects,
             url: site::address(card),
         })
         .collect();
@@ -119,7 +119,7 @@ mod tests {
         assert!(brox["injury_tolerance"].is_u64());
         // What a card does not have is null, not left out.
         let trap = entries.iter().find(|e| e["slug"] == "timebattle").unwrap();
-        assert!(trap["tamability"].is_null() && trap["habitat"].is_null());
+        assert!(trap["tameability"].is_null() && trap["habitat"].is_null());
         assert_eq!(trap["keal_means"], Value::Array(vec![]));
     }
 
@@ -143,7 +143,7 @@ mod tests {
     fn the_fields_are_in_the_order_kippa_was_given() {
         let cloth = CARDS.iter().find(|c| c.slug == "cloth").expect("Cloth is in the catalog");
         let text = catalog(std::slice::from_ref(cloth));
-        let order: Vec<usize> = ["\"slug\"", "\"title\"", "\"type\"", "\"variation\"", "\"keal_means\"", "\"tamability\"", "\"play_style\"", "\"url\""]
+        let order: Vec<usize> = ["\"slug\"", "\"title\"", "\"type\"", "\"card_variation\"", "\"keal_means\"", "\"tameability\"", "\"game_effects\"", "\"url\""]
             .iter()
             .map(|field| text.find(field).unwrap_or_else(|| panic!("{} is in the entry", field)))
             .collect();

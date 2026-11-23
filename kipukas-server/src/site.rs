@@ -159,7 +159,7 @@ fn plain_text(text: &str) -> String {
 
 /// What a search result or link preview says about a card: its History.
 pub fn description(card: &Card) -> Option<String> {
-    card.description.map(plain_text).filter(|text| !text.is_empty())
+    card.history.map(plain_text).filter(|text| !text.is_empty())
 }
 
 /// A card's structured data (schema.org, JSON-LD).
@@ -739,7 +739,7 @@ mod tests {
     #[test]
     fn card_text_cannot_end_the_structured_data_script() {
         let hostile = Card {
-            description: Some("before </script><script>alert(1)</script> after"),
+            history: Some("before </script><script>alert(1)</script> after"),
             title: "A </script> title",
             ..card("cloth").clone()
         };

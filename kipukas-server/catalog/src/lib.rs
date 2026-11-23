@@ -51,7 +51,7 @@ use yaml_rust2::scanner::{Marker, TScalarStyle};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KealMeans {
     pub name: String,
-    pub genetics: Vec<String>,
+    pub adaptations: Vec<String>,
     pub count: u8,
 }
 
@@ -69,14 +69,14 @@ pub struct Card {
     pub img_alt: String,
     pub thumbnail: String,
     pub tags: String,
-    pub genetic_disposition: Option<String>,
+    pub core_adaptation: Option<String>,
     pub motivation: Option<String>,
     pub habitat: Option<String>,
     pub url: String,
     pub code: String,
-    pub variation: Option<String>,
-    pub movement_text: Option<String>,
-    pub play_style: Option<String>,
+    pub card_variation: Option<String>,
+    pub movement_range_text: Option<String>,
+    pub game_effects: Option<String>,
     pub atk_die: Option<String>,
     pub def_die: Option<String>,
     pub criteria: Option<String>,
@@ -85,15 +85,15 @@ pub struct Card {
     pub activation: Option<String>,
     pub detection: Option<String>,
     pub scarcity: Option<String>,
-    pub description: Option<String>,
+    pub history: Option<String>,
     pub promotion: Option<String>,
     pub promotion_conditions: Option<String>,
     pub injury_tolerance: u8,
     pub keal_means: Vec<KealMeans>,
-    pub movement: u8,
+    pub movement_range: u8,
     pub die: String,
-    pub brawl_sequence: String,
-    pub tamability: Option<u32>,
+    pub brawl_power: String,
+    pub tameability: Option<u32>,
     pub loyalty_days: Option<u32>,
     pub hidden: bool,
     pub landscape: bool,
@@ -416,7 +416,7 @@ fn keal_means(reader: &mut Reader) -> Vec<KealMeans> {
     let Node::Map(entries) = node else {
         reader.problem(
             line_of(node),
-            "`keal_means` must be a group of named keal means, each with `genetics` and `count`".to_string(),
+            "`keal_means` must be a group of named keal means, each with `adaptations` and `count`".to_string(),
         );
         return Vec::new();
     };
@@ -425,7 +425,7 @@ fn keal_means(reader: &mut Reader) -> Vec<KealMeans> {
         let Node::Map(parts) = entry else {
             reader.problem(
                 line_of(entry),
-                format!("the keal means {:?} must have `genetics` and `count` under it", name),
+                format!("the keal means {:?} must have `adaptations` and `count` under it", name),
             );
             continue;
         };
@@ -437,14 +437,14 @@ fn keal_means(reader: &mut Reader) -> Vec<KealMeans> {
                 .map(|(_, node)| node)
                 .filter(|node| !node.is_absent())
         };
-        let genetics = match part("genetics") {
+        let adaptations = match part("adaptations") {
             None => Vec::new(),
             Some(Node::List(items)) => items
                 .iter()
                 .filter_map(|item| match item {
                     Node::Scalar { text, .. } => Some(text.clone()),
                     _ => {
-                        reader.problem(None, format!("the genetics of the keal means {:?} must each be text", name));
+                        reader.problem(None, format!("the adaptations of the keal means {:?} must each be text", name));
                         None
                     }
                 })
@@ -452,7 +452,7 @@ fn keal_means(reader: &mut Reader) -> Vec<KealMeans> {
             Some(other) => {
                 reader.problem(
                     line_of(other),
-                    format!("the `genetics` of the keal means {:?} must be a list, like [\"Avian\", \"Magic\"]", name),
+                    format!("the `adaptations` of the keal means {:?} must be a list, like [\"Avian\", \"Magic\"]", name),
                 );
                 Vec::new()
             }
@@ -470,7 +470,7 @@ fn keal_means(reader: &mut Reader) -> Vec<KealMeans> {
                 }
             },
         };
-        all.push(KealMeans { name: name.clone(), genetics, count });
+        all.push(KealMeans { name: name.clone(), adaptations, count });
     }
     all
 }
@@ -531,15 +531,15 @@ pub fn parse_card(file: &str, text: &str) -> Result<Card, Vec<String>> {
 
     // Movement is a number of spaces, or text for a card that moves some
     // other way. The text is shown; the number is what the game counts with.
-    let (movement, movement_text) = match reader.get("movement") {
+    let (movement_range, movement_range_text) = match reader.get("movement_range") {
         None => (0, None),
         Some(node) => match whole_number(node).map(u8::try_from) {
             Some(Ok(spaces)) => (spaces, Some(spaces.to_string())),
             Some(Err(_)) => {
-                reader.problem(line_of(node), "`movement` as a number must be at most 255".to_string());
+                reader.problem(line_of(node), "`movement_range` as a number must be at most 255".to_string());
                 (0, None)
             }
-            None => (0, reader.trimmed("movement")),
+            None => (0, reader.trimmed("movement_range")),
         },
     };
 
@@ -552,14 +552,14 @@ pub fn parse_card(file: &str, text: &str) -> Result<Card, Vec<String>> {
         img_alt: reader.trimmed("img_alt").unwrap_or_default(),
         thumbnail,
         tags: reader.text("tags").unwrap_or_default(),
-        genetic_disposition: reader.trimmed("genetic_disposition"),
+        core_adaptation: reader.trimmed("core_adaptation"),
         motivation: reader.trimmed("motivation"),
         habitat: reader.trimmed("habitat"),
         url,
         code,
-        variation: reader.trimmed("variation"),
-        movement_text,
-        play_style: reader.trimmed("play_style"),
+        card_variation: reader.trimmed("card_variation"),
+        movement_range_text,
+        game_effects: reader.trimmed("game_effects"),
         atk_die: reader.trimmed("atk_die"),
         def_die: reader.trimmed("def_die"),
         criteria: reader.trimmed("criteria"),
@@ -568,15 +568,15 @@ pub fn parse_card(file: &str, text: &str) -> Result<Card, Vec<String>> {
         activation: reader.trimmed("activation"),
         detection: reader.trimmed("detection"),
         scarcity: reader.trimmed("scarcity"),
-        description: reader.trimmed("description"),
+        history: reader.trimmed("history"),
         promotion: reader.trimmed("promotion"),
         promotion_conditions: reader.trimmed("promotion_conditions"),
         injury_tolerance: reader.whole("injury_tolerance", u8::MAX as u32).unwrap_or(0) as u8,
         keal_means: keal_means(&mut reader),
-        movement,
+        movement_range,
         die: reader.text("die").unwrap_or_default(),
-        brawl_sequence: reader.text("brawl_sequence").unwrap_or_default(),
-        tamability: reader.whole("tamability", u32::MAX),
+        brawl_power: reader.text("brawl_power").unwrap_or_default(),
+        tameability: reader.whole("tameability", u32::MAX),
         loyalty_days: reader.whole("loyalty_days", u32::MAX),
         hidden,
         landscape: reader.flag("landscape"),
@@ -691,8 +691,8 @@ pub fn emit(cards: &[Card]) -> String {
             .iter()
             .map(|km| {
                 format!(
-                    "KealMeans {{ name: {:?}, genetics: &{:?}, count: {} }}",
-                    km.name, km.genetics, km.count
+                    "KealMeans {{ name: {:?}, adaptations: &{:?}, count: {} }}",
+                    km.name, km.adaptations, km.count
                 )
             })
             .collect();
@@ -708,14 +708,14 @@ pub fn emit(cards: &[Card]) -> String {
             ("img_alt", format!("{:?}", card.img_alt)),
             ("thumbnail", format!("{:?}", card.thumbnail)),
             ("tags", format!("{:?}", card.tags)),
-            ("genetic_disposition", optional(&card.genetic_disposition)),
+            ("core_adaptation", optional(&card.core_adaptation)),
             ("motivation", optional(&card.motivation)),
             ("habitat", optional(&card.habitat)),
             ("url", format!("{:?}", card.url)),
             ("code", format!("{:?}", card.code)),
-            ("variation", optional(&card.variation)),
-            ("movement_text", optional(&card.movement_text)),
-            ("play_style", optional(&card.play_style)),
+            ("card_variation", optional(&card.card_variation)),
+            ("movement_range_text", optional(&card.movement_range_text)),
+            ("game_effects", optional(&card.game_effects)),
             ("atk_die", optional(&card.atk_die)),
             ("def_die", optional(&card.def_die)),
             ("criteria", optional(&card.criteria)),
@@ -724,15 +724,15 @@ pub fn emit(cards: &[Card]) -> String {
             ("activation", optional(&card.activation)),
             ("detection", optional(&card.detection)),
             ("scarcity", optional(&card.scarcity)),
-            ("description", optional(&card.description)),
+            ("history", optional(&card.history)),
             ("promotion", optional(&card.promotion)),
             ("promotion_conditions", optional(&card.promotion_conditions)),
             ("injury_tolerance", card.injury_tolerance.to_string()),
             ("keal_means", format!("&[{}]", keal_means.join(", "))),
-            ("movement", card.movement.to_string()),
+            ("movement_range", card.movement_range.to_string()),
             ("die", format!("{:?}", card.die)),
-            ("brawl_sequence", format!("{:?}", card.brawl_sequence)),
-            ("tamability", number(card.tamability)),
+            ("brawl_power", format!("{:?}", card.brawl_power)),
+            ("tameability", number(card.tameability)),
             ("loyalty_days", number(card.loyalty_days)),
             ("hidden", card.hidden.to_string()),
             ("landscape", card.landscape.to_string()),
@@ -776,7 +776,7 @@ mod tests {
 
     #[test]
     fn a_card_is_read_from_its_front_matter() {
-        let c = card("tags: cloth fabric\nvariation: \"Item\"\nscarcity: \"Founder's Deck\"");
+        let c = card("tags: cloth fabric\ncard_variation: \"Item\"\nscarcity: \"Founder's Deck\"");
         assert_eq!(c.file, "cloth.html");
         assert_eq!(c.slug, "cloth");
         assert_eq!(c.url, "/cloth/");
@@ -785,12 +785,12 @@ mod tests {
         assert_eq!(c.layout, "Item");
         assert_eq!(c.img_name, "cloth.jxl");
         assert_eq!(c.tags, "cloth fabric");
-        assert_eq!(c.variation.as_deref(), Some("Item"));
+        assert_eq!(c.card_variation.as_deref(), Some("Item"));
         assert_eq!(c.scarcity.as_deref(), Some("Founder's Deck"));
         // What the card does not say.
         assert_eq!(c.thumbnail, "center");
         assert_eq!(c.habitat, None);
-        assert_eq!((c.injury_tolerance, c.movement, c.tamability), (0, 0, None));
+        assert_eq!((c.injury_tolerance, c.movement_range, c.tameability), (0, 0, None));
         assert!(!c.hidden && !c.landscape);
         assert!(c.keal_means.is_empty());
     }
@@ -804,17 +804,17 @@ mod tests {
 
     #[test]
     fn text_over_several_lines_is_joined_and_trimmed() {
-        let c = card("description: \"\n  The days grew long\n  and the king looked out.\n\"\nplay_style: one\n  two\n  three");
-        assert_eq!(c.description.as_deref(), Some("The days grew long and the king looked out."));
-        assert_eq!(c.play_style.as_deref(), Some("one two three"));
+        let c = card("history: \"\n  The days grew long\n  and the king looked out.\n\"\ngame_effects: one\n  two\n  three");
+        assert_eq!(c.history.as_deref(), Some("The days grew long and the king looked out."));
+        assert_eq!(c.game_effects.as_deref(), Some("one two three"));
     }
 
     #[test]
     fn text_is_taken_as_written_whatever_it_looks_like() {
-        let c = card("tags: no\ndie: 1e3\nbrawl_sequence: 0123\nhabitat: 2023-04-03\nmotivation: true");
+        let c = card("tags: no\ndie: 1e3\nbrawl_power: 0123\nhabitat: 2023-04-03\nmotivation: true");
         assert_eq!(c.tags, "no");
         assert_eq!(c.die, "1e3");
-        assert_eq!(c.brawl_sequence, "0123");
+        assert_eq!(c.brawl_power, "0123");
         assert_eq!(c.habitat.as_deref(), Some("2023-04-03"));
         assert_eq!(c.motivation.as_deref(), Some("true"));
     }
@@ -837,18 +837,18 @@ mod tests {
 
     #[test]
     fn movement_is_a_number_of_spaces_or_text() {
-        let spaces = card("movement: 3");
-        assert_eq!((spaces.movement, spaces.movement_text.as_deref()), (3, Some("3")));
-        let other = card("movement: \"\n<br>Random teleportation.\n\"");
-        assert_eq!((other.movement, other.movement_text.as_deref()), (0, Some("<br>Random teleportation.")));
-        let quoted = card("movement: \"3\"");
-        assert_eq!((quoted.movement, quoted.movement_text.as_deref()), (0, Some("3")));
+        let spaces = card("movement_range: 3");
+        assert_eq!((spaces.movement_range, spaces.movement_range_text.as_deref()), (3, Some("3")));
+        let other = card("movement_range: \"\n<br>Random teleportation.\n\"");
+        assert_eq!((other.movement_range, other.movement_range_text.as_deref()), (0, Some("<br>Random teleportation.")));
+        let quoted = card("movement_range: \"3\"");
+        assert_eq!((quoted.movement_range, quoted.movement_range_text.as_deref()), (0, Some("3")));
     }
 
     #[test]
     fn numbers_and_flags_are_read() {
-        let c = card("injury_tolerance: 4\ntamability: 30\nhidden: true\nlandscape: false\nthumbnail: top");
-        assert_eq!((c.injury_tolerance, c.tamability, c.loyalty_days), (4, Some(30), None));
+        let c = card("injury_tolerance: 4\ntameability: 30\nhidden: true\nlandscape: false\nthumbnail: top");
+        assert_eq!((c.injury_tolerance, c.tameability, c.loyalty_days), (4, Some(30), None));
         assert_eq!(card("loyalty_days: 40").loyalty_days, Some(40));
         assert!(c.hidden && !c.landscape);
         assert_eq!(c.thumbnail, "top");
@@ -857,13 +857,13 @@ mod tests {
     #[test]
     fn keal_means_keep_their_order_names_and_genetics() {
         let c = card(
-            "keal_means:\n  \"Scout's Vision\":\n    genetics: [\"Avian\", \"Cenozoic\"]\n    count: 1\n  Claws:\n    genetics: [\"Magic\"]\n    count: 2",
+            "keal_means:\n  \"Scout's Vision\":\n    adaptations: [\"Avian\", \"Cenozoic\"]\n    count: 1\n  Claws:\n    adaptations: [\"Magic\"]\n    count: 2",
         );
         assert_eq!(
             c.keal_means,
             vec![
-                KealMeans { name: "Scout's Vision".into(), genetics: vec!["Avian".into(), "Cenozoic".into()], count: 1 },
-                KealMeans { name: "Claws".into(), genetics: vec!["Magic".into()], count: 2 },
+                KealMeans { name: "Scout's Vision".into(), adaptations: vec!["Avian".into(), "Cenozoic".into()], count: 1 },
+                KealMeans { name: "Claws".into(), adaptations: vec!["Magic".into()], count: 2 },
             ]
         );
     }
@@ -878,10 +878,10 @@ mod tests {
 
     #[test]
     fn long_text_reads_the_same_with_its_later_lines_indented_or_not() {
-        let house = card("description: \"The days grew long\nand the king looked out.\n\nA new day.\"\nscarcity: 'Founder''s\nDeck'");
-        let proper = card("description: \"The days grew long\n  and the king looked out.\n\n  A new day.\"\nscarcity: 'Founder''s\n  Deck'");
+        let house = card("history: \"The days grew long\nand the king looked out.\n\nA new day.\"\nscarcity: 'Founder''s\nDeck'");
+        let proper = card("history: \"The days grew long\n  and the king looked out.\n\n  A new day.\"\nscarcity: 'Founder''s\n  Deck'");
         assert_eq!(house, proper);
-        assert_eq!(house.description.as_deref(), Some("The days grew long and the king looked out.\nA new day."));
+        assert_eq!(house.history.as_deref(), Some("The days grew long and the king looked out.\nA new day."));
         assert_eq!(house.scarcity.as_deref(), Some("Founder's Deck"));
     }
 
@@ -895,7 +895,7 @@ mod tests {
             "<b>Two:</b> the end\"\n",
             "keal_means:\n",
             "  \"Scout's Vision\":\n",
-            "    genetics: [\"Avian\"]\n",
+            "    adaptations: [\"Avian\"]\n",
             "tags: a b\n",
         );
         let expected = yaml.replace("<b>Two:</b>", "  <b>Two:</b>");
@@ -968,8 +968,8 @@ mod tests {
         );
         assert!(problems("injury_tolerance: 300").contains("from 0 to 255"));
         assert!(problems("injury_tolerance: \"3\"").contains("written without quotes"));
-        assert!(problems("tamability: -1").contains("`tamability` must be a whole number"));
-        assert!(problems("movement: 300").contains("at most 255"));
+        assert!(problems("tameability: -1").contains("`tameability` must be a whole number"));
+        assert!(problems("movement_range: 300").contains("at most 255"));
     }
 
     #[test]
@@ -987,8 +987,8 @@ mod tests {
     fn keal_means_written_wrongly_are_refused() {
         assert!(problems("keal_means: claws").contains("`keal_means` must be a group"));
         assert!(problems("keal_means:\n  Claws: 2").contains("the keal means \"Claws\" must have"));
-        assert!(problems("keal_means:\n  Claws:\n    genetics: Magic\n    count: 1").contains("must be a list"));
-        assert!(problems("keal_means:\n  Claws:\n    genetics: [\"Magic\"]\n    count: many").contains("`count` of the keal means \"Claws\""));
+        assert!(problems("keal_means:\n  Claws:\n    adaptations: Magic\n    count: 1").contains("must be a list"));
+        assert!(problems("keal_means:\n  Claws:\n    adaptations: [\"Magic\"]\n    count: many").contains("`count` of the keal means \"Claws\""));
     }
 
     #[test]
@@ -1048,7 +1048,7 @@ mod tests {
         let cards = catalog(&[file(
             "cloth",
             "AbCd",
-            "description: \"A \\\"fine\\\" cloth\\\\weave\"\nkeal_means:\n  Claws:\n    genetics: [\"Magic\", \"Avian\"]\n    count: 2\ntamability: 30\nhidden: true",
+            "history: \"A \\\"fine\\\" cloth\\\\weave\"\nkeal_means:\n  Claws:\n    adaptations: [\"Magic\", \"Avian\"]\n    count: 2\ntameability: 30\nhidden: true",
         )])
         .unwrap();
         let rust = emit(&cards);
@@ -1056,11 +1056,11 @@ mod tests {
         assert!(rust.contains("pub static CARDS: [Card; CARD_COUNT] = ["));
         assert!(rust.contains("        slug: \"cloth\",\n"));
         // Quotes and backslashes cannot end the string early.
-        assert!(rust.contains(r#"        description: Some("A \"fine\" cloth\\weave"),"#), "{}", rust);
+        assert!(rust.contains(r#"        history: Some("A \"fine\" cloth\\weave"),"#), "{}", rust);
         assert!(rust.contains(
-            r#"        keal_means: &[KealMeans { name: "Claws", genetics: &["Magic", "Avian"], count: 2 }],"#
+            r#"        keal_means: &[KealMeans { name: "Claws", adaptations: &["Magic", "Avian"], count: 2 }],"#
         ));
-        assert!(rust.contains("        tamability: Some(30),\n"));
+        assert!(rust.contains("        tameability: Some(30),\n"));
         assert!(rust.contains("        loyalty_days: None,\n"));
         assert!(rust.contains("        habitat: None,\n"));
         assert!(rust.contains("        hidden: true,\n"));

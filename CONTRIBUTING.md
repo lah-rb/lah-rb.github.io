@@ -111,7 +111,7 @@ What a card shows is defined once, in `kipukas-server/src/game/card_panel.rs`:
 
 | To… | Do this |
 |---|---|
-| Add a field the game counts with and no page shows (`tamability`, `loyalty_days`) | Add it to the card file's front matter, to `Card` in `src/catalog.rs` and to the reader and writer in the `catalog/` crate |
+| Add a field the game counts with and no page shows (`tameability`, `loyalty_days`) | Add it to the card file's front matter, to `Card` in `src/catalog.rs` and to the reader and writer in the `catalog/` crate |
 | Add a field | Add it to the card file's front matter, to `Card` in `src/catalog.rs`, to the reader and writer in the `catalog/` crate (`parse_card`, `emit`), to `Field` (with how to read it), and to the group(s) that show it |
 | Show an existing field on another type | Add a row to one of that type's groups |
 | Retire a field | Delete its `Field` variant; the compiler lists every group that used it |

@@ -150,7 +150,7 @@ fn selected(binder: &Binder) -> Vec<&'static Card> {
 }
 
 /// Check if a card matches any of the given filter values.
-/// Filters match against: layout, genetic_disposition, motivation, habitat.
+/// Filters match against: layout, core_adaptation, motivation, habitat.
 fn card_matches_filters(card: &Card, filters: &[&str]) -> bool {
     if filters.is_empty() {
         return true;
@@ -159,7 +159,7 @@ fn card_matches_filters(card: &Card, filters: &[&str]) -> bool {
         if card.layout.eq_ignore_ascii_case(f) {
             return true;
         }
-        if let Some(gd) = card.genetic_disposition {
+        if let Some(gd) = card.core_adaptation {
             if gd.eq_ignore_ascii_case(f) {
                 return true;
             }

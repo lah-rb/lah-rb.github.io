@@ -259,7 +259,7 @@ fn render_control(card: &Card, key: &str, control: &Control) -> String {
         ));
         // What declaring would add, while nothing is declared.
         if let (0, None, Some(archetype)) =
-            (stack.affinity, player_doc::get_active_affinity(), card.genetic_disposition)
+            (stack.affinity, player_doc::get_active_affinity(), card.core_adaptation)
         {
             h.push_str(&format!(
                 r#"<p class="text-xs text-left mt-1 opacity-80">Declaring {} as your affinity for this game adds {}.</p>"#,
@@ -385,7 +385,7 @@ pub fn render_damage_tracker(slug: &str) -> String {
         html.push_str(r#"</div>"#); // close flex row
 
         // Genetics info
-        let genetics_str = km.genetics.join("-");
+        let genetics_str = km.adaptations.join("-");
         html.push_str(&format!(
             r#"<p class="ml-4">Adaptations: <br> {}</p>"#,
             genetics_str
@@ -416,7 +416,7 @@ pub fn render_damage_tracker(slug: &str) -> String {
         if let Some(motivation) = card.motivation {
             html.push_str(&format!(r#"<p>Motive: {}</p>"#, motivation));
         }
-        if let Some(gd) = card.genetic_disposition {
+        if let Some(gd) = card.core_adaptation {
             html.push_str(&format!(r#"<p>Core Adaptation: {}</p>"#, gd));
         }
 
@@ -458,7 +458,7 @@ mod tests {
 
     /// A species of the binder with this tameability.
     fn species(tameability: u32) -> &'static Card {
-        CARDS.iter().find(|card| card.layout == "Species" && card.tamability == Some(tameability)).unwrap()
+        CARDS.iter().find(|card| card.layout == "Species" && card.tameability == Some(tameability)).unwrap()
     }
 
     #[test]
@@ -475,7 +475,7 @@ mod tests {
         assert!(html.contains(r#"data-stack="effects">0</span>"#));
         assert!(html.contains(r#"data-stack="loyalty">0 of 4</dd>"#));
         // Nothing declared yet: what declaring its archetype would add.
-        let archetype = card.genetic_disposition.unwrap();
+        let archetype = card.core_adaptation.unwrap();
         assert!(html.contains(&format!("Declaring {} as your affinity for this game adds 3.", archetype)));
         // The steps are engine posts, and there is no less than none.
         assert!(html.contains(&format!(
@@ -493,7 +493,7 @@ mod tests {
     fn the_stack_fills_in_the_order_of_its_parts_and_the_species_is_held_when_it_reaches_the_mark() {
         reset_state();
         let card = species(5);
-        player_doc::declare_affinity(card.genetic_disposition.unwrap(), "2026-11-21").unwrap();
+        player_doc::declare_affinity(card.core_adaptation.unwrap(), "2026-11-21").unwrap();
         adjust_effects(card.slug, 1);
         for day in 1..=3 {
             player_doc::increment_loyalty(card.slug, &format!("2026-11-{:02}", day)).unwrap();
@@ -725,7 +725,7 @@ mod tests {
         let html = render_damage_tracker("brox_the_defiant");
         assert_eq!(final_blows_tag(&html), r#"<div class="final-blows-section">"#);
         assert!(html.contains("Final Blows"));
-        assert!(html.contains("Brutal")); // genetic_disposition
+        assert!(html.contains("Brutal")); // core_adaptation
         assert!(html.contains("Service")); // motivation
         reset_state();
     }
