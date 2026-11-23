@@ -79,7 +79,7 @@ These make scanning the QR codes nice and easy
 You are [here](#overview). These are available on the card binder, kipukas.cards, for your digital viewing or printing pleasure.
 
 **Mini Dry Erase Boards (and Pens)**
-These are for used for aspects of attack and defense
+Optional, and not in the starter kit. They are for writing down your choice in attack and defense, so that both players can reveal at the same time. The [fists tool](#fists_tool) does the same job. The boards will be available as a perk in our initial crowdfunding campaign, or at kipukas.com when the store goes live.
 
 **Friend**
 We can’t provide this one. We measured, they don’t fit in the box.  
@@ -571,7 +571,7 @@ This bout is taking place in territory 7 (highlighted with pink) which, as indic
 
 #### Combat Setup {#ce_setup}
 
-In the above examples, we have our character, Hilbert, locked in battle with a species card called the Myrthvither Raven. The defending card's (Hilbert's) archetypal adaptation matches the player's declared affinity, so the card receives a bonus of 3 to all rolls made by the card. The first attack launched will be a KEAL means attack. The habitat of this card is forest and the battle, according to the geography, is taking place in a forest. This gives the defender a bonus to each battle roll made in this territory. Unfortunately, the attacker is a nomad, which neutralizes this bonus. Don't worry we will get back at the opponent. In this case, neither card's habitat's secondary effect kicks in. Next, each player chooses a KEAL means and writes it on their grease board. On the count of three, players reveal their choice to one another at the same time. These will be the keal means used for the remainder of this combat.
+In the above examples, we have our character, Hilbert, locked in battle with a species card called the Myrthvither Raven. The defending card's (Hilbert's) archetypal adaptation matches the player's declared affinity, so the card receives a bonus of 3 to all rolls made by the card. The first attack launched will be a KEAL means attack. The habitat of this card is forest and the battle, according to the geography, is taking place in a forest. This gives the defender a bonus to each battle roll made in this territory. Unfortunately, the attacker is a nomad, which neutralizes this bonus. Don't worry we will get back at the opponent. In this case, neither card's habitat's secondary effect kicks in. Next, each player chooses a KEAL means. With the [fists tool](#fists_tool) in multiplayer mode, each player submits their choice on their own device and the tool reveals both at the same time. Without it, each player writes their choice down (a mini dry erase board is handy for this) and, on the count of three, players reveal their choice to one another at the same time. These will be the keal means used for the remainder of this combat.
 
 #### Defense {#ce_defense_action}
 
