@@ -106,7 +106,7 @@ Each card has a unique QR code on its back. Scan it with the **QR scanner** in t
 
 ### Design {#design}
 
-A last note about the cards. The center of the edge on the cards is colored to reflect their adaptation. This is a unique feature that allows players to see what type of card is on its way. Take advantage!
+A last note about the cards. The center of the edge on the cards is colored to reflect their adaptation (the colors are listed in [The Adaptive Codex](#adaptation_overview)). This is a unique feature that allows players to see what type of card is on its way. Take advantage!
 
 
 The following image shows an example of our game board, a.k.a. the map or kipuka. For your convenience, it is labeled with token placement and boundary line nomenclature.
@@ -247,25 +247,25 @@ We encourage you to develop story lines for your favorite cards to make the game
 
 ### The Adaptive Codex {#adaptation_overview}
 
-These are the fifteen adaptations. A soul's core adaptation and the materials of its KEAL means are all drawn from this list.
+These are the fifteen adaptations. A soul's core adaptation and the materials of its KEAL means are all drawn from this list. The Edge column shows the color at the center of a card's edge for each one.
 
-| Adaptation | What it means |
-|------------|---------------|
-| **Cenozoic** | Conform to modern era evolutionary norms |
-| **Decrepit** | Barely held together, hardly alive |
-| **Angelic** | Beautiful, graceful, heavenly beings |
-| **Brutal** | Tend towards excessive violence |
-| **Arboreal** | Look as if they live among the trees |
-| **Astral** | Look as if they live among the stars, carrying interesting adaptations |
-| **Telekinetic** | Physical traits tend to recede in favor of greater mental control |
-| **Glitch** | Genetic mishaps. Favor Fringe, goth, angsty, punk, anor techie flair |
-| **Magic** | Spiritually adept with abilities to sense or manipulate the ’supernatural’ |
-| **Endothermic** | Excessively cold blooded and require outside heat to sustain bodily reactions. Many steal enough heat to freeze their surroundings |
-| **Avian** | Of, relating to, or characteristic of birds |
-| **Mechanical** | Some call them robots, but these souls are as dependent on their chassis as people are as dependent on their bodies. |
-| **Algorithmic** | Machine sentient intelligence comes in many forms, but these are not dependent on any particular chassis. |
-| **Energetic** | Bodies consist of highly energized matter. The total of their body might be split between dimensions or planes |
-| **Entropic** | Embody chaos in one of its infinite forms, life is merely an empirical quantitation |
+| Adaptation | Edge | What it means |
+|------------|------|---------------|
+| **Cenozoic** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#a0db5b;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Conform to modern era evolutionary norms |
+| **Decrepit** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#e24522;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Barely held together, hardly alive |
+| **Angelic** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#fcb027;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Beautiful, graceful, heavenly beings |
+| **Brutal** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#d40017;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Tend towards excessive violence |
+| **Arboreal** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#01a029;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Look as if they live among the trees |
+| **Astral** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#7d41b2;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Look as if they live among the stars, carrying interesting adaptations |
+| **Telekinetic** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#ff7eb4;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Physical traits tend to recede in favor of greater mental control |
+| **Glitch** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#ff943a;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Genetic mishaps. Favor Fringe, goth, angsty, punk, anor techie flair |
+| **Magic** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#ff0a96;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Spiritually adept with abilities to sense or manipulate the ’supernatural’ |
+| **Endothermic** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#ffffff;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Excessively cold blooded and require outside heat to sustain bodily reactions. Many steal enough heat to freeze their surroundings |
+| **Avian** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#6bbfe3;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Of, relating to, or characteristic of birds |
+| **Mechanical** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#0096b9;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Some call them robots, but these souls are as dependent on their chassis as people are as dependent on their bodies. |
+| **Algorithmic** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#1533a1;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Machine sentient intelligence comes in many forms, but these are not dependent on any particular chassis. |
+| **Energetic** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#ffff3f;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Bodies consist of highly energized matter. The total of their body might be split between dimensions or planes |
+| **Entropic** | <span aria-hidden="true" style="display:inline-block;width:2.5em;height:1.2em;background:#000000;border:1px solid #888;border-radius:2px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> | Embody chaos in one of its infinite forms, life is merely an empirical quantitation |
 
 
 ## KEAL Means {#keal_means}

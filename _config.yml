@@ -72,6 +72,10 @@ exclude:
   - runs/
   # Kippa's server (a copy of LLMvp), kept out of git and out of the site.
   - llmvp/
+  # Reference photos of the paper stock the cards' edges are cut from. The
+  # colours taken from them are in the rules (The Adaptive Codex); the photos
+  # themselves are not ours to publish.
+  - adaptation_color_swatches/
   - .archive/
   - .cache/
   - CONTRIBUTING.md
