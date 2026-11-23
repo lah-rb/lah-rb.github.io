@@ -154,9 +154,9 @@ pub fn handle_affinity_post(body: &str) -> String {
 fn render_affinity_panel() -> String {
     let mut html = String::with_capacity(4096);
     html.push_str(r#"<div class="p-4 text-kip-drk-sienna">"#);
-    html.push_str(r#"<p class="text-lg font-bold text-center mb-1">Archetypal Affinity</p>"#);
+    html.push_str(r#"<p class="text-lg font-bold text-center mb-1">Affinity</p>"#);
     html.push_str(
-        r#"<p class="text-xs text-slate-500 text-center mb-3">Declare one archetype for the game</p>"#,
+        r#"<p class="text-xs text-slate-500 text-center mb-3">Declare one adaptation for the game</p>"#,
     );
     html.push_str(&render_affinity_panel_inner());
     html.push_str(r#"</div>"#);
@@ -308,7 +308,7 @@ mod tests {
     fn affinity_get_renders_all_archetypes() {
         reset();
         let html = handle_affinity_get("?today=2026-02-26");
-        assert!(html.contains("Archetypal Affinity"));
+        assert!(html.contains(">Affinity</p>"));
         assert!(html.contains("Brutal"));
         assert!(html.contains("Avian"));
         assert!(html.contains("Entropic"));

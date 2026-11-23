@@ -1,6 +1,6 @@
 /**
  * A Final Blow in a room: rolled as a KEAL means bout between the two
- * cards' archetypal genes, and the same on both screens.
+ * cards' core adaptations, and the same on both screens.
  *
  * Two browsers in a room. One player's card has every KEAL means injured,
  * so its fists tool offers Final Blows; the other attacks it. Both screens

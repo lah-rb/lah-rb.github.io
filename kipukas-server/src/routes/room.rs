@@ -532,7 +532,7 @@ fn render_final_blows(card: &crate::catalog::Card, key: &str, message: &str) -> 
             rolls
         ));
     }
-    h.push_str(r#"<p class="text-xs text-slate-500 mt-1">Archetypal genes and motivations are compared to determine the final winner</p>"#);
+    h.push_str(r#"<p class="text-xs text-slate-500 mt-1">Core adaptations and motivations are compared to determine the final winner</p>"#);
     h.push_str(r#"</div>"#);
 
     h.push_str(r#"</div>"#); // close final-blows box
@@ -1342,7 +1342,7 @@ fn build_result_html(
         atk_km.name
     ));
     h.push_str(&format!(
-        r#"<p class="text-xs">Archetypes: {}</p>"#,
+        r#"<p class="text-xs">Adaptations: {}</p>"#,
         atk_km.genetics.join(", ")
     ));
     let rolls = die_for(atk_card, CombatRole::Attacking);
@@ -1363,7 +1363,7 @@ fn build_result_html(
         def_km.name
     ));
     h.push_str(&format!(
-        r#"<p class="text-xs">Archetypes: {}</p>"#,
+        r#"<p class="text-xs">Adaptations: {}</p>"#,
         def_km.genetics.join(", ")
     ));
     let rolls = die_for(def_card, CombatRole::Defending);

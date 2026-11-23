@@ -785,7 +785,7 @@ pub fn valid_archetypes() -> &'static [&'static str] {
 /// Returns `Ok((new_level, archetype))` on success.
 pub fn declare_affinity(archetype: &str, today: &str) -> Result<(u32, String), String> {
     if !validate_archetype(archetype) {
-        return Err(format!("Unknown archetype: {}", archetype));
+        return Err(format!("Unknown adaptation: {}", archetype));
     }
     if today.is_empty() {
         return Err("Missing today date".to_string());
@@ -2044,7 +2044,7 @@ mod tests {
         reset();
         let result = declare_affinity("FakeType", "2026-02-25");
         assert!(result.is_err());
-        assert!(result.unwrap_err().contains("Unknown archetype"));
+        assert!(result.unwrap_err().contains("Unknown adaptation"));
     }
 
     #[test]

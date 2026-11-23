@@ -1,5 +1,5 @@
 <!-- Phase B: Affinity tracking tool (Pattern 11).
-     Declare archetypal affinity once per day. Active affinity grants +1 roll
+     Declare an affinity for one adaptation once per day. Active affinity grants +1 roll
      bonus on matching cards during fists combat. State stored in PLAYER_DOC.
      The panel is an engine-owned view (Pattern 13, assets/js/kipukas-view.js):
      the engine renders it, each time the dialog opens, and a Declare button is
@@ -7,8 +7,8 @@
 <div x-data="{ showAffinity: false }"
      class="relative place-content-center">
 
-    <!-- Trigger button — heart icon representing archetypal affinity -->
-    <button @click="showAffinity = !showAffinity" class="toolbar-tile" aria-label="Archetypal Affinity">
+    <!-- Trigger button — heart icon representing affinity -->
+    <button @click="showAffinity = !showAffinity" class="toolbar-tile" aria-label="Affinity">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
             class="toolbar-tile-icon text-kip-drk-goldenrod hover:text-kip-red">
@@ -18,7 +18,7 @@
 
     <!-- Modal overlay -->
     <div x-show="showAffinity" x-cloak
-        role="dialog" aria-modal="true" aria-label="Archetypal Affinity"
+        role="dialog" aria-modal="true" aria-label="Affinity"
         x-trap="showAffinity" @keydown.escape.window="showAffinity = false"
         class="fixed inset-0 flex items-center justify-center z-50"
         x-transition.duration.350ms>

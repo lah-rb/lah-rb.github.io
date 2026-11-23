@@ -387,7 +387,7 @@ pub fn render_damage_tracker(slug: &str) -> String {
         // Genetics info
         let genetics_str = km.genetics.join("-");
         html.push_str(&format!(
-            r#"<p class="ml-4">Archetype: <br> {}</p>"#,
+            r#"<p class="ml-4">Adaptations: <br> {}</p>"#,
             genetics_str
         ));
 
@@ -417,7 +417,7 @@ pub fn render_damage_tracker(slug: &str) -> String {
             html.push_str(&format!(r#"<p>Motive: {}</p>"#, motivation));
         }
         if let Some(gd) = card.genetic_disposition {
-            html.push_str(&format!(r#"<p>Archetypal Adaptation: {}</p>"#, gd));
+            html.push_str(&format!(r#"<p>Core Adaptation: {}</p>"#, gd));
         }
 
         // Wasted toggle

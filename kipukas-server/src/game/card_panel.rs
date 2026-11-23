@@ -169,12 +169,12 @@ const COMBATANT: &[Row] = &[
 // Groups particular to one type.
 
 const CHARACTER_NATURE: &[Row] = &[
-    row(Field::Genetics, "archetypal adaptation"),
+    row(Field::Genetics, "core adaptation"),
     row(Field::Motivation, "motivation"),
 ];
 
 const SPECIES_NATURE: &[Row] = &[
-    row(Field::Genetics, "archetypal gene"),
+    row(Field::Genetics, "core adaptation"),
     row(Field::Motivation, "motivation"),
 ];
 
@@ -505,7 +505,7 @@ mod tests {
                 "Combat", // the tracker's own heading
                 "brawl power",
                 "Habitat",
-                "archetypal adaptation",
+                "core adaptation",
                 "motivation",
                 "Scarcity",
                 "History",
@@ -515,12 +515,15 @@ mod tests {
     }
 
     #[test]
-    fn a_species_calls_its_genetics_a_gene() {
+    fn a_species_names_its_core_adaptation_as_a_character_does() {
+        // The rules once had two names for a soul's own type ("archetypal
+        // adaptation" on a character, "archetypal gene" on a species). It is
+        // one thing with one name now: the core adaptation.
         reset_state();
         let species = CARDS.iter().find(|c| c.layout == "Species" && !c.hidden).unwrap();
         let html = render_card_panel(species.slug);
-        assert!(labels(&html).contains(&"archetypal gene".to_string()));
-        assert!(!labels(&html).contains(&"archetypal adaptation".to_string()));
+        assert!(labels(&html).contains(&"core adaptation".to_string()));
+        assert!(!labels(&html).iter().any(|l| l.contains("archetypal")));
         reset_state();
     }
 

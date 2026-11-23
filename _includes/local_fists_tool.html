@@ -1,4 +1,4 @@
-<!-- Local Fists Tool — archetype/motivation matchup calculator.
+<!-- Local Fists Tool — adaptation/motivation matchup calculator.
      The boxes and the result are three engine-owned views (Pattern 13,
      assets/js/kipukas-view.js) of /api/type-matchup: the engine holds what is
      picked, renders the boxes checked or disabled accordingly, and works out
@@ -24,12 +24,12 @@
         <!-- Modal content -->
         <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto relative p-4 text-kip-drk-sienna">
         <div class="flex place-content-center">
-          <svg xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Toggle archetypes" :aria-expanded="showKeal"
+          <svg xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Toggle adaptations" :aria-expanded="showKeal"
             @click="showKeal = !showKeal" @keydown.enter.space.prevent="showKeal = !showKeal" :class="{ 'rotate-180': !showKeal }" x-transition
             class="fill-none stroke-2 stroke-kip-drk-goldenrod w-6 h-6 place-self-center col-span-2">
             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
           </svg>
-          <b>Archetypes</b>
+          <b>Adaptations</b>
         </div>
         <div x-show="showKeal" data-engine-view="/api/type-matchup?part=archetypes"></div>
         <div class="flex place-content-center">
