@@ -106,7 +106,7 @@ Each card has a unique QR code on its back. Scan it with the **QR scanner** in t
 
 ### Design {#design}
 
-A last note about the cards. The center of the edge on the cards is colored to reflect their archetypal adaptation. This is a unique feature that allows players to see what type of card is on its way. Take advantage!
+A last note about the cards. The center of the edge on the cards is colored to reflect their adaptation. This is a unique feature that allows players to see what type of card is on its way. Take advantage!
 
 
 The following image shows an example of our game board, a.k.a. the map or kipuka. For your convenience, it is labeled with token placement and boundary line nomenclature.
@@ -130,7 +130,7 @@ The slot numbers reference the territory numbers on the board. When cards are pl
 
 1.  Place the 3D map on the outlined square printed on the mat. Gather and place the required game pieces next to both players.
 2.  Unlock your device, turn off screen sleep (using a caffeine mode app is recommended), then visit kipukas.cards (ideally on a chromium based browser). Also, it is best if your device has a fully functioning front facing "Selfie" Camera
-3.  Each player declares an affinity for one archetypal adaptation for use for the entire game. Say “The blank are my crux.” where blank is an archetypal adaptation. For example, “The brutal are my crux.” See[Affinity](#affinity). (For a list of archetypal adaptations, see [Character and Species (Soul) Cards: archetypal adaptations](#adaptation_overview))
+3.  Each player declares an affinity for one adaptation for use for the entire game. Say “The blank are my crux.” where blank is an adaptation. For example, “The brutal are my crux.” See[Affinity](#affinity). (For the list of adaptations, see [The Adaptive Codex](#adaptation_overview))
 4.  Determine who places their capital first. Players should each roll a D6. The player with the higher roll will place their capital first. In trade, the player with the lower roll will receive initiative for the first in-game turn. Alternatively, upon agreement between both parties, players may decide who takes which starting advantage.
 5.  One player takes the first territory by placing their capital, the other player then takes a territory with their capital. After this, each player makes claims with base camps until both players have 3 territories. This will leave 2 to 6 territories unclaimed, depending on the map in use.
 6.  Place the personal effect card that you will be using in front of you. You are not obligated to reveal what it does until you use it. If you do not have a personal effect card, use the default effect. See [Personal Effects](#personal_effects) Note: Starter Decks do not include personal effect cards
@@ -210,14 +210,14 @@ These are the slight variations between cards. Some variations are planned, whil
 ## What modifies a roll? {#roll_modifiers}
 
 **Apply effect to all battle rolls:**
-- **Affinity Type** If the card's archetypal adaptation matches the player's declared [affinity](#affinity) type, add 3 to every roll made for that card, attacking or defending
+- **Affinity Type** If the card's adaptation matches the player's declared [affinity](#affinity) type, add 3 to every roll made for that card, attacking or defending
 - **Habitat** When the [geography](#geography) of a territory matches a soul’s habitat apply the primary habitat bonus; otherwise, check if the secondary bonus applies.
 
 **Apply effect to KEAL means rolls:**
-- **Archetypal Material** Check if the [archetypal materials](#materials) interact using the fists tool on kipukas.cards. If so, apply modifier to attack roll.
+- **Materials** Check if the KEAL means' [materials](#materials) interact using the fists tool on kipukas.cards. If so, apply modifier to attack roll.
 
 **Apply effect to [Final Blow](#final_blow) rolls:**
-- **Archetypal adaptions** Check for interactions in the fists tool on kipukas.cards. Apply the modifier shown to the attack roll.
+- **Core adaptations** Check for interactions in the fists tool on kipukas.cards. Apply the modifier shown to the attack roll.
 - **Motivation** Check table for [motives](#motivation) modifier interactions.
 
 **Apply effect at direction of card:**
@@ -240,69 +240,42 @@ When souls move onto a movement or territory stand in a territory controlled by 
 
 ## Character and Species (Collectively Soul) Cards {#character_species}
 
-These cards are the soul of Kipukas. Species cards tell the story of a species as a whole, while characters tell the story of an individual within a species. The one playable difference between the two is [tameability](#tameability): a species must be tamed to be under your control, while a character needs no taming. Throughout this guide, we refer to these as souls or soul cards when the context applies to both characters and species. Most souls have the ability to move and interact with [traps](#traps) and [items](#items), unless otherwise stated. Each soul has an Archetypal Gene and 1 or more KEAL means made up of [Archetypal Adaptations](#adaptation). Additionally, each soul specifies how many movement/territory stands it can traverse in a day (Movement Range), a damage tracker for KEAL means and [Final Blow](#final_blow) (Card Status), additional play rules (Game Effects), which dice it rolls for attack and defense (Die Rolls), preferred territory type (Habitat), and a tie breaking sequence (Brawl Power).  
+These cards are the soul of Kipukas. Species cards tell the story of a species as a whole, while characters tell the story of an individual within a species. The one playable difference between the two is [tameability](#tameability): a species must be tamed to be under your control, while a character needs no taming. Throughout this guide, we refer to these as souls or soul cards when the context applies to both characters and species. Most souls have the ability to move and interact with [traps](#traps) and [items](#items), unless otherwise stated. Each soul has a core adaptation and 1 or more KEAL means made up of [adaptations](#adaptation_overview). Additionally, each soul specifies how many movement/territory stands it can traverse in a day (Movement Range), a damage tracker for KEAL means and [Final Blow](#final_blow) (Card Status), additional play rules (Game Effects), which dice it rolls for attack and defense (Die Rolls), preferred territory type (Habitat), and a tie breaking sequence (Brawl Power).  
   
 We encourage you to develop story lines for your favorite cards to make the game more imaginative and personal. These should be pliable details developed through situational game play in order to form the soul's personality. Additionally, if some detail of game strategy, like increasing the power of a dragon with a stick, seems janky, you can [call out](#BS) the move as ridiculous even if the move is otherwise valid. If you learn by example better than explanation, read the [Contention Resolution Example](#contention_ex) in [Attack, Defense, Retreat and Healing](#ADRH) first then reference this section as needed. As interest grows, I plan on publishing play-through videos to kipukas.cards.
 
 
-### Archetypal Adaptations Overview {#adaptation_overview}
+### The Adaptive Codex {#adaptation_overview}
 
-#### KEAL Means and the Archetypal Gene Types
+These are the fifteen adaptations. A soul's core adaptation and the materials of its KEAL means are all drawn from this list.
 
-**Cenozoic**
-Conform to modern era evolutionary norms
-
-**Decrepit**
-Barely held together, hardly alive
-
-**Angelic**
-Beautiful, graceful, heavenly beings
-
-**Brutal**
-Tend towards excessive violence
-
-**Arboreal**
-Look as if they live among the trees
-
-**Astral**
-Look as if they live among the stars, carrying interesting adaptations
-
-**Telekinetic**
-Physical traits tend to recede in favor of greater mental control
-
-**Glitch**
-Genetic mishaps. Favor Fringe, goth, angsty, punk, anor techie flair
-
-**Magic**
-Spiritually adept with abilities to sense or manipulate the ’supernatural’
-
-**Endothermic**
-Excessively cold blooded and require outside heat to sustain bodily reactions. Many steal enough heat to freeze their surroundings
-
-**Avian**
-Of, relating to, or characteristic of birds
-
-**Mechanical**
-Some call them robots, but these souls are as dependent on their chassis as people are as dependent on their bodies.
-
-**Algorithmic**
-Machine sentient intelligence comes in many forms, but these are not dependent on any particular chassis.
-
-**Energetic**
-Bodies consist of highly energized matter. The total of their body might be split between dimensions or planes
-
-**Entropic**
-Embody chaos in one of its infinite forms, life is merely an empirical quantitation
+| Adaptation | What it means |
+|------------|---------------|
+| **Cenozoic** | Conform to modern era evolutionary norms |
+| **Decrepit** | Barely held together, hardly alive |
+| **Angelic** | Beautiful, graceful, heavenly beings |
+| **Brutal** | Tend towards excessive violence |
+| **Arboreal** | Look as if they live among the trees |
+| **Astral** | Look as if they live among the stars, carrying interesting adaptations |
+| **Telekinetic** | Physical traits tend to recede in favor of greater mental control |
+| **Glitch** | Genetic mishaps. Favor Fringe, goth, angsty, punk, anor techie flair |
+| **Magic** | Spiritually adept with abilities to sense or manipulate the ’supernatural’ |
+| **Endothermic** | Excessively cold blooded and require outside heat to sustain bodily reactions. Many steal enough heat to freeze their surroundings |
+| **Avian** | Of, relating to, or characteristic of birds |
+| **Mechanical** | Some call them robots, but these souls are as dependent on their chassis as people are as dependent on their bodies. |
+| **Algorithmic** | Machine sentient intelligence comes in many forms, but these are not dependent on any particular chassis. |
+| **Energetic** | Bodies consist of highly energized matter. The total of their body might be split between dimensions or planes |
+| **Entropic** | Embody chaos in one of its infinite forms, life is merely an empirical quantitation |
 
 
 ## KEAL Means {#keal_means}
 
-Each card has a unique set of qualities used in attack and defense called KEAL means. These must be injured or broken to defeat the card. See [Attack, Defense, Retreat, and Healing](#ADRH). Each part is composed of a material with archetypal qualities and is influenced by the habitat of the card. By the way, KEAL stands for **K**eep **E**veryone **AL**ive and emphasizes the importance of every card you play.
+Each card has a unique set of qualities used in attack and defense called KEAL means. These must be injured or broken to defeat the card. See [Attack, Defense, Retreat, and Healing](#ADRH). Each part is composed of a material with adaptations of its own and is influenced by the habitat of the card. By the way, KEAL stands for **K**eep **E**veryone **AL**ive and emphasizes the importance of every card you play.
 
 
-### Archetypal Material {#materials}
+### Materials {#materials}
 
-KEAL means represent some physical trait or object that helps represent the soul it belongs to. These are all made of some manner of matter or energy, and can be thought of as materials. These materials share the same archetypal adaptations presented by the [Archetypal Adaptations Overview](#adaptation_overview) which are also used for the card's Archetypal Gene. The major difference between these qualities is that an Archetypal Gene represents its general adaptation, where KEAL means detail the card's individual preferences/traits. Where each card only has one archetypal adaptation representing its Archetypal Gene, each KEAL means may be represented by 3 archetypal adaptations. These bonuses stack and counteract each other, where each archetypal adaptation of the attacking KEAL means interacts with each adaptation of the defending KEAL means. Use the [fists tool](#fists_tool) in the tool bar on kipukas.cards to determine the roll modifier between KEAL means for a given attack.
+KEAL means represent some physical trait or object that helps represent the soul it belongs to. These are all made of some manner of matter or energy, and can be thought of as materials. These materials share the same adaptations presented by [The Adaptive Codex](#adaptation_overview) which are also used for the card's core adaptation. The major difference between these qualities is that a core adaptation represents the soul's general adaptation, where KEAL means detail the card's individual preferences/traits. Where each card only has one core adaptation, each KEAL means may be represented by 3 adaptations. These bonuses stack and counteract each other, where each adaptation of the attacking KEAL means interacts with each adaptation of the defending KEAL means. Use the [fists tool](#fists_tool) in the tool bar on kipukas.cards to determine the roll modifier between KEAL means for a given attack.
 
 
 ### Habitat {#habitat}
@@ -349,9 +322,9 @@ Whether by God or by man, this is where the soul was created to live. Group effe
 - *Secondary Effect:* Nomads swim by rolling a D6 with the result of 1 or 2
 
 
-## Archetypal Gene (Final Blow) {#archetypal_gene}
+## Core Adaptation (Final Blow) {#core_adaptation}
 
-This is the predominate structure of the soul. After inflicting the necessary number of injuries on the card, you must best the card in a crushing final attack. This pits the inner-self of each soul against one another. Each soul possesses a core [archetypal adaptation](#adaptation_overview) and a [motivation](#motivation) which effects the roll of a [Final Blow](#final_blow) attack. Group effects, from a [personal effect](#personal_effects) for example, might be applied based on the soul.
+This is the predominate structure of the soul. After inflicting the necessary number of injuries on the card, you must best the card in a crushing final attack. This pits the inner-self of each soul against one another. Each soul possesses a core [adaptation](#adaptation_overview) and a [motivation](#motivation) which effects the roll of a [Final Blow](#final_blow) attack. Group effects, from a [personal effect](#personal_effects) for example, might be applied based on the soul.
 
 
 ### Motivation (Final Blow) {#motivation}
@@ -371,14 +344,14 @@ The Society effect belongs to the soul attacking in the Final Blow; the Self and
 
 ### Motivation Anagram {#motive_interactions}
 
-This shows the effects on the previous page overlaid on the additional attack bonus which motivation provides. If there is an interaction between the motive types it add an additional 10 to the attack roll in the direction of the arrow. For example, if a soul card with the corporal (worldly) Service motivation attacks a soul card with the worldly Satisfaction motivation it gains 10 to its original attack roll. Likewise if the Spectral Possessor motivation attacks the Spectral Conscience motive it gains 10 for its attack. Worldly and Spectral motives do not interact. The fists tool also works for determining motive typing bonuses. Just remember to set the archetype to a single archetypal gene not a KEAL means.
+This shows the effects on the previous page overlaid on the additional attack bonus which motivation provides. If there is an interaction between the motive types it add an additional 10 to the attack roll in the direction of the arrow. For example, if a soul card with the corporal (worldly) Service motivation attacks a soul card with the worldly Satisfaction motivation it gains 10 to its original attack roll. Likewise if the Spectral Possessor motivation attacks the Spectral Conscience motive it gains 10 for its attack. Worldly and Spectral motives do not interact. The fists tool also works for determining motive typing bonuses. Just remember to give the tool each soul's single core adaptation, not a KEAL means.
 
 ![motive diagram](./images/motives.jxl)
 
 
 ### Fists Tool {#fists_tool}
 
-Use the **fists tool** on kipukas.cards to determine the typing match-ups for KEAL means and Archetypal Gene. Click the fists icon in the toolbar to open it. It works in both **local (single-player)** and **multiplayer** modes — in multiplayer, both players submit their choices simultaneously and the tool reveals the result with all applicable modifiers. For detailed instructions on both modes see [Using the Binder](/using_the_binder#fists-tool).
+Use the **fists tool** on kipukas.cards to determine the typing match-ups for KEAL means and core adaptations. Click the fists icon in the toolbar to open it. It works in both **local (single-player)** and **multiplayer** modes — in multiplayer, both players submit their choices simultaneously and the tool reveals the result with all applicable modifiers. For detailed instructions on both modes see [Using the Binder](/using_the_binder#fists-tool).
 
 
 ## Tameability {#tameability}
@@ -389,7 +362,7 @@ A species is tame once what you bring to it stacks equally with its tameability.
 
 | What you bring | Worth | Where it comes from |
 |-|-|-|
-| Affinity | 3 | You declared the species' archetypal adaptation as your [affinity](#affinity) at the start of the game. All or nothing. |
+| Affinity | 3 | You declared the species' adaptation as your [affinity](#affinity) at the start of the game. All or nothing. |
 | Card effects | up to 3 | Other souls and equipment played in order to wrangle the species. These come and go during the game. |
 | Loyalty | up to 4 | Your history with that card, which is the only part that carries from one game to the next. See [Loyalty](#affinity). |
 
@@ -427,7 +400,7 @@ In certain circumstances, i.e. loitering (more than 1 day) in your opponent's ca
 
 Affinity is a choice you make for one game. Loyalty is the history you build with a card over many. Both are tracked on kipukas.cards, though the feature is still in early development and may change.
 
-**Affinity:** At the start of a game you declare an affinity for one [Archetypal Adaptation](#adaptation_overview), and it stands for the whole game. It is the same for every player, however long they have played: affinity does not grow. When a soul card's archetypal adaptation matches your declared affinity:
+**Affinity:** At the start of a game you declare an affinity for one [adaptation](#adaptation_overview), and it stands for the whole game. It is the same for every player, however long they have played: affinity does not grow. When a soul card's adaptation matches your declared affinity:
 
 - you receive a **+3 bonus to attack and defense rolls** made for that card, [Final Blow](#final_blow) included;
 - if the card is a species, your affinity is worth 3 towards taming it.
@@ -457,13 +430,13 @@ Track injuries using the **damage tracker** on each card's page on kipukas.cards
 
 ### Methods of Attack Against KEAL Means {#attack}
 
--   The default will be dice based attacking. The attacking die (dice) will be determined by the attacking card. [Archetypal Material](materials) and [Habitat](#habitat) bonuses may apply. Check the typing tools and guides for applicable bonuses.
+-   The default will be dice based attacking. The attacking die (dice) will be determined by the attacking card. [Materials](#materials) and [Habitat](#habitat) bonuses may apply. Check the typing tools and guides for applicable bonuses.
 -   Some cards will support mini-games where appropriate, i.e. a thief themed card may involve a timed lock picking competition.
 
 
 ### Methods of Defense Against KEAL Means {#defense}
 
--   The default will be dice based defending. The defending die type will be determined by the defending card. [Archetypal Material](materials) and [Habitat](#habitat) bonuses may apply. Check the typing guides for applicable bonuses.
+-   The default will be dice based defending. The defending die type will be determined by the defending card. [Materials](#materials) and [Habitat](#habitat) bonuses may apply. Check the typing guides for applicable bonuses.
 -   When defending against mini-games there are a few options
     1.  Beat them at their own game
     2.  Attack them before they can attack you
@@ -472,7 +445,7 @@ Track injuries using the **damage tracker** on each card's page on kipukas.cards
 
 ### Final Blow {#final_blow}
 
-Once a soul’s KEAL means count is maxed, it may be engaged in a final attack. This must be won in order to waste the soul under attack. This attack uses the same dice as the cards use for KEAL means, but compares the cards' [Archetypal Gene](#archetypal_gene) rather than a chosen KEAL means. Additionally, each cards' fundamental [motivation](#motivation) may help them conquer or live to see a new day. If the attack is lost, then the attack against the downed soul comes to a close. If the attack is won, the defender is wasted. See [Discarding Cards and Deck Runout](#discarding_runout).
+Once a soul’s KEAL means count is maxed, it may be engaged in a final attack. This must be won in order to waste the soul under attack. This attack uses the same dice as the cards use for KEAL means, but compares the cards' [core adaptations](#core_adaptation) rather than a chosen KEAL means. Additionally, each cards' fundamental [motivation](#motivation) may help them conquer or live to see a new day. If the attack is lost, then the attack against the downed soul comes to a close. If the attack is won, the defender is wasted. See [Discarding Cards and Deck Runout](#discarding_runout).
 
 
 ### Brawl in the Event of a Tie {#brawl}
@@ -537,7 +510,7 @@ This bout is taking place in territory 7 (highlighted with pink) which, as indic
 |                |          |
 |----------------|----------|
 | Affinity Declared | Avian |
-| Archetypal Adaption | Avian |
+| Core Adaptation | Avian |
 | Brawl Power | HMPU |
 | Game Effects | None |
 | Motivation | Passion |
@@ -556,7 +529,7 @@ This bout is taking place in territory 7 (highlighted with pink) which, as indic
 |                   |          |
 |-------------------|----------|
 | Affinity Declared | Decrepit |
-| Archetypal Adaption | Avian |
+| Core Adaptation | Avian |
 | Brawl Power | ZrrD |
 | Game Effects | Opponent must roll Std. detection (D20: 1, 2, 3, 4) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.  |
 | Motivation | Satisfaction |
@@ -571,7 +544,7 @@ This bout is taking place in territory 7 (highlighted with pink) which, as indic
 
 #### Combat Setup {#ce_setup}
 
-In the above examples, we have our character, Hilbert, locked in battle with a species card called the Myrthvither Raven. The defending card's (Hilbert's) archetypal adaptation matches the player's declared affinity, so the card receives a bonus of 3 to all rolls made by the card. The first attack launched will be a KEAL means attack. The habitat of this card is forest and the battle, according to the geography, is taking place in a forest. This gives the defender a bonus to each battle roll made in this territory. Unfortunately, the attacker is a nomad, which neutralizes this bonus. Don't worry we will get back at the opponent. In this case, neither card's habitat's secondary effect kicks in. Next, each player chooses a KEAL means. With the [fists tool](#fists_tool) in multiplayer mode, each player submits their choice on their own device and the tool reveals both at the same time. Without it, each player writes their choice down (a mini dry erase board is handy for this) and, on the count of three, players reveal their choice to one another at the same time. These will be the keal means used for the remainder of this combat.
+In the above examples, we have our character, Hilbert, locked in battle with a species card called the Myrthvither Raven. The defending card's (Hilbert's) adaptation matches the player's declared affinity, so the card receives a bonus of 3 to all rolls made by the card. The first attack launched will be a KEAL means attack. The habitat of this card is forest and the battle, according to the geography, is taking place in a forest. This gives the defender a bonus to each battle roll made in this territory. Unfortunately, the attacker is a nomad, which neutralizes this bonus. Don't worry we will get back at the opponent. In this case, neither card's habitat's secondary effect kicks in. Next, each player chooses a KEAL means. With the [fists tool](#fists_tool) in multiplayer mode, each player submits their choice on their own device and the tool reveals both at the same time. Without it, each player writes their choice down (a mini dry erase board is handy for this) and, on the count of three, players reveal their choice to one another at the same time. These will be the keal means used for the remainder of this combat.
 
 #### Defense {#ce_defense_action}
 
@@ -583,7 +556,7 @@ Now Hilbert has several options. If he is worried about the raven receiving rein
 
 #### Clutching Victory {#ce_victory}
 
-Here we could easily assume the raven was wasted on Hilbert's counter offensive. Instead, let's pretend that the Myrthvither Raven is now equipped with some item that gives it one additional KEAL means to lose. This would mean that it was not downed when Hilbert struck: his counter offensive cost it that extra KEAL means instead of wasting it, and only now is it downed and vulnerable to the [Final Blow](#final_blow). Now Hilbert presses the attack and engages in the Final Blow. Given that both cards have the Avian archetypal adaptation neither is at a disadvantage since two Avian adaptations do not interact. Additionally, neither motive has an advantage against the other: because Passion and Satisfaction do not interact, Hilbert does not receive the +10 bonus to the attack roll. However, the Myrthvither Raven's Satisfaction is in the Self preservation triad of [motivation](#motivation), so it may attempt a [retreat](#retreat) before the Final Blow. Let's assume the raven's escape fails. Hilbert's Passion is in the Support preservation triad, which would nullify an attacker's first win were he the one defending a Final Blow; while he attacks, it does nothing for him. If the Final Blow is successful, then the defender normally gets wasted and moves out of play. See [Discarding Cards and Deck Runout](#discarding_runout). If at any point the sum of the rolls and bonuses were tied, the battle match would end with a [brawl](#brawl). Let's assume the raven receives its final miracle and ties with Hilbert thereby starting a brawl. When we compare the value of Hilbert's HMPU, to the Myrthvither Raven's ZrrD. we see that Hilbert triumphs with a capital H over a capital Z. The battle is won, now Hilbert can return to his kingly diggs and reap the spoils of his victory! (or the game will continue on, just don't tell him that!)
+Here we could easily assume the raven was wasted on Hilbert's counter offensive. Instead, let's pretend that the Myrthvither Raven is now equipped with some item that gives it one additional KEAL means to lose. This would mean that it was not downed when Hilbert struck: his counter offensive cost it that extra KEAL means instead of wasting it, and only now is it downed and vulnerable to the [Final Blow](#final_blow). Now Hilbert presses the attack and engages in the Final Blow. Given that both cards have the Avian adaptation neither is at a disadvantage since two Avian adaptations do not interact. Additionally, neither motive has an advantage against the other: because Passion and Satisfaction do not interact, Hilbert does not receive the +10 bonus to the attack roll. However, the Myrthvither Raven's Satisfaction is in the Self preservation triad of [motivation](#motivation), so it may attempt a [retreat](#retreat) before the Final Blow. Let's assume the raven's escape fails. Hilbert's Passion is in the Support preservation triad, which would nullify an attacker's first win were he the one defending a Final Blow; while he attacks, it does nothing for him. If the Final Blow is successful, then the defender normally gets wasted and moves out of play. See [Discarding Cards and Deck Runout](#discarding_runout). If at any point the sum of the rolls and bonuses were tied, the battle match would end with a [brawl](#brawl). Let's assume the raven receives its final miracle and ties with Hilbert thereby starting a brawl. When we compare the value of Hilbert's HMPU, to the Myrthvither Raven's ZrrD. we see that Hilbert triumphs with a capital H over a capital Z. The battle is won, now Hilbert can return to his kingly diggs and reap the spoils of his victory! (or the game will continue on, just don't tell him that!)
 
 
 ## Terrain Features {#terrain_features}
@@ -694,7 +667,7 @@ Many games have a mechanic where the card that you just played can't attack in t
 
 ## Building Decks {#building_decks}
 
-Decks are built gradually in Kipukas. To keep barriers to entry as low as possible we offer a starter kit that includes a starter map (changes by season), a starter deck or two of your choice (at first only the founder's deck is available, but more archetypal adaptation specific starter decks will be produced), and two sets of tokens. Growing your deck after you purchase a starter kit (or if you are ambitious, before ever purchasing one) involves purchasing other starter decks separately, purchasing individual cards from kipukas.com, purchasing and waiting out the incubation period for incubation cards, or trading with people that you trust. Kipukas cards are valuable pieces of fine art, as such we take their trade and resell seriously. You can request any sell or trade to be brokered through Kipukas. A brokered trade will involve both parties sending their cards to Kipukas. Each card in the trade will be authenticated using our 7 factor authentication process. If all cards involved in the trade are presumed authentic, we will complete the trade and send the cards to their new owners. If any cards are found to be inauthentic the trade will be canceled, the authentic cards will be returned to their owners and the inauthentic cards will be retained by Kipukas. This process protects your information as neither party gets to know the other’s address while protecting you from counterfeit cards. Kipukas will also put cards that you want to trade, sell, or auction on our website and inform you of offers as they are made. Keep watch for Kipukas Trade Deals, where we offer an exceptional trade from time to time (frequency increases as customer base builds).  
+Decks are built gradually in Kipukas. To keep barriers to entry as low as possible we offer a starter kit that includes a starter map (changes by season), a starter deck or two of your choice (at first only the founder's deck is available, but more adaptation-specific starter decks will be produced), and two sets of tokens. Growing your deck after you purchase a starter kit (or if you are ambitious, before ever purchasing one) involves purchasing other starter decks separately, purchasing individual cards from kipukas.com, purchasing and waiting out the incubation period for incubation cards, or trading with people that you trust. Kipukas cards are valuable pieces of fine art, as such we take their trade and resell seriously. You can request any sell or trade to be brokered through Kipukas. A brokered trade will involve both parties sending their cards to Kipukas. Each card in the trade will be authenticated using our 7 factor authentication process. If all cards involved in the trade are presumed authentic, we will complete the trade and send the cards to their new owners. If any cards are found to be inauthentic the trade will be canceled, the authentic cards will be returned to their owners and the inauthentic cards will be retained by Kipukas. This process protects your information as neither party gets to know the other’s address while protecting you from counterfeit cards. Kipukas will also put cards that you want to trade, sell, or auction on our website and inform you of offers as they are made. Keep watch for Kipukas Trade Deals, where we offer an exceptional trade from time to time (frequency increases as customer base builds).  
 As for recipes, you can submit a request for the recipe card with your next order. Recipes also act as information that players can trade. Standardly, one recipe is given out with the purchase of three cards or three recipes with the purchase of one starter pack. If a certain recipe is requested in the order notes, it will replace one of the random recipes you would have received.
 
 ### Deck Structure {#deck_structure}
@@ -715,7 +688,7 @@ As for recipes, you can submit a request for the recipe card with your next orde
 | Incubation | 0 |
 
 ### Incubation Cards {#incubation_cards}
-These cards can be purchased, traded, won or given away just as all the other card types; however, these cannot be played. Instead, they represent an incubation time which, when complete, allows them to be traded for a soul. In time, a soul you came to own this way may come with loyalty already earned. See [Affinity](#affinity). The longer the incubation period, the rarer the card Kipukas will send to you. The prices of these cards are lower than the equivalent character or species available for purchase. Also, incubation cards allow access to the rarest card categories, normally reserved for competition winners and special event giveaways, if you are willing to wait out a long incubation period. The number of these cards is fixed for each category, so when they sell out, you will have to wait until one of the incubation cycles completes in order to incubate a soul of your own. For the unparalleled and winners circle rarity cards, you will be allowed to request an Archetypal Gene. If you wish, you may also submit an artist’s rendition of the card with a backstory, then request that the card be incubated. It is not a guarantee that it will be produced; however, it may be considered.
+These cards can be purchased, traded, won or given away just as all the other card types; however, these cannot be played. Instead, they represent an incubation time which, when complete, allows them to be traded for a soul. In time, a soul you came to own this way may come with loyalty already earned. See [Affinity](#affinity). The longer the incubation period, the rarer the card Kipukas will send to you. The prices of these cards are lower than the equivalent character or species available for purchase. Also, incubation cards allow access to the rarest card categories, normally reserved for competition winners and special event giveaways, if you are willing to wait out a long incubation period. The number of these cards is fixed for each category, so when they sell out, you will have to wait until one of the incubation cycles completes in order to incubate a soul of your own. For the unparalleled and winners circle rarity cards, you will be allowed to request a core adaptation. If you wish, you may also submit an artist’s rendition of the card with a backstory, then request that the card be incubated. It is not a guarantee that it will be produced; however, it may be considered.
 
 ## Maps (The Kipukas) {#maps}
 
