@@ -343,7 +343,7 @@ The Society effect belongs to the soul attacking in the Final Blow; the Self and
 
 This shows the effects on the previous page overlaid on the additional attack bonus which motivation provides. If there is an interaction between the motive types it add an additional 10 to the attack roll in the direction of the arrow. For example, if a soul card with the corporal (worldly) Service motivation attacks a soul card with the worldly Satisfaction motivation it gains 10 to its original attack roll. Likewise if the Spectral Possessor motivation attacks the Spectral Conscience motive it gains 10 for its attack. Worldly and Spectral motives do not interact. The fists tool also works for determining motive typing bonuses. Just remember to give the tool each soul's single core adaptation, not a KEAL means.
 
-![motive diagram](./images/motives.jxl)
+![motive diagram](./images/motives.jxl)<!-- vision -->
 
 
 ### Fists Tool {#fists_tool}
