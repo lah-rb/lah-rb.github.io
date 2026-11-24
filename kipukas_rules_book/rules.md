@@ -69,7 +69,7 @@ This organizes the play by keeping track of which cards are in which territory
 **[Card Decks](#building_decks)**
 One deck per player. Both must be built with 30 cards and should meet the criteria listed at Building Decks.
 
-**initiative Token**
+**Initiative Token**
 The player who holds this token holds the power to play first next round.
 
 **Phone Stands**
@@ -130,7 +130,7 @@ The slot numbers reference the territory numbers on the board. When cards are pl
 
 1.  Place the 3D map on the outlined square printed on the mat. Gather and place the required game pieces next to both players.
 2.  Unlock your device, turn off screen sleep (using a caffeine mode app is recommended), then visit kipukas.cards (ideally on a chromium based browser). Also, it is best if your device has a fully functioning front facing "Selfie" Camera
-3.  Each player declares an affinity for one adaptation for use for the entire game. Say “The blank are my crux.” where blank is an adaptation. For example, “The brutal are my crux.” See[Affinity](#affinity). (For the list of adaptations, see [The Adaptive Codex](#adaptation_overview))
+3.  Each player declares an affinity for one adaptation for use for the entire game. Say "My affinity is with the blank." where blank is an adaptation. For example, "My affinity is with the brutal." See [Affinity](#affinity). (For the list of adaptations, see [The Adaptive Codex](#adaptation_overview))
 4.  Determine who places their capital first. Players should each roll a D6. The player with the higher roll will place their capital first. In trade, the player with the lower roll will receive initiative for the first in-game turn. Alternatively, upon agreement between both parties, players may decide who takes which starting advantage.
 5.  One player takes the first territory by placing their capital, the other player then takes a territory with their capital. After this, each player makes claims with base camps until both players have 3 territories. This will leave 2 to 6 territories unclaimed, depending on the map in use.
 6.  Place the personal effect card that you will be using in front of you. You are not obligated to reveal what it does until you use it. If you do not have a personal effect card, use the default effect. See [Personal Effects](#personal_effects) Note: Starter Decks do not include personal effect cards
@@ -181,7 +181,7 @@ Once both players have exhausted the moves they want to make, either player may 
 
 ### Storm Actions (Lightning / Wind) {#storm}
 
-Take Shelter! If a storm is rolled, any card caught in it (not within a capital or base camp) will take KEAL means damage and any downed cards will be wasted. See [KEAL Means Damage, Healing, and Tolerance](#keal_means_DHT).  
+Take Shelter! If a storm is rolled, any card caught in it (not within a capital or base camp) will take KEAL means damage and any downed cards will be wasted. See [KEAL Means Damage, Healing, and Tolerance](#keal_means_DHT). Some habitats change the damage a storm does; see [Habitat Effects](#habitat_effects).  
 
 **Note:**  
 > Storm rolls apply to both players at the same time.  
@@ -211,7 +211,6 @@ These are the slight variations between cards. Some variations are planned, whil
 
 **Apply effect to all battle rolls:**
 - **Affinity Type** If the card's adaptation matches the player's declared [affinity](#affinity) type, add 3 to every roll made for that card, attacking or defending
-- **Habitat** When the [geography](#geography) of a territory matches a soul’s habitat apply the primary habitat bonus; otherwise, check if the secondary bonus applies.
 
 **Apply effect to KEAL means rolls:**
 - **Materials** Check if the KEAL means' [materials](#materials) interact using the fists tool on kipukas.cards. If so, apply modifier to attack roll.
@@ -270,7 +269,7 @@ These are the fifteen adaptations. A soul's core adaptation and the materials of
 
 ## KEAL Means {#keal_means}
 
-Each card has a unique set of qualities used in attack and defense called KEAL means. These must be injured or broken to defeat the card. See [Attack, Defense, Retreat, and Healing](#ADRH). Each part is composed of a material with adaptations of its own and is influenced by the habitat of the card. By the way, KEAL stands for **K**eep **E**veryone **AL**ive and emphasizes the importance of every card you play.
+Each card has a unique set of qualities used in attack and defense called KEAL means. These must be injured or broken to defeat the card. See [Attack, Defense, Retreat, and Healing](#ADRH). Each part is composed of a material with adaptations of its own. By the way, KEAL stands for **K**eep **E**veryone **AL**ive and emphasizes the importance of every card you play.
 
 
 ### Materials {#materials}
@@ -278,34 +277,30 @@ Each card has a unique set of qualities used in attack and defense called KEAL m
 KEAL means represent some physical trait or object that helps represent the soul it belongs to. These are all made of some manner of matter or energy, and can be thought of as materials. These materials share the same adaptations presented by [The Adaptive Codex](#adaptation_overview) which are also used for the card's core adaptation. The major difference between these qualities is that a core adaptation represents the soul's general adaptation, where KEAL means detail the card's individual preferences/traits. Where each card only has one core adaptation, each KEAL means may be represented by 3 adaptations. These bonuses stack and counteract each other, where each adaptation of the attacking KEAL means interacts with each adaptation of the defending KEAL means. Use the [fists tool](#fists_tool) in the tool bar on kipukas.cards to determine the roll modifier between KEAL means for a given attack.
 
 
-### Habitat {#habitat}
+## Habitat {#habitat}
 
-Whether by God or by man, this is where the soul was created to live. Group effects might be applied based on habitat. Bonuses are applied to all battle rolls, KEAL means bouts and the [Final Blow](#final_blow) alike. See the next page for habitat types and effects. Also see [Maps (The Kipukas): Geography](#geography).
+Whether by God or by man, this is where the soul was created to live. Habitat shapes how a soul gets across the kipuka: how it moves through a territory, crosses water, and weathers storms. Each territory's [geography](#geography) brings the effects of its habitat, listed below. Card effects may also target souls by habitat. Habitat does not modify battle rolls: KEAL means bouts and the [Final Blow](#final_blow) are fought the same in any territory.
 
 
 ### Habitat Effects {#habitat_effects}
 
 **Mountain**
-- *Primary Effect:* Add 2 to mountain dweller rolls  
-- *Secondary Effect:* Take two from plains dweller rolls
+- *Primary Effect:* Mountaineers are not fazed by thin air, steep slopes or loose rock and move normally.
+- *Secondary Effect:* Other souls have one less space of Movement Range on any day they enter or cross a mountain territory.
 
 **Forest**
-- *Primary Effect:* Add 2 to forest dweller rolls  
-- *Secondary Effect:* Take two from plains dweller rolls
+- *Primary Effect:* Foresters skillfully read the terrain, navigate the canopy, and track wildlife to cross safely.
+- *Secondary Effect:* Other souls get lost. While in a forest territory they move as a [rogue](#rogue) does: number the paths from their stand 1-6 and roll a D6 for each step.
 
 **Plains**
-- *Primary Effect:* Add 3 to plains dweller rolls  
-- *Secondary Effect:* Heal revealed souls in territory 1 KEAL Means per 2 turns rested, territory must be uncontested
+- *Primary Effect:* Plains dwellers know the only safe shelter is a sturdy one and take no storm damage in the plains.
+- *Secondary Effect:* Other souls receive 2 storm damage instead of 1 in the plains.
 
 **Water**
 - *Primary Effect:* Aquatic dwellers move in water without boats or rolling to swim  
-- *Secondary Effect:* Other souls swim by rolling 2 D6 and obtaining 2+2: a 2 on each die. A boat card may also be used.
+- *Secondary Effect:* Other souls either need to ride a boat or swim to cross. Boats are [crafted](#crafting). Souls swim by rolling 2+2: a 2 on each of two D6. 🐟
 
-**Heavens**
-- *Primary Effect:* Heavens dwellers may fly over spaces without interacting with the cards in the territory below.  
-- *Secondary Effect:* Typically have high movement ability
-
-**Volcanic**
+**Volcanic Ground**
 - *Primary Effect:* Volcanic dwellers are immune to volcanic area damage  
 - *Secondary Effect:* Souls take 1 KEAL means damage once per diel cycle
 
@@ -317,9 +312,11 @@ Whether by God or by man, this is where the soul was created to live. Group effe
 - *Primary Effect:* Occupy no space in territory  
 - *Secondary Effect:* Are unable to take or hold base camps or capitals
 
+**Heavens**
+- *Primary Effect:* Heavens dwellers fly over territory without interacting with the cards in the territory below during movement. This does not apply to the territory they land in.
+
 **Nomad**
-- *Primary Effect:* Habitat effects do not apply to battles with nomads  
-- *Secondary Effect:* Nomads swim by rolling a D6 with the result of 1 or 2
+- *Primary Effect:* Nomads understand many environments, read the weather and know when to shelter. They take one less storm damage: none from an ordinary storm, and 1 in the plains.
 
 
 ## Core Adaptation (Final Blow) {#core_adaptation}
@@ -368,7 +365,7 @@ A species is tame once what you bring to it stacks equally with its tameability.
 
 If the player chooses to play the creature untamed or the opponent reduces your control of the creature below its tameability then the creature becomes under its own influence, [rogue](#rogue). To bring it back under control, see [Taming Rogue Species](#taming). Additionally, some cards will specify an ability to be played at a lower tameability rating without going rogue. In exchange, certain KEAL means or play effects will be unavailable. These can be made available by staking effects equal to the tameability after the species enters play.
 
-Two things follow from the numbers. A player with no history with a card can bring 6 at most, so the hardest species answer only to those who have put in the days. And a species outside your declared affinity can be brought 7 at most, so the very hardest can only be controlled in a game where they are your crux.
+Two things follow from the numbers. A player with no history with a card can bring 6 at most, so the hardest species answer only to those who have put in the days. And a species outside your declared affinity can be brought 7 at most, so the very hardest can only be controlled in a game where their adaptation is your affinity.
 
 > Each species' page on kipukas.cards says whether it is under your control or rogue, and shows what your stack is made of. See [Using the Binder](/using_the_binder#tameability-progress) for details on the web app feature.
 
@@ -430,13 +427,13 @@ Track injuries using the **damage tracker** on each card's page on kipukas.cards
 
 ### Methods of Attack Against KEAL Means {#attack}
 
--   The default will be dice based attacking. The attacking die (dice) will be determined by the attacking card. [Materials](#materials) and [Habitat](#habitat) bonuses may apply. Check the typing tools and guides for applicable bonuses.
+-   The default will be dice based attacking. The attacking die (dice) will be determined by the attacking card. [Affinity](#affinity) and [materials](#materials) bonuses may apply. Check the typing tools and guides for applicable bonuses.
 -   Some cards will support mini-games where appropriate, i.e. a thief themed card may involve a timed lock picking competition.
 
 
 ### Methods of Defense Against KEAL Means {#defense}
 
--   The default will be dice based defending. The defending die type will be determined by the defending card. [Materials](#materials) and [Habitat](#habitat) bonuses may apply. Check the typing guides for applicable bonuses.
+-   The default will be dice based defending. The defending die type will be determined by the defending card. [Affinity](#affinity) and [materials](#materials) bonuses may apply. Check the typing guides for applicable bonuses.
 -   When defending against mini-games there are a few options
     1.  Beat them at their own game
     2.  Attack them before they can attack you
@@ -544,7 +541,7 @@ This bout is taking place in territory 7 (highlighted with pink) which, as indic
 
 #### Combat Setup {#ce_setup}
 
-In the above examples, we have our character, Hilbert, locked in battle with a species card called the Myrthvither Raven. The defending card's (Hilbert's) adaptation matches the player's declared affinity, so the card receives a bonus of 3 to all rolls made by the card. The first attack launched will be a KEAL means attack. The habitat of this card is forest and the battle, according to the geography, is taking place in a forest. This gives the defender a bonus to each battle roll made in this territory. Unfortunately, the attacker is a nomad, which neutralizes this bonus. Don't worry we will get back at the opponent. In this case, neither card's habitat's secondary effect kicks in. Next, each player chooses a KEAL means. With the [fists tool](#fists_tool) in multiplayer mode, each player submits their choice on their own device and the tool reveals both at the same time. Without it, each player writes their choice down (a mini dry erase board is handy for this) and, on the count of three, players reveal their choice to one another at the same time. These will be the keal means used for the remainder of this combat.
+In the above examples, we have our character, Hilbert, locked in battle with a species card called the Myrthvither Raven. The defending card's (Hilbert's) adaptation matches the player's declared affinity, so the card receives a bonus of 3 to all rolls made by the card. The first attack launched will be a KEAL means attack. The battle is taking place in a forest, which is Hilbert's habitat, but [habitat](#habitat) does not change battle rolls: it matters for how souls move through the territory and weather its storms. Next, each player chooses a KEAL means. With the [fists tool](#fists_tool) in multiplayer mode, each player submits their choice on their own device and the tool reveals both at the same time. Without it, each player writes their choice down (a mini dry erase board is handy for this) and, on the count of three, players reveal their choice to one another at the same time. These will be the keal means used for the remainder of this combat.
 
 #### Defense {#ce_defense_action}
 
@@ -692,7 +689,7 @@ These cards can be purchased, traded, won or given away just as all the other ca
 
 ## Maps (The Kipukas) {#maps}
 
-Maps are 3D representations of territory and control. Each map hosts stands that represent traveling time and 8 to 12 territories that represent control. Each territory can host a max of 3 souls per player. In each territory there are stands for soul tokens and stands for base camp or capital tokens. Soul tokens represent the position of a revealed soul, while square base camps and capitals act as points of entry for new souls, a place for revealed or unrevealed souls to stay, and represent control of a territory. Capitals act the same as base camps, but are particularly important to game play because your opponent will not be able to take your capital until they take all other territories on the board. Territories also represent opportunities or dangers for souls which typically dwell in or avoid the geography. See [Character and Species (Soul) Cards: KEAL Means: Habitat](#habitat) and [Maps (The Kipukas): Geography](#geography). For competition purposes, only Kipukas produced boards are allowed. We do encourage adding adornments and personal flair to show off!
+Maps are 3D representations of territory and control. Each map hosts stands that represent traveling time and 8 to 12 territories that represent control. Each territory can host a max of 3 souls per player. In each territory there are stands for soul tokens and stands for base camp or capital tokens. Soul tokens represent the position of a revealed soul, while square base camps and capitals act as points of entry for new souls, a place for revealed or unrevealed souls to stay, and represent control of a territory. Capitals act the same as base camps, but are particularly important to game play because your opponent will not be able to take your capital until they take all other territories on the board. Territories also represent opportunities or dangers for souls which typically dwell in or avoid the geography. See [Habitat](#habitat) and [Maps (The Kipukas): Geography](#geography). For competition purposes, only Kipukas produced boards are allowed. We do encourage adding adornments and personal flair to show off!
 
 
 ### Movement {#movement}
@@ -739,9 +736,9 @@ If you are not successful in taking the territory, your opponent is not obligate
 
 ### Geography {#geography}
 
-Each territory has a geography that corresponds to the map's topography. This geography offers habitat effects for the soul cards in the territory. See [Character and Species (Soul) Cards: KEAL Means: Habitat](#habitat).
+Each territory has a geography that corresponds to the map's topography. This geography offers habitat effects for the soul cards in the territory. See [Habitat](#habitat).
 
-In addition to the boat(s) marking the water habitats, Kipukas maps use docks to represent the points that souls can embark onto boats. Boats are played from the hand at docks. Boats can ferry a specified number of souls a given distance over a day. Once launched they can make land and be embarked from the last spot they landed. Either player may use a boat landed in an uncontended spot. Cards may attempt to swim by rolling 2 D6. If you roll 2 + 2 (a 2 on each die; a 1 and a 3 will not do) the card has successfully swum. It no longer needs to roll to continue swimming until it exits the water. Attempting to swim does not cost movement, but can only be attempted once per soul per day. You can attempt to swim by traversing any path leading to water.
+In addition to the boat(s) marking the water habitats, Kipukas maps use docks to represent the points that souls can embark onto boats. Boats are [crafted](#crafting), and a finished boat is played from the hand at a dock. Boats can ferry a specified number of souls a given distance over a day. Once launched they can make land and be embarked from the last spot they landed. Either player may use a boat landed in an uncontended spot. Cards may attempt to swim by rolling 2 D6. If you roll 2 + 2 (a 2 on each die; a 1 and a 3 will not do) the card has successfully swum. It no longer needs to roll to continue swimming until it exits the water. Attempting to swim does not cost movement, but can only be attempted once per soul per day. You can attempt to swim by traversing any path leading to water.
 
 
 ### Representation of Geography on the Kipuka {#geo_markers}
