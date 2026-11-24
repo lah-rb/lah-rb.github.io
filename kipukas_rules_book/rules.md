@@ -757,7 +757,7 @@ In addition to the boat(s) marking the water habitats, Kipukas maps use docks to
 
 ![modern home token](./images/modern_home.jxl)
 
-**Volcanic Habitat:** Modern House Geomarker
+**Volcanic Ground Habitat:** Modern House Geomarker
 
 ![boat token](./images/boat.jxl)
 

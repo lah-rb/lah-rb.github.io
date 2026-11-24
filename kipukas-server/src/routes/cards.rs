@@ -65,16 +65,18 @@ const VARIATIONS: [(&str, &str); 8] = [
     ("card", "Other"),
 ];
 
-/// The habitats the menu filters by, in the order it lists them.
-const HABITATS: [&str; 8] = [
+/// The habitats the menu filters by, as the card files and the rules name
+/// them, in the order the rules list them.
+const HABITATS: [&str; 9] = [
     "Mountain",
     "Forest",
     "Plains",
     "Water",
-    "Heavens",
-    "Volcanic",
+    "Volcanic Ground",
     "Underground",
-    "DigitalCloud",
+    "Digital Cloud",
+    "Heavens",
+    "Nomad",
 ];
 
 /// What the binder is showing.
@@ -289,7 +291,7 @@ fn render_box(value: &str, label: &str, ticked: bool, disabled: bool) -> String 
     format!(
         r#"<div><label><input type="checkbox" class="{class}" data-engine-post="/api/cards" data-engine-body="toggle={value}"{ticked}{disabled}>{label}</label></div>"#,
         class = BOX_CLASS,
-        value = value,
+        value = value.replace(' ', "%20"),
         label = label,
         ticked = if ticked { " checked" } else { "" },
         disabled = if disabled { " disabled" } else { "" },
@@ -587,6 +589,29 @@ mod tests {
         // Unticking one leaves the other.
         handle_post("toggle=Trap");
         assert_eq!(tiles(&handle("?columns=500")), shown);
+        reset();
+    }
+
+    #[test]
+    fn every_habitat_in_the_menu_finds_its_cards_and_no_card_has_another() {
+        for card in CARDS.iter() {
+            if let Some(habitat) = card.habitat {
+                assert!(HABITATS.contains(&habitat), "{}: habitat {:?} is not in the menu", card.slug, habitat);
+            }
+        }
+        for habitat in HABITATS {
+            reset();
+            handle_post("toggle=all");
+            let toggle = format!("toggle={}", habitat.replace(' ', "%20"));
+            let menu = handle("?menu=habitats");
+            assert!(menu.contains(&format!(r#"data-engine-body="{}""#, toggle)), "{}", habitat);
+            handle_post(&toggle);
+            let shown = tiles(&handle("?columns=500"));
+            assert!(!shown.is_empty(), "no card of habitat {}", habitat);
+            for slug in shown {
+                assert_eq!(CARDS.iter().find(|c| c.slug == slug).unwrap().habitat, Some(habitat), "{}", slug);
+            }
+        }
         reset();
     }
 
