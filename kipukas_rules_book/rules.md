@@ -471,7 +471,7 @@ If an attack results in a tie (the values of the attack and defense dice rolls, 
 | Aa9-                   | Aa9_                  | -(Dash) beats _(Underscore) |
 
 
-This applies to all tied rolls involving cards in combat, namely KEAL means and final rolls. By the way, brawl sequence are generated for every card at random. So an otherwise strong card can have a very weak brawl and weak cards can brawl hard.
+This applies to all tied rolls involving cards in combat, namely KEAL means and final rolls. By the way, brawl sequences are generated for every card at random. So an otherwise strong card can have a very weak brawl and weak cards can brawl hard. A brawl sequence is never reused once it is assigned to a card, and every card whose QR code works has one, so no two cards share a brawl sequence and a brawl always has a winner.
 
 
 ### Retreat and Reinforce {#retreat}
