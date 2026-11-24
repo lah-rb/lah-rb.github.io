@@ -362,7 +362,7 @@ document.addEventListener('alpine:init', () => {
       };
     },
 
-    sendMessage() {
+    async sendMessage() {
       const prompt = this.chatInput.trim();
       if (!prompt || this.chatStreaming) return;
 
@@ -372,21 +372,36 @@ document.addEventListener('alpine:init', () => {
 
       const contextPrompt = this._buildContextPrompt(prompt);
 
-      this._streamCompletion(contextPrompt)
-        .catch(() => {
-          // Fallback to HTTP
-          return this._sendHTTP(contextPrompt);
-        })
-        .catch(() => {
-          this.messages.push({
-            text: 'Sorry, something went wrong. Please try again.',
-            isUser: false,
-            streaming: false,
-          });
-        })
-        .finally(() => {
-          this.chatStreaming = false;
+      try {
+        // An answer with no text is asked for once more. A model can spend its
+        // whole answer budget thinking and write nothing, and the two-minute
+        // wait in _streamCompletion can run out before any text comes.
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const text = await this._ask(contextPrompt);
+          if (text.trim()) return;
+        }
+        this.messages.push({
+          text: "Sorry, I couldn't come up with an answer that time. Please try asking again.",
+          isUser: false,
+          streaming: false,
         });
+      } catch {
+        this.messages.push({
+          text: 'Sorry, something went wrong. Please try again.',
+          isUser: false,
+          streaming: false,
+        });
+      } finally {
+        this.chatStreaming = false;
+      }
+    },
+
+    /** One try at an answer: the stream, or HTTP if the stream fails. Resolves
+     * to the answer's text ('' when none came). */
+    _ask(prompt) {
+      return this._streamCompletion(prompt)
+        .catch(() => this._sendHTTP(prompt))
+        .then((result) => result?.text ?? '');
     },
 
     /**
@@ -434,15 +449,17 @@ document.addEventListener('alpine:init', () => {
               case 'next': {
                 const chunk = msg.payload?.data?.streamCompletion;
                 if (chunk) {
-                  accumulatedText += chunk.text;
-                  if (msgIndex === -1) {
+                  accumulatedText += chunk.text ?? '';
+                  // No bubble until there is text to show: an answer that
+                  // comes back empty is asked again, not shown empty.
+                  if (msgIndex === -1 && accumulatedText.trim()) {
                     this.messages.push({
                       text: accumulatedText,
                       isUser: false,
                       streaming: true,
                     });
                     msgIndex = this.messages.length - 1;
-                  } else {
+                  } else if (msgIndex >= 0) {
                     this.messages[msgIndex].text = accumulatedText;
                   }
                   if (chunk.isComplete) {
@@ -499,10 +516,11 @@ document.addEventListener('alpine:init', () => {
       })
         .then((r) => r.json())
         .then((data) => {
-          const result = data.data?.completion;
-          if (result?.text) {
-            this.messages.push({ text: result.text, isUser: false, streaming: false });
+          const text = data.data?.completion?.text ?? '';
+          if (text.trim()) {
+            this.messages.push({ text, isUser: false, streaming: false });
           }
+          return { text };
         });
     },
 
