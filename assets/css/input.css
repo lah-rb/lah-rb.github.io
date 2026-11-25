@@ -286,9 +286,10 @@ mark.search-highlight { background: #fde68a; padding: 0.1rem 0.2rem; border-radi
 .chat-bubble .markdown-content ol { margin-left: 1rem; margin-bottom: 0.5rem; }
 .chat-bubble .markdown-content ul { list-style-type: disc; }
 .chat-bubble .markdown-content ol { list-style-type: decimal; }
-.chat-bubble .markdown-content a { color: #6ee7b7; text-decoration: underline; text-decoration-color: rgba(110,231,183,0.4); text-underline-offset: 2px; }
-.chat-bubble .markdown-content a:hover { color: #a7f3d0; text-decoration-color: rgba(167,243,208,0.6); }
-.chat-bubble .markdown-content code { background: rgba(0,0,0,0.15); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-size: 0.85em; }
+/* Kippa's answers sit on a light bubble (emerald-50): links in emerald-700 */
+.chat-bubble .markdown-content a { color: #047857; text-decoration: underline; text-decoration-color: rgba(4,120,87,0.4); text-underline-offset: 2px; }
+.chat-bubble .markdown-content a:hover { color: #065f46; text-decoration-color: rgba(6,95,70,0.6); }
+.chat-bubble .markdown-content code { background: rgba(0,0,0,0.07); padding: 0.1rem 0.3rem; border-radius: 0.2rem; font-size: 0.85em; }
 .streaming-cursor::after { content: '▋'; animation: blink 1s infinite; color: #047857; }
 @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
 

@@ -254,19 +254,16 @@
         <!-- Chat panel -->
         <div x-show="chatOpen" x-cloak
              x-transition.duration.300ms
-             class="absolute bottom-16 right-0 w-80 sm:w-96 h-112 bg-emerald-950 rounded-2xl shadow-2xl border border-emerald-800 flex flex-col overflow-hidden"
+             class="absolute bottom-16 right-0 w-80 sm:w-96 h-112 bg-white rounded-2xl shadow-2xl border border-emerald-200 flex flex-col overflow-hidden"
              id="chat-panel">
-            <!-- Chat header -->
-            <div class="bg-emerald-900 px-4 py-3 flex items-center gap-2 border-b border-emerald-800 shrink-0">
-                <!-- Kippa as the button shows it, on a white tile so it reads on the dark header -->
-                <div class="w-7 h-7 bg-white rounded-lg flex items-center justify-center shrink-0">
-                    <img src="/assets/utility_images/kippa.svg" alt="" aria-hidden="true"
-                        width="250" height="225" class="w-5 h-auto">
-                </div>
-                <span class="font-semibold text-emerald-100 text-sm">Kippa — Rules Assistant</span>
+            <!-- Chat header: light, like the site's other panels, with Kippa as the button shows it -->
+            <div class="bg-emerald-50 px-4 py-3 flex items-center gap-2 border-b border-emerald-200 shrink-0">
+                <img src="/assets/utility_images/kippa.svg" alt="" aria-hidden="true"
+                    width="250" height="225" class="w-7 h-auto shrink-0">
+                <span class="font-semibold text-emerald-900 text-sm">Kippa — Rules Assistant</span>
                 <div class="flex-1"></div>
                 <div class="w-2 h-2 rounded-full"
-                     :class="chatConnected ? 'bg-green-500' : 'bg-gray-500'"
+                     :class="chatConnected ? 'bg-green-500' : 'bg-gray-400'"
                      :title="chatConnected ? 'Connected' : 'Disconnected'"></div>
             </div>
 
@@ -276,8 +273,8 @@
                     <div :class="msg.isUser ? 'flex justify-end' : 'flex justify-start'">
                         <div class="chat-bubble rounded-xl px-3 py-2"
                              :class="{
-                                 'bg-emerald-600 text-white rounded-br-sm': msg.isUser,
-                                 'bg-emerald-800 text-emerald-100 rounded-bl-sm': !msg.isUser,
+                                 'bg-emerald-700 text-white rounded-br-sm': msg.isUser,
+                                 'bg-emerald-50 text-slate-900 border border-emerald-200 rounded-bl-sm': !msg.isUser,
                                  'streaming-cursor': msg.streaming
                              }">
                             <div class="markdown-content"
@@ -288,15 +285,15 @@
             </div>
 
             <!-- Chat input -->
-            <form @submit.prevent="sendMessage()" class="border-t border-emerald-800 p-3 flex gap-2 shrink-0">
+            <form @submit.prevent="sendMessage()" class="border-t border-emerald-200 p-3 flex gap-2 shrink-0">
                 <input type="text" x-model="chatInput" placeholder="Ask Kippa..."
                     :placeholder="chatConnected ? 'Ask Kippa...' : 'Connecting...'"
                     :disabled="!chatConnected"
-                    class="flex-1 bg-emerald-900 border border-emerald-700 rounded-lg px-3 py-2 text-emerald-100 placeholder-emerald-500 text-sm focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                    class="flex-1 bg-white border border-emerald-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-emerald-600 disabled:opacity-50"
                     autocomplete="off">
                 <button type="submit"
                     :disabled="!chatConnected || chatStreaming"
-                    class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     x-text="chatStreaming ? '...' : 'Send'">Send</button>
             </form>
         </div>
