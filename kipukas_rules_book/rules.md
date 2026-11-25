@@ -5,7 +5,7 @@
 **Warnings before play:** 
 Kipukas uses many small game pieces to keep track of play. All pieces should be treated as **CHOKING HAZARDS and the game content is for people 13+ years of age.** Do not let children under or pets play with the pieces. At all times, it is the responsibility of the legal guardians to keep all pieces out of reach of children and pets.
 
-The included chat bot (Kippa) is an **alpha** feature to assist players in learning the rules. Kippa can hallucinate — the rules text is always the canonical source. Interactions may be anonymously logged for debugging and improvement; no personal or identifying data is ever collected. For the full list of limitations see [Using the Binder](/using_the_binder#kippa).
+The included chat bot (Kippa) is an **alpha** feature to assist players in learning the rules. Kippa can hallucinate — the rules text is always the canonical source. Interactions may be anonymously logged for debugging and improvement; no personal or identifying data is ever collected. For the full list of limitations see [Using the Binder](/using_the_binder#kippa) in the About Kipukas articles page in the binder.
   
 By continuing to play with our products, you acknowledge that Kipukas accepts no liability for damages incurred by the misuse of our products.
 
@@ -102,7 +102,7 @@ Kipukas relies on oversized cards, 3d printed game pieces and game boards, and a
 
 ### QR Codes {#qr}
 
-Each card has a unique QR code on its back. Scan it with the **QR scanner** in the toolbar on kipukas.cards to view that card's play data. The scanner runs entirely on your device — the camera feed is never stored or transmitted. For step-by-step instructions, screenshots, and alternative app recommendations see [Using the Binder](/using_the_binder#qr-scanner).
+Each card has a unique QR code on its back. Scan it with the **QR scanner** in the toolbar on kipukas.cards to view that card's play data. The scanner runs entirely on your device — the camera feed is never stored or transmitted. For step-by-step instructions, screenshots, and alternative app recommendations see [Using the Binder](/using_the_binder#qr-scanner) in the About Kipukas articles page in the binder.
 
 ### Design {#design}
 
@@ -348,7 +348,7 @@ This shows the effects on the previous page overlaid on the additional attack bo
 
 ### Fists Tool {#fists_tool}
 
-Use the **fists tool** on kipukas.cards to determine the typing match-ups for KEAL means and core adaptations. Click the fists icon in the toolbar to open it. It works in both **local (single-player)** and **multiplayer** modes — in multiplayer, both players submit their choices simultaneously and the tool reveals the result with all applicable modifiers. For detailed instructions on both modes see [Using the Binder](/using_the_binder#fists-tool).
+Use the **fists tool** on kipukas.cards to determine the typing match-ups for KEAL means and core adaptations. Click the fists icon in the toolbar to open it. It works in both **local (single-player)** and **multiplayer** modes — in multiplayer, both players submit their choices simultaneously and the tool reveals the result with all applicable modifiers. For detailed instructions on both modes see [Using the Binder](/using_the_binder#fists-tool) in the About Kipukas articles page in the binder.
 
 
 ## Tameability {#tameability}
@@ -367,7 +367,7 @@ If the player chooses to play the creature untamed or the opponent reduces your 
 
 Two things follow from the numbers. A player with no history with a card can bring 6 at most, so the hardest species answer only to those who have put in the days. And a species outside your declared affinity can be brought 7 at most, so the very hardest can only be controlled in a game where their adaptation is your affinity.
 
-> Each species' page on kipukas.cards says whether it is under your control or rogue, and shows what your stack is made of. See [Using the Binder](/using_the_binder#tameability-progress) for details on the web app feature.
+> Each species' page on kipukas.cards says whether it is under your control or rogue, and shows what your stack is made of. See [Using the Binder](/using_the_binder#tameability-progress) in the About Kipukas articles page in the binder for details on the web app feature.
 
 
 ### Rogue Species {#rogue}
@@ -383,7 +383,7 @@ If a rogue defeats all soul cards in a territory's base camp, remove the claim t
 
 Either player can attempt to tame a rogue soul and bring it under their control. This will require the taming player's own stack for that species (their affinity, their card effects in play and their loyalty with that card) to equal its tameability. This is the same manner that species which require taming are placed normally. Taming will occur at the beginning of the day before contention is resolved. It is first available to the player with initiative. The player who attempts taming must have a fully controlled soul **already** in the same territory as the rogue soul.
 
-> When your opponent tames a soul you played, hand the card to them on kipukas.cards so that its injuries go with it. See [Using the Binder](/using_the_binder#damage-tracker).
+> When your opponent tames a soul you played, hand the card to them on kipukas.cards so that its injuries go with it. See [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
 
 
 ### Imprisoned Souls {#prison}
@@ -406,7 +406,7 @@ Affinity is a choice you make for one game. Loyalty is the history you build wit
 
 **Tameability interaction:** When affinity, card effects, and loyalty stack equally with the species card's tameability, the card will be tamed. See [Tameability](#tameability) for the full rules on taming and [rogue](#rogue) species.
 
-For details on using the affinity, loyalty, and tameability tools on kipukas.cards see [Using the Binder](/using_the_binder#affinity-tool).
+For details on using the affinity, loyalty, and tameability tools on kipukas.cards see [Using the Binder](/using_the_binder#affinity-tool) in the About Kipukas articles page in the binder.
 
 
 ## Attack, Defense, Retreat, and Healing {#ADRH}
@@ -418,11 +418,11 @@ In order to defeat a soul, you must first weaken them by injuring or breaking th
 
 ### KEAL Means Damage, Healing, and Tolerance {#keal_means_DHT}
 
-As souls accrue injuries (lose KEAL means), their tolerance for new injuries becomes smaller. Injuries usually occur one at a time. See below for an [example](#contention_ex). Some can even defeat souls without contest under the correct conditions. Each KEAL means represents both a means of attack and defense as well as health. If a KEAL means become injured, it is no longer available for combat unless healed. Injuries should be marked by checking the box next to the KEAL means on the card's page in the [card binder](https://www.kipukas.cards/). Once all KEAL means are marked as injured, the Final Blows section will appear indicating that the card is downed. This means they can't take any more punishment and become vulnerable to being engaged in a final attack. If the card either survives a [Final Blow](#final_blow) or is not engaged in a final attack, it won't be able to engage in attacks. As well, its movement speed is halved (rounding down) until it is healed. See [Maps (The Kipuka): Movement: Moving Downed Souls](#moving_downed_souls). If a soul is caught exposed during a storm they will lose one KEAL means or if they are downed they will be wasted (if so mark the wasted checkbox).  
+As souls accrue injuries (lose KEAL means), their tolerance for new injuries becomes smaller. Injuries usually occur one at a time. See below for an [example](#contention_ex). Some can even defeat souls without contest under the correct conditions. Each KEAL means represents both a means of attack and defense as well as health. If a KEAL means become injured, it is no longer available for combat unless healed. Injuries should be marked by checking the box next to the KEAL means on the card's page in the [card binder](https://www.kipukas.cards/), kipukas.cards. Once all KEAL means are marked as injured, the Final Blows section will appear indicating that the card is downed. This means they can't take any more punishment and become vulnerable to being engaged in a final attack. If the card either survives a [Final Blow](#final_blow) or is not engaged in a final attack, it won't be able to engage in attacks. As well, its movement speed is halved (rounding down) until it is healed. See [Maps (The Kipuka): Movement: Moving Downed Souls](#moving_downed_souls). If a soul is caught exposed during a storm they will lose one KEAL means or if they are downed they will be wasted (if so mark the wasted checkbox).  
   
 Souls can be healed by other souls, terrain features, or items with a healing ability. The soul must be within the same territory as the healing entity or within its specified healing range. Healers can only heal a certain number of KEAL means with in a certain number of diel cycles. Most healers have the ability to heal themselves under the same conditions mentioned above, unless they are downed.
 
-Track injuries using the **damage tracker** on each card's page on kipukas.cards. After your game, use the reset option in the toolbar to clear all KEAL state. For screenshots and details see [Using the Binder](/using_the_binder#damage-tracker).
+Track injuries using the **damage tracker** on each card's page on kipukas.cards. After your game, use the reset option in the toolbar to clear all KEAL state. For screenshots and details see [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
 
 
 ### Methods of Attack Against KEAL Means {#attack}
@@ -594,7 +594,7 @@ Items are often able to equip to a soul to increase some aspect of the card's ab
 
 ### Recipes {#recipes}
 
-During our founders period, we have released all recipe combinations that are possible to make with the founder's deck items, and any player may use any of them. To look one up, open the menu in the toolbar on kipukas.cards and choose View Item Recipes. Tick the item cards you want to combine: tick one to see what that item does alone, or two or three to see what they craft. The recipe's name and effect appear with pictures of the items it takes. Untick an item to try another combination. When a recipe is crafted, either player can check it there. See [Using the Binder](/using_the_binder#recipes-lookup) for a screenshot and details.  
+During our founders period, we have released all recipe combinations that are possible to make with the founder's deck items, and any player may use any of them. To look one up, open the menu in the toolbar on kipukas.cards and choose View Item Recipes. Tick the item cards you want to combine: tick one to see what that item does alone, or two or three to see what they craft. The recipe's name and effect appear with pictures of the items it takes. Untick an item to try another combination. When a recipe is crafted, either player can check it there. See [Using the Binder](/using_the_binder#recipes-lookup) in the About Kipukas articles page in the binder for a screenshot and details.  
 These recipes will always be accepted at competitions as open use, and the online lookup will always reside on the kipukas binder.
 
 As the game matures, we intend recipes to be discovered and kept for reference rather than published. This is the intended shape, not how recipes work today. We plan on making recipes into recipe cards, given out with orders (see [Building Decks](#building_decks)), for players to keep in their own recipe deck. You would present the recipe from your recipe deck to the other player to prove you can play the item combo. In competition, recipes could also be guessed and confirmed by event refs or competitors. If confirmed, you could use the recipe in the match. Only one recipe could be used in this fashion, and a wrong guess would immediately discard the items involved in the guess. We also plan on making the founder's deck recipes into recipe cards, and they will stay open use.
