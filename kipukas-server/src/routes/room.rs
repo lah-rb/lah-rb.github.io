@@ -1294,7 +1294,7 @@ fn final_blow_breakdown(atk_card: &crate::catalog::Card, def_card: &crate::catal
 /// What the two motives do to a Final Blow (the rules' principal motive
 /// effects), under their heading; nothing when neither motive has one.
 fn motive_effects(result: &typing::MatchupResult) -> String {
-    let lines = [(result.societal_mod, "&#x2696;"), (result.self_mod, "&#x1F3C3;"), (result.support_mod, "&#x1F91D;")];
+    let lines = [(result.society_mod, "&#x2696;"), (result.self_mod, "&#x1F3C3;"), (result.set_mod, "&#x1F91D;")];
     if lines.iter().all(|(text, _)| text.is_none()) {
         return String::new();
     }

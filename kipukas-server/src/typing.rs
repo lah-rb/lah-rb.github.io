@@ -106,37 +106,37 @@ fn motive_atk_index(m: Motive) -> usize {
     }
 }
 
-/// Preservation categories
-fn is_societal(m: Motive) -> bool {
+/// The principal motive groups, by what each fights to preserve (the rules' Society, Self and Set)
+fn is_society(m: Motive) -> bool {
     matches!(m, Motive::Spirit | Motive::Duty | Motive::Service)
 }
 
-fn is_self_preservation(m: Motive) -> bool {
+fn is_self(m: Motive) -> bool {
     matches!(m, Motive::Possessor | Motive::Survival | Motive::Satisfaction)
 }
 
-fn is_support_preservation(m: Motive) -> bool {
+fn is_set(m: Motive) -> bool {
     matches!(m, Motive::Conscience | Motive::Sacrifice | Motive::Passion)
 }
 
 pub struct MatchupResult {
     pub modifier: i32,
-    pub societal_mod: Option<&'static str>,
+    pub society_mod: Option<&'static str>,
     pub self_mod: Option<&'static str>,
-    pub support_mod: Option<&'static str>,
+    pub set_mod: Option<&'static str>,
 }
 
 impl MatchupResult {
     /// Format as a display string matching the original JS output.
     pub fn to_display_string(&self) -> String {
         let mut result = self.modifier.to_string();
-        if let Some(s) = self.societal_mod {
+        if let Some(s) = self.society_mod {
             result.push_str(s);
         }
         if let Some(s) = self.self_mod {
             result.push_str(s);
         }
-        if let Some(s) = self.support_mod {
+        if let Some(s) = self.set_mod {
             result.push_str(s);
         }
         result
@@ -200,9 +200,9 @@ pub fn type_matchup(
         }
     }
 
-    let mut societal_mod = None;
+    let mut society_mod = None;
     let mut self_mod = None;
-    let mut support_mod = None;
+    let mut set_mod = None;
 
     // Motive matchup (only if both are provided)
     if let (Some(atk_mot), Some(def_mot)) = (atk_motive, def_motive) {
@@ -215,26 +215,26 @@ pub fn type_matchup(
             modifier += 10;
         }
 
-        // Preservation effects (the attacker's motive for societal, the
-        // defender's for self and support), in the rules' words. A first
+        // Preservation effects (the attacker's motive for Society, the
+        // defender's for Self and Set), in the rules' words. A first
         // win nullified is not "2 of 3": the benefit is the one side's only,
         // and the other still needs a single win.
-        if is_societal(atk_mot) {
-            societal_mod = Some("\nDefender's first win is nullified");
+        if is_society(atk_mot) {
+            society_mod = Some("\nDefender's first win is nullified");
         }
-        if is_self_preservation(def_mot) {
+        if is_self(def_mot) {
             self_mod = Some("\nDefender may attempt a retreat before the Final Blow");
         }
-        if is_support_preservation(def_mot) {
-            support_mod = Some("\nAttacker's first win is nullified");
+        if is_set(def_mot) {
+            set_mod = Some("\nAttacker's first win is nullified");
         }
     }
 
     MatchupResult {
         modifier,
-        societal_mod,
+        society_mod,
         self_mod,
-        support_mod,
+        set_mod,
     }
 }
 
@@ -327,9 +327,9 @@ mod tests {
             Some(Motive::Spirit),
             Some(Motive::Spirit),
         );
-        // Spirit atk_idx=0, Spirit def_idx=2 → no match → 0 + societal mod
+        // Spirit atk_idx=0, Spirit def_idx=2 → no match → 0 + the Society effect
         assert_eq!(result.modifier, 0);
-        assert!(result.societal_mod.is_some()); // Spirit is societal
+        assert!(result.society_mod.is_some()); // Spirit is Society
 
         // Possessor vs Possessor: atk_idx=1, def_idx=0 → no match
         let result2 = type_matchup(
@@ -343,24 +343,24 @@ mod tests {
 
     #[test]
     fn preservation_modifiers() {
-        // Societal attacker (Spirit) → the defender's first win is nullified
+        // Society attacker (Spirit) → the defender's first win is nullified
         let result = type_matchup(
             &[Archetype::Cenozoic],
             &[Archetype::Cenozoic],
             Some(Motive::Spirit),
             Some(Motive::Survival),
         );
-        assert!(result.societal_mod.is_some());
-        assert!(result.self_mod.is_some()); // Survival is self-preservation
+        assert!(result.society_mod.is_some());
+        assert!(result.self_mod.is_some()); // Survival is Self
 
-        // Support defender (Conscience) → the attacker's first win is nullified
+        // Set defender (Conscience) → the attacker's first win is nullified
         let result2 = type_matchup(
             &[Archetype::Cenozoic],
             &[Archetype::Cenozoic],
             Some(Motive::Passion),
             Some(Motive::Conscience),
         );
-        assert!(result2.support_mod.is_some());
+        assert!(result2.set_mod.is_some());
     }
 
     #[test]

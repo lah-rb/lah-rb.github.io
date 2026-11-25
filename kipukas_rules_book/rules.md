@@ -333,17 +333,17 @@ This is the other type considered for the [Final Blow](#final_blow) attack. Moti
 | Fights to Preserve | Effect on Final Blow                                                      | Applicable Motives                     |
 |--------------------|---------------------------------------------------------------------------|----------------------------------------|
 | Self               | When defending, may attempt a [retreat](#retreat) before the Final Blow   | Survival, Possessor, Satisfaction      |
-| Support            | When defending, nullifies the attacker's first win                        | Passion, Sacrifice, Conscience         |
+| Set                | When defending, nullifies the attacker's first win                        | Passion, Sacrifice, Conscience         |
 | Society            | When attacking, nullifies the defender's first win                        | Duty, Spirit, Service                  |
 
-The Society effect belongs to the soul attacking in the Final Blow; the Self and Support effects belong to the soul defending it. A nullified first win does not count, and the Final Blow is rolled again: that side must win a second time, while a single win is still enough for the other side. The fists tool shows whichever effects apply.
+The Society effect belongs to the soul attacking in the Final Blow; the Self and Set effects belong to the soul defending it. A nullified first win does not count, and the Final Blow is rolled again: that side must win a second time, while a single win is still enough for the other side. The fists tool shows whichever effects apply.
 
 
 ### Motivation Anagram {#motive_interactions}
 
 This shows the effects on the previous page overlaid on the additional attack bonus which motivation provides. If there is an interaction between the motive types it add an additional 10 to the attack roll in the direction of the arrow. For example, if a soul card with the corporal (worldly) Service motivation attacks a soul card with the worldly Satisfaction motivation it gains 10 to its original attack roll. Likewise if the Spectral Possessor motivation attacks the Spectral Conscience motive it gains 10 for its attack. Worldly and Spectral motives do not interact. The fists tool also works for determining motive typing bonuses. Just remember to give the tool each soul's single core adaptation, not a KEAL means.
 
-![motive diagram](./images/motives.jxl)<!-- vision -->
+![motive diagram](./images/motives.svg)<!-- vision -->
 
 
 ### Fists Tool {#fists_tool}
