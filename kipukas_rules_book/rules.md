@@ -376,7 +376,7 @@ Each day, before either player's turn, you must roll for the rogue species' move
   
 Players engage in [contention actions](#ADRH) (attack, retreat, or reinforce) against rogues like they do against their opponent. You can also enter an agreement with your opponent to attack rogues in a certain order anor abstain from attacking each other until the rogue is defeated. Trading or gifting cards in hand is acceptable for these negotiations (Your hand cannot have more than 3 cards, no exceptions!) Dishonesty in these agreements is entirely possible, so be careful. Souls on the top of the card stack will be attacked first.  
   
-If a rogue defeats all soul cards in the territory, remove the claim token on the territory. Rogue species must roll against trap and terrain feature cards when applicable, then reap consequences as well as benefits. Rogues must be revealed. Failure to do so will result in an immediate victory for the opposite player. If a rogue manages to defeat a player by defeating all souls in their capital while they control no base camps, the other player must defeat or tame the rogue soul. Failure to do so will result in a dual defeat.
+If a rogue defeats all soul cards in a territory's base camp, remove the claim token on the territory. Rogue species must roll against trap and terrain feature cards when applicable, then reap consequences as well as benefits. Rogues must be revealed. Failure to do so will result in an immediate victory for the opposite player. If a rogue manages to defeat a player by defeating all souls in their capital while they control no base camps, the other player must defeat or tame the rogue soul. Failure to do so will result in a dual defeat.
 
 
 ### Taming Rogue Species {#taming}
