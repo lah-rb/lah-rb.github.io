@@ -155,7 +155,7 @@ While it may seem counter intuitive for night not to follow day, don't think of 
 3.  Once you have dealt with contention carried over from the previous day the active player has several options: 
     You may take initiative. Remember, you forego your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you!
     **OR**
-    The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations). OR:
+    The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
     **OR**
     The active player reveals anor moves 1 soul to adjacent spaces within their movement range. See [Maps (The Kipukas): Movement](#movement)
     -   Upon movement into a territory where your opponent has unrevealed cards, your opponent will have you roll a D20 for trap activation/detection. If one of these cards becomes activated, deal with the consequences. See [Card Activation Sequence](#card_activation) and [Trap Cards](#traps).
@@ -691,7 +691,7 @@ These cards can be purchased, traded, won or given away just as all the other ca
 
 ## Maps (The Kipukas) {#maps}
 
-Maps are 3D representations of territory and control. Each map hosts stands that represent traveling time and 8 to 12 territories that represent control. Each territory can host a max of 3 souls per player. In each territory there are stands for soul tokens and stands for base camp or capital tokens. Soul tokens represent the position of a revealed soul, while square base camps and capitals act as points of entry for new souls, a place for revealed or unrevealed souls to stay, and represent control of a territory. Capitals act the same as base camps, but are particularly important to game play because your opponent will not be able to take your capital until they take all other territories on the board. Territories also represent opportunities or dangers for souls which typically dwell in or avoid the geography. See [Habitat](#habitat) and [Maps (The Kipukas): Geography](#geography). For competition purposes, only Kipukas produced boards are allowed. We do encourage adding adornments and personal flair to show off!
+Maps are 3D representations of territory and control. Each map hosts stands that represent traveling time and 8 to 12 territories that represent control. Each territory can host a max of 3 souls per player. In each territory there are stands for soul tokens and stands for base camp or capital tokens. Soul tokens represent the position of a revealed soul, while square base camps and capitals act as points of entry for new souls, a place for revealed or unrevealed souls to stay, and represent control of a territory. A capital is a base camp that is protected from assault until last: your opponent will not be able to take your capital until they take all other territories on the board. Card effects can also target a capital specifically. Otherwise, every rule that applies to base camps applies to capitals. Territories also represent opportunities or dangers for souls which typically dwell in or avoid the geography. See [Habitat](#habitat) and [Maps (The Kipukas): Geography](#geography). For competition purposes, only Kipukas produced boards are allowed. We do encourage adding adornments and personal flair to show off!
 
 
 ### Movement {#movement}
@@ -737,9 +737,12 @@ If you are not successful in taking the territory, your opponent is not obligate
 
 #### Unrevealed Souls in a Fight {#unrevealed_souls}
 
-An unrevealed soul cannot engage in combat: it does not attack, and it cannot be attacked while it stays unrevealed. That does not keep it out of a fight. If your opponent presses an attack past your revealed souls, or there are only unrevealed souls on the stand, you must reveal one or more of them to be engaged. If the souls you revealed win and relieve the contention, the rest may stay unrevealed.  
-  
-If you choose not to reveal your souls in defense of a base camp, the base camp is taken. Those souls are then revealed to your opponent, along with any unrevealed terrain features, and become prisoners of the base camp. See [Imprisoned Souls](#prison).
+An unrevealed soul cannot engage in combat: it does not attack, and it cannot be targeted directly while it stays unrevealed. It is still there to be revealed in defense. If your opponent presses an attack past your revealed souls, or there are only unrevealed souls on the stand, the fight has reached them and the choice is yours:
+
+-   **Reveal** one or more of them to be engaged. If the souls you revealed win and relieve the contention, the rest may stay unrevealed.
+-   **Keep them unrevealed**, and the base camp is taken. Those souls are then revealed to your opponent, along with any unrevealed terrain features, and become prisoners of the base camp. You have given up the territory for the chance to use them later. See [Imprisoned Souls](#prison).
+
+All of this goes for a capital as it does for a base camp.
 
 
 ### Geography {#geography}
