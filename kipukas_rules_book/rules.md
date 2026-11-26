@@ -817,7 +817,7 @@ Domination with more than two players, which the game can accommodate with minim
 Players must work together to defeat a third party (i.e., ref, celebrity player, autonomous party, etc.), The player with the largest number of spaces held wins. If the third party dominates the kipuka then both players lose.
 
 **King of the hill:**
-A territory is selected either randomly or by a ref that must be claimed and held for a certain number of diel cycles to meet the victory condition. Players start with only a capital in adjacent territories.
+A territory is selected either randomly or by a ref that must be claimed and held for a number of diel cycles decided by the players to meet the victory condition. Players start with only a capital in adjacent territories.
 
 **Captive:**
 Each player gives the other a soul card, which they shuffle into their deck. Once drawn, the player must play the card unrevealed. The first player to reveal and lead their soul back to their capital wins
