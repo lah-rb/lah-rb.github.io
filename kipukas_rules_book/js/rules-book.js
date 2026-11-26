@@ -38,6 +38,12 @@ document.addEventListener('alpine:init', () => {
     chatInput: '',
     chatConnected: false,
     chatStreaming: false,
+    // What the server says beside an answer (it is taking longer). Never part
+    // of the answer's text, and gone as soon as the answer starts or ends.
+    chatNotice: '',
+    // True once the server has refused the `notice` field: a server from
+    // before it. The stream is then asked for as it always was.
+    _noNotice: false,
     _ws: null,
     _subscriptionId: 0,
     _wsReconnectAttempts: 0,
@@ -376,6 +382,9 @@ document.addEventListener('alpine:init', () => {
         // An answer with no text is asked for once more. A model can spend its
         // whole answer budget thinking and write nothing, and the two-minute
         // wait in _streamCompletion can run out before any text comes.
+        // The server now asks again itself and says so with a notice, so this
+        // second ask is only reached on a server from before that, or when
+        // the wait ran out.
         for (let attempt = 0; attempt < 2; attempt++) {
           const text = await this._ask(contextPrompt);
           if (text.trim()) return;
@@ -393,6 +402,7 @@ document.addEventListener('alpine:init', () => {
         });
       } finally {
         this.chatStreaming = false;
+        this.chatNotice = '';
       }
     },
 
@@ -439,46 +449,94 @@ document.addEventListener('alpine:init', () => {
         const currentSubId = (++this._subscriptionId).toString();
         let accumulatedText = '';
         let msgIndex = -1;
-        let isCompleteReceived = false;
+        let settled = false;
+        let timer = null;
         const originalOnMessage = this._ws.onmessage;
+
+        // Every way out goes through here: the timer stopped, the socket's
+        // own handler back in place, the notice gone.
+        const settle = (fn, value) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          this._ws.onmessage = originalOnMessage;
+          this.chatNotice = '';
+          if (msgIndex >= 0) this.messages[msgIndex].streaming = false;
+          fn(value);
+        };
+
+        // Stop listening two minutes after asking, with whatever has come.
+        const listen = () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            if (settled) return;
+            this._ws.send(JSON.stringify({ id: currentSubId, type: 'complete' }));
+            settle(resolve, { text: accumulatedText });
+          }, 120000);
+        };
+
+        const refused = (message) => {
+          if (!this._noNotice && /notice/.test(message)) {
+            // A server from before the notice: ask as it always was asked.
+            this._noNotice = true;
+            settled = true;
+            clearTimeout(timer);
+            this._ws.onmessage = originalOnMessage;
+            this._streamCompletion(prompt).then(resolve, reject);
+            return;
+          }
+          settle(reject, new Error(message || 'Subscription error'));
+        };
 
         this._ws.onmessage = (event) => {
           const msg = JSON.parse(event.data);
-          if (msg.id === currentSubId) {
-            switch (msg.type) {
-              case 'next': {
-                const chunk = msg.payload?.data?.streamCompletion;
-                if (chunk) {
-                  accumulatedText += chunk.text ?? '';
-                  // No bubble until there is text to show: an answer that
-                  // comes back empty is asked again, not shown empty.
-                  if (msgIndex === -1 && accumulatedText.trim()) {
-                    this.messages.push({
-                      text: accumulatedText,
-                      isUser: false,
-                      streaming: true,
-                    });
-                    msgIndex = this.messages.length - 1;
-                  } else if (msgIndex >= 0) {
-                    this.messages[msgIndex].text = accumulatedText;
-                  }
-                  if (chunk.isComplete) {
-                    isCompleteReceived = true;
-                    if (msgIndex >= 0) this.messages[msgIndex].streaming = false;
-                    this._ws.send(JSON.stringify({ id: currentSubId, type: 'complete' }));
-                    this._ws.onmessage = originalOnMessage;
-                    resolve({ text: accumulatedText });
-                  }
-                }
+          if (msg.id !== currentSubId) {
+            originalOnMessage(event);
+            return;
+          }
+          switch (msg.type) {
+            case 'next': {
+              if (msg.payload?.errors?.length) {
+                refused(msg.payload.errors[0]?.message);
                 break;
               }
-              case 'error':
-                this._ws.onmessage = originalOnMessage;
-                reject(new Error(msg.payload?.message || 'Subscription error'));
-                break;
+              const chunk = msg.payload?.data?.streamCompletion;
+              if (!chunk) break;
+              if (chunk.notice) {
+                // The first try came back with nothing and the server is
+                // asking again: say so, and give that try its two minutes.
+                this.chatNotice = chunk.notice;
+                listen();
+              }
+              accumulatedText += chunk.text ?? '';
+              // No bubble until there is text to show: an answer that
+              // comes back empty is asked again, not shown empty.
+              if (msgIndex === -1 && accumulatedText.trim()) {
+                this.chatNotice = '';
+                this.messages.push({
+                  text: accumulatedText,
+                  isUser: false,
+                  streaming: true,
+                });
+                msgIndex = this.messages.length - 1;
+              } else if (msgIndex >= 0) {
+                this.messages[msgIndex].text = accumulatedText;
+              }
+              if (chunk.isComplete) {
+                this._ws.send(JSON.stringify({ id: currentSubId, type: 'complete' }));
+                settle(resolve, { text: accumulatedText });
+              }
+              break;
             }
-          } else {
-            originalOnMessage(event);
+            case 'error': {
+              const first = Array.isArray(msg.payload) ? msg.payload[0] : msg.payload;
+              refused(first?.message);
+              break;
+            }
+            case 'complete':
+              // The server ended the stream without a last chunk.
+              settle(resolve, { text: accumulatedText });
+              break;
           }
         };
 
@@ -488,19 +546,10 @@ document.addEventListener('alpine:init', () => {
           payload: {
             query: `subscription { streamCompletion(request: { prompt: ${
               JSON.stringify(prompt)
-            } }, useTools: true) { text isComplete } }`,
+            } }, useTools: true) { text isComplete${this._noNotice ? '' : ' notice'} } }`,
           },
         }));
-
-        // Timeout after 2 minutes
-        setTimeout(() => {
-          if (!isCompleteReceived) {
-            this._ws.onmessage = originalOnMessage;
-            this._ws.send(JSON.stringify({ id: currentSubId, type: 'complete' }));
-            if (msgIndex >= 0) this.messages[msgIndex].streaming = false;
-            resolve({ text: accumulatedText });
-          }
-        }, 120000);
+        listen();
       });
     },
 

@@ -282,6 +282,9 @@
                         </div>
                     </div>
                 </template>
+                <!-- What the server says beside an answer (it is taking longer): not a message, and gone when the answer starts -->
+                <p x-show="chatNotice" x-cloak x-text="chatNotice" role="status"
+                   class="text-xs italic text-slate-500 px-1"></p>
             </div>
 
             <!-- Chat input -->
