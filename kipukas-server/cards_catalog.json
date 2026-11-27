@@ -8,7 +8,7 @@
     "motivation": "Service",
     "habitat": "Digital Cloud",
     "injury_tolerance": 0,
-    "movement_range": 0,
+    "movement_range": "Random teleportation. Occupies the terrain feature slot for the territory. If the terrain feature cannot be removed by 404's affect, it stays in its current position.",
     "die": "D6",
     "brawl_power": "eUN0",
     "keal_means": [
@@ -637,7 +637,7 @@
     "motivation": "Possessor",
     "habitat": "Water",
     "injury_tolerance": 1,
-    "movement_range": 0,
+    "movement_range": "Move to any space in water, cannot move on land.",
     "die": "D6-(+6)",
     "brawl_power": "YRkt",
     "keal_means": [
@@ -821,7 +821,7 @@
     "motivation": "Possessor",
     "habitat": "Digital Cloud",
     "injury_tolerance": 2,
-    "movement_range": 0,
+    "movement_range": "Any slot on the board where an Algorithmic or Mechanical soul is revealed",
     "die": "D6",
     "brawl_power": "ojod",
     "keal_means": [
@@ -1164,7 +1164,7 @@
     "motivation": "Possessor",
     "habitat": "Forest",
     "injury_tolerance": 0,
-    "movement_range": 0,
+    "movement_range": "1 every other day",
     "die": "D6",
     "brawl_power": "P2IR",
     "keal_means": [
@@ -1233,7 +1233,7 @@
     "motivation": "Sacrifice",
     "habitat": "Mountain",
     "injury_tolerance": 2,
-    "movement_range": 0,
+    "movement_range": "(without bear) 2, (with bear) 1",
     "die": "(without bear) D6-D6, (with bear) D20",
     "brawl_power": "k8on",
     "keal_means": [
