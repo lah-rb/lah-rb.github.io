@@ -446,11 +446,13 @@ Once a soul’s KEAL means count is maxed, it may be engaged in a final attack. 
 
 ### Brawl in the Event of a Tie {#brawl}
 
-If an attack results in a tie (the values of the attack and defense dice rolls, after modifiers are applied, are equal) or the mini-game does not result in a clear winner, the souls will engage in a brawl. In order to complete a brawl, both players need to look at their soul's 4 digit brawl sequence. The brawl sequence consists of letters, numbers, dashes, and underscores. In order to determine the victor, players compare the characters from left to right according to the table:
+If an attack results in a tie (the values of the attack and defense dice rolls, after modifiers are applied, are equal) or the mini-game does not result in a clear winner, the souls will engage in a brawl. In order to complete a brawl, both players need to look at their soul's 4 digit brawl sequence. The brawl sequence consists of letters, numbers, dashes, and underscores. In order to determine the victor, players compare the characters from left to right according to the table below.
+
+Compare the first character of each sequence. If they are the same, move to the next, and so on: the first place where the two sequences differ decides the brawl, and the stronger character there wins. From strongest to weakest the characters run A to Z, then a to z, then 9 down to 0, then the dash, then the underscore. Among letters the earlier letter in the alphabet is the stronger (B beats F); among numbers the larger is the stronger (9 beats 3).
 
 **Brawl Power and Example Table**
 
-|                     | Brawl Character          | Highest in Sequence | Lowest in Sequence |
+|                     | Brawl Character          | Strongest           | Weakest            |
 |---------------------|--------------------------|---------------------|--------------------|
 | **Most Power**      | Capital Letters          | A                   | Z                  |
 | ↓                   | Lowercase Letters        | a                   | z                  |
@@ -459,9 +461,10 @@ If an attack results in a tie (the values of the attack and defense dice rolls, 
 
 
 
-| Winning Brawl Sequence | Losing Brawl Sequence | Lowest in Sequence          |
+| Winning Brawl Sequence | Losing Brawl Sequence | Decided by                  |
 |------------------------|-----------------------|-----------------------------|
 | Aa9-                   | ZAAA                  | A beats Z                   |
+| Bb5-                   | Fa9A                  | B beats F                   |
 | Zz0_                   | aAAA                  | Z beats a                   |
 | Aa9-                   | AzAA                  | a beats z                   |
 | Zz0_                   | Z9AA                  | z beats 9                   |
