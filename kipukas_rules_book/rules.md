@@ -301,7 +301,7 @@ Whether by God or by man, this is where the soul was created to live. Habitat sh
 
 **Volcanic Ground**
 - *Primary Effect:* Volcanic dwellers are immune to volcanic area damage  
-- *Secondary Effect:* Souls take 1 KEAL means damage once per diel cycle
+- *Secondary Effect:* Other souls take volcanic area damage: 1 KEAL means once per diel cycle while in a volcanic ground territory
 
 **Underground**
 - *Primary Effect:* Underground dwellers can travel through underground tunnels  
@@ -739,7 +739,7 @@ If you are not successful in taking the territory, your opponent is not obligate
 
 -   **Terrain features and dropped items** are revealed if unrevealed and, while they are in play, are now controlled by the new occupier.
 -   **Souls left in the base camp** are revealed if unrevealed and are imprisoned by the new occupier. See [Unrevealed Souls in a Fight](#unrevealed_souls).
--   **Traps** are left unrevealed and stay in the control of the player who lost the base camp: they still roll activation/detection for that player. However, if a trap is detected, the new occupier can take control of it instead of disabling it. See [Trap Cards](#traps).
+-   **Traps** are left unrevealed and stay in the control of the player who lost the base camp: they still roll activation/detection for that player. A trap detected before the base camp was taken is not among them: like any detected trap, it was removed from play when it was detected. However, if a trap left behind is detected after the base camp has changed hands, the new occupier can take control of it instead of removing it from play. See [Trap Cards](#traps).
 
 #### Unrevealed Souls in a Fight {#unrevealed_souls}
 
