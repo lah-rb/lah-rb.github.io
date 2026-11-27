@@ -441,7 +441,7 @@ Track injuries using the **damage tracker** on each card's page on kipukas.cards
 
 ### Final Blow {#final_blow}
 
-Once a soul’s KEAL means count is maxed, it may be engaged in a final attack. This must be won in order to waste the soul under attack. This attack uses the same dice as the cards use for KEAL means, but compares the cards' [core adaptations](#core_adaptation) rather than a chosen KEAL means. Additionally, each cards' fundamental [motivation](#motivation) may help them conquer or live to see a new day. If the attack is lost, then the attack against the downed soul comes to a close. If the attack is won, the defender is wasted. See [Discarding Cards and Deck Runout](#discarding_runout).
+Once a soul’s KEAL means count is maxed, it may be engaged in a final attack. This must be won in order to waste the soul under attack. This attack uses the same dice as the cards use for KEAL means, but compares the cards' [core adaptations](#core_adaptation) rather than a chosen KEAL means. If a card does not attack, it cannot be the attacker in a Final Blow, only a defender. Additionally, each cards' fundamental [motivation](#motivation) may help them conquer or live to see a new day. If the attack is lost, then the attack against the downed soul comes to a close. If the attack is won, the defender is wasted. See [Discarding Cards and Deck Runout](#discarding_runout).
 
 
 ### Brawl in the Event of a Tie {#brawl}
