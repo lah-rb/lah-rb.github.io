@@ -675,7 +675,7 @@
     "scarcity": "Founder's Deck",
     "tags": "shop forest hood mystical potion",
     "history": "'I know a little place you can get that' says the woodland sprite. 'Only the initiated may know its location. A blood pact is required.' I wondered for a minute then asked 'If I must enter a blood pact to know its location where do I go?' As the question slipped my lips a lurching sensation overcame my torso. I felt stiffness propagate through my body as a dagger lay stuck into my back. The sprite continued 'It's less of a question of where rather than when...'",
-    "game_effects": "Purchase, from your deck, any item while you control an uncontested base camp in a forest habitat territory. To purchase pull the item you want from your deck, then put two cards from your hand into the deck and have your opponent shuffle.",
+    "game_effects": "Purchase one item from your deck for one card from your hand. To purchase pull the item you want from your deck, then put one card from your hand into the deck and have your opponent shuffle. One purchase per diel cycle.",
     "url": "https://www.kipukas.cards/location_of_the_deep_apothecary_shop/"
   },
   {
@@ -809,7 +809,7 @@
     "scarcity": "Founder's Deck",
     "tags": "raven plant flower thorns crow",
     "history": "The Myrthvither Raven is constantly moving and easily adapts to new environments. It possesses a wicked intelligence and tends to be quite self serving.  Often, these ravens know several languages and can effectively communicate between species. Imbued with foliage near death, they easily disguise themselves in natural environments. They act as nearly perfect scouts, if offered a strong enough incentive to put themselves at risk. Many request exotic ant species as payment. Their intent with this behavior is unclear, however, some have observed ants living within their plant mass, a likely sign of a symbiotic relationship.",
-    "game_effects": "Opponent must roll Std. detection (D20: 1, 2, 3, 4) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.",
+    "game_effects": "Myrthvither Raven still moves revealed: it only needs to be detected to be engaged. Opponent must roll Std. detection (D20: 1, 2, 3, 4) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.",
     "url": "https://www.kipukas.cards/myrthvither_raven/"
   },
   {
@@ -838,7 +838,7 @@
     "scarcity": "Founder's Deck",
     "tags": "node block brain synapse computer lines web neuron",
     "history": "One of a class of virus designed to infect and interrupt the neural network. Subtle in design and task, the synapse virus is designed to inject itself from an infected host network into a model in training. By applying slight changes to the matrix, the virus undercuts the sensical responses an AI provides in response to environmental input. This virus has no meaning of existence.",
-    "game_effects": "Cannot take base camps or capitals. Only comes into contention when a Mechanical or Algorithmic soul is present. If it enters a keal means bout and rolls 3 less than or more than its opponent's roll, its opponent becomes infected. Equip the synapse virus to the opponent. For every roll they make subtract the roll of a D6. Once the opponent is wasted, so is this card.",
+    "game_effects": "Cannot take base camps or capitals. Only comes into contention when a Mechanical or Algorithmic soul is present. If it enters a keal means bout and rolls 3 less than or more than its opponent's roll, its opponent becomes infected. Equip the synapse virus to the opponent. For every roll they make subtract the roll of a D6. Once the opponent is wasted, so is this card. Nullified if the virus is in final blows.",
     "url": "https://www.kipukas.cards/neural_network_synapse_virus/"
   },
   {
@@ -942,7 +942,7 @@
     "scarcity": "Founder's Deck",
     "tags": "mountain nomad lake palace",
     "history": "Coming upon a familiar place of rest, the explorer gave a sigh of relief. Their travels had been long and the terrains had been treacherous. Their mission was not complete, but at least they could find the energy to continue.",
-    "game_effects": "Nomads get +3 to their rolls while on this territory and can take an additional injury.",
+    "game_effects": "Nomads get +3 to their rolls while on this territory, and +1 healing when it is uncontended.",
     "url": "https://www.kipukas.cards/palace_of_the_allele_sect/"
   },
   {
@@ -1329,7 +1329,7 @@
     "motivation": "Sacrifice",
     "habitat": "Heavens",
     "injury_tolerance": 1,
-    "movement_range": 3,
+    "movement_range": 2,
     "die": "D6",
     "brawl_power": "F3GW",
     "keal_means": [
