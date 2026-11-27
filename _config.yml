@@ -38,6 +38,14 @@ plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
 
+defaults:
+  # The forward from the rules' old address (kipukas_rules_book/rules.html)
+  # is not a page to list in the sitemap.
+  - scope:
+      path: "game_rules/rules.html"
+    values:
+      sitemap: false
+
 collections:
   about:
 

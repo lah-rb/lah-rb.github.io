@@ -14,6 +14,7 @@
  *   7. Generate search index JSON → dist/js/search-index.json
  *   8. Copy images/ → dist/images/ (if exists)
  *   9. Process index.html → dist/index.html (rewrite refs, inject content)
+ *  10. Copy rules.html → dist/rules.html (the forward from the rules' old address)
  *
  * Ported from build.js (Node/CJS) → Deno-native TypeScript.
  * Phase 6: Unified Tailwind build — no more internal Tailwind compilation.
@@ -320,6 +321,13 @@ html = html.replace(
 
 Deno.writeTextFileSync(join(DIST, 'index.html'), html);
 console.log('   → dist/index.html');
+
+// ── 10. The forward from the old address ─────────────────────
+// The rules were at game_rules/rules.html until they moved to index.html.
+// rules.html sends old links and bookmarks on; it is copied as it is.
+
+copyFileSync(join(ROOT, 'rules.html'), join(DIST, 'rules.html'));
+console.log('↪️   Copied rules.html (forward to index.html)');
 
 // ── Done ─────────────────────────────────────────────────────
 
