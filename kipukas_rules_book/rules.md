@@ -151,8 +151,8 @@ While it may seem counter intuitive for night not to follow day, don't think of 
 ### Day Actions (Blazing Sun) {#day}
 
 1.  The turn starts with the player holding initiative.
-2.  You may take initiative. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you!
-3.  If enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
+2.  You may take initiative right off the bat, even with enemies in your territory. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you!
+3.  Otherwise, if enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
 4.  Once you have dealt with contention carried over from the previous day the active player has two options: 
     The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
     **OR**
