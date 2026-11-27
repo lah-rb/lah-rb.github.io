@@ -151,19 +151,18 @@ While it may seem counter intuitive for night not to follow day, don't think of 
 ### Day Actions (Blazing Sun) {#day}
 
 1.  The turn starts with the player holding initiative.
-2.  If enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
-3.  Once you have dealt with contention carried over from the previous day the active player has several options: 
-    You may take initiative. Remember, you forego your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you!
-    **OR**
+2.  You may take initiative. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you!
+3.  If enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
+4.  Once you have dealt with contention carried over from the previous day the active player has two options: 
     The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
     **OR**
     The active player reveals anor moves 1 soul to adjacent spaces within their movement range. See [Maps (The Kipukas): Movement](#movement)
     -   Upon movement into a territory where your opponent has unrevealed cards, your opponent will have you roll a D20 for trap activation/detection. If one of these cards becomes activated, deal with the consequences. See [Card Activation Sequence](#card_activation) and [Trap Cards](#traps).
     -   If the movement or territory stand that you moved onto is occupied, then attack the soul(s) in that space. See [Attack, Defense, Retreat, and Healing](#ADRH)
     -   If the space occupied is a territory stand, and it is not under contention, place or replace a base camp token on the territory. See [Maps (The Kipukas): Claiming Territories](#claiming_territories).
-4.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally play a card or optionally move a card and resolve any resulting contention.
-5.  This continues between players until one player decides they have no moves left. At this point they can call for initiative. At this point the other player takes as many actions as they want until they decide to end the turn.
-6.  Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
+5.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally play a card or optionally move a card and resolve any resulting contention.
+6.  Steps 2-5 repeat until one player decides they have no moves left. At this point they can take initiative unless it has already been claimed. At this point the other player may repeat steps 3-5 as many times as they desire.
+7.  Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
 
 
 ### Night Actions (Crescent Moon) {#night}
