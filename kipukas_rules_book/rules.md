@@ -153,14 +153,19 @@ While it may seem counter intuitive for night not to follow day, don't think of 
 1.  The turn starts with the player holding initiative.
 2.  You may take initiative right off the bat, even with enemies in your territory. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you!
 3.  Otherwise, if enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
-4.  Once you have dealt with contention carried over from the previous day the active player has two options: 
+4.  Once you have dealt with contention carried over from the previous day the active player has four options: 
     The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
     **OR**
     The active player reveals anor moves 1 soul to adjacent spaces within their movement range. See [Maps (The Kipukas): Movement](#movement)
     -   Upon movement into a territory where your opponent has unrevealed cards, your opponent will have you roll a D20 for trap activation/detection. If one of these cards becomes activated, deal with the consequences. See [Card Activation Sequence](#card_activation) and [Trap Cards](#traps).
     -   If the movement or territory stand that you moved onto is occupied, then attack the soul(s) in that space. See [Attack, Defense, Retreat, and Healing](#ADRH)
     -   If the space occupied is a territory stand, and it is not under contention, place or replace a base camp token on the territory. See [Maps (The Kipukas): Claiming Territories](#claiming_territories).
-5.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally play a card or optionally move a card and resolve any resulting contention.
+
+    **OR**
+    The active player uses their personal effect. See [Personal Effect Cards](#personal_effects).
+    **OR**
+    The active player heals with one of their healers. See [Healing](#healing).
+5.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally take one of the options of step 4 (play a card, move a soul, use their personal effect or heal) and resolve any resulting contention.
 6.  Steps 2-5 repeat until one player decides they have no moves left. At this point they can take initiative unless it has already been claimed. At this point the other player may repeat steps 3-5 as many times as they desire.
 7.  Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
 
@@ -173,6 +178,8 @@ Like during the day, the player holding initiative begins the turn. The active p
 -   You may draw cards to fill your hand back to 3 cards if your hand is diminished.
 -   You may choose to craft any items, then play or hide them. See [Item Cards: Crafting](#crafting).
 -   You may play a sabotage card. See [Sabotage cards](#sabotage).
+-   You may activate your personal effect. See [Personal Effect Cards](#personal_effects).
+-   You may heal with one of your healers. See [Healing](#healing).
 -   You may call initiative for the next diel cycle (No further actions can be taken this turn)
 
 Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
@@ -335,7 +342,7 @@ This is the other type considered for the [Final Blow](#final_blow) attack. Moti
 | Set                | When defending, nullifies the attacker's first win                        | Passion, Sacrifice, Conscience         |
 | Society            | When attacking, nullifies the defender's first win                        | Duty, Spirit, Service                  |
 
-The Society effect belongs to the soul attacking in the Final Blow; the Self and Set effects belong to the soul defending it. A nullified first win does not count, and the Final Blow is rolled again: that side must win a second time, while a single win is still enough for the other side. The fists tool shows whichever effects apply.
+The Society effect belongs to the soul attacking in the Final Blow; the Self and Set effects belong to the soul defending it. A nullified first win does not count, and the Final Blow is rolled again: that side must win a second time, while a single win is still enough for the other side. When a Society soul attacks a Set soul both effects apply: each side has half of a best two of three, and combined the Final Blow is best two of three for both sides. The fists tool shows whichever effects apply.
 
 
 ### Motivation Anagram {#motive_interactions}
@@ -417,11 +424,19 @@ In order to defeat a soul, you must first weaken them by injuring or breaking th
 
 ### KEAL Means Damage, Healing, and Tolerance {#keal_means_DHT}
 
-As souls accrue injuries (lose KEAL means), their tolerance for new injuries becomes smaller. Injuries usually occur one at a time. See below for an [example](#contention_ex). Some can even defeat souls without contest under the correct conditions. Each KEAL means represents both a means of attack and defense as well as health. If a KEAL means become injured, it is no longer available for combat unless healed. Injuries should be marked by checking the box next to the KEAL means on the card's page in the [card binder](https://www.kipukas.cards/), kipukas.cards. Once all KEAL means are marked as injured, the Final Blows section will appear indicating that the card is downed. This means they can't take any more punishment and become vulnerable to being engaged in a final attack. If the card either survives a [Final Blow](#final_blow) or is not engaged in a final attack, it won't be able to engage in attacks. As well, its movement speed is halved (rounding down) until it is healed. See [Maps (The Kipuka): Movement: Moving Downed Souls](#moving_downed_souls). If a soul is caught exposed during a storm they will lose one KEAL means or if they are downed they will be wasted (if so mark the wasted checkbox).  
+As souls accrue injuries (lose KEAL means), their tolerance for new injuries becomes smaller. Injuries usually occur one at a time. See below for an [example](#contention_ex). Some can even defeat souls without contest under the correct conditions. Each KEAL means represents both a means of attack and defense as well as health. If a KEAL means become injured, it is no longer available for combat unless healed. Injuries should be marked by tapping a heart of the KEAL means in the Combat section of the card's page in the [card binder](https://www.kipukas.cards/), kipukas.cards. Once all KEAL means are marked as injured, the Final Blows section will appear indicating that the card is downed. This means they can't take any more punishment and become vulnerable to being engaged in a final attack. If the card either survives a [Final Blow](#final_blow) or is not engaged in a final attack, it won't be able to engage in attacks. As well, its movement speed is halved (rounding down) until it is healed. See [Maps (The Kipuka): Movement: Moving Downed Souls](#moving_downed_souls). If a soul is caught exposed during a storm they will lose one KEAL means or if they are downed they will be wasted (if so tap the Wasted heart).  
   
-Souls can be healed by other souls, terrain features, or items with a healing ability. The soul must be within the same territory as the healing entity or within its specified healing range. Healers can only heal a certain number of KEAL means with in a certain number of diel cycles. Most healers have the ability to heal themselves under the same conditions mentioned above, unless they are downed.
+Healing has a section of its own: see [Healing](#healing).
 
-Track injuries using the **damage tracker** on each card's page on kipukas.cards. After your game, use the reset option in the toolbar to clear all KEAL state. For screenshots and details see [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
+Track injuries in the **Combat section** of each card's page on kipukas.cards. After your game, use the reset option in the toolbar to clear all KEAL state. For screenshots and details see [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
+
+
+### Healing {#healing}
+
+Souls can be healed by other souls, terrain features, or items with a healing ability. The soul must be within the same territory as the healing entity or within its specified healing range. Healers can only heal a certain number of KEAL means within a certain number of diel cycles. Most healers have the ability to heal themselves under the same conditions mentioned above, unless they are downed.
+
+-   **When:** healing is done on your own turn, as your option at step 4 of [Day Actions](#day) or as one of your [Night Actions](#night).
+-   **Where:** healing is limited to cards in territories not under contention, unless the game effect states otherwise.
 
 
 ### Methods of Attack Against KEAL Means {#attack}
@@ -530,7 +545,7 @@ This bout is taking place in territory 7 (highlighted with pink) which, as indic
 | Affinity Declared | Decrepit |
 | Core Adaptation | Avian |
 | Brawl Power | ZrrD |
-| Game Effects | Opponent must roll Std. detection (D20: 1, 2, 3, 4) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.  |
+| Game Effects | Myrthvither Raven still moves revealed: it only needs to be detected to be engaged. Opponent must roll Std. detection (D20: 1, 2, 3, 4) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.  |
 | Motivation | Satisfaction |
 | Die Roll | D6 |
 | Habitat | Nomad |
@@ -607,6 +622,8 @@ As the game matures, we intend recipes to be discovered and kept for reference r
 These cards are played at the beginning of the game and cannot be changed. They add an ability for the player to use throughout the game. If no player effect card is owned or the player prefers, then they can use the default effect as follows:  
   
 **Place any card from the deck in front of the player. Play it in 5 diel cycles.**
+
+A personal effect is used on your own turn: as your option at step 4 of [Day Actions](#day), in place of placing a card or moving a soul, or as one of your [Night Actions](#night). An effect that sets a time of its own, like the default's five diel cycles, keeps it.
 
 ### Play Effect Examples {#pe_example}
 
