@@ -740,6 +740,8 @@ When souls lose a specified number of KEAL means bouts they become [downed](#fin
 
 The table is movement halved and rounded down, and it carries on the same way for a movement above 5. Half of a movement of 1 is less than a space, so such a soul moves only with an escort: two cards moving one space together, which is burden enough.
 
+Souls that effectively have unlimited movement range, or special movement conditions, continue to move under the same conditions even when downed.
+
 
 ### Claiming Territories {#claiming_territories}
 
