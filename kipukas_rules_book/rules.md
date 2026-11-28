@@ -157,10 +157,10 @@ While it may seem counter intuitive for night not to follow day, don't think of 
 4.  Once you have dealt with contention carried over from the previous day the active player has four options: 
     The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
     **OR**
-    The active player reveals anor moves 1 soul to adjacent spaces within their movement range. See [Maps (The Kipukas): Movement](#movement)
+    The active player reveals anor moves 1 soul to adjacent stands within their movement range. See [Maps (The Kipukas): Movement](#movement)
     -   Upon movement into a territory where your opponent has unrevealed cards, your opponent will have you roll a D20 for trap activation/detection. If one of these cards becomes activated, deal with the consequences. See [Card Activation Sequence](#card_activation) and [Trap Cards](#traps).
-    -   If the movement or territory stand that you moved onto is occupied, then attack the soul(s) in that space. See [Attack, Defense, Retreat, and Healing](#ADRH)
-    -   If the space occupied is a territory stand, and it is not under contention, place or replace a base camp token on the territory. See [Maps (The Kipukas): Claiming Territories](#claiming_territories).
+    -   If the movement or territory stand that you moved onto is occupied, then attack the soul(s) on that stand. See [Attack, Defense, Retreat, and Healing](#ADRH)
+    -   If the stand occupied is a territory stand, and it is not under contention, place or replace a base camp token on the territory. See [Maps (The Kipukas): Claiming Territories](#claiming_territories).
 
     **OR**
     The active player uses their personal effect. See [Personal Effect Cards](#personal_effects).
@@ -300,7 +300,7 @@ Whether by God or by man, this is where the soul was created to live. Habitat sh
 
 **Mountain**
 - *Primary Effect:* Mountaineers are not fazed by thin air, steep slopes or loose rock and move normally.
-- *Secondary Effect:* Other souls have one less space of Movement Range on any day they enter or cross a mountain territory.
+- *Secondary Effect:* Other souls have one less stand of Movement Range on any day they enter or cross a mountain territory.
 
 **Forest**
 - *Primary Effect:* Foresters skillfully read the terrain, navigate the canopy, and track wildlife to cross safely.
@@ -323,7 +323,7 @@ Whether by God or by man, this is where the soul was created to live. Habitat sh
 - *Secondary Effect:* Underground dwellers can make underground tunnels
 
 **Digital Cloud**
-- *Primary Effect:* Occupy no space in territory  
+- *Primary Effect:* Occupy no space in territory: they do not count toward the 3 souls per player a territory can host  
 - *Secondary Effect:* Are unable to take or hold base camps or capitals
 
 **Heavens**
@@ -740,7 +740,7 @@ Maps are 3D representations of territory and control. Each map hosts stands that
 
 ### Movement {#movement}
 
-Each territory contains slots for placing base camp tokens and soul tokens. When a card enters the map it starts at one of the player controlled base camps or their capital, either unrevealed or revealed, dependent on the player's choice. A soul played revealed is free to move in the same day it was played. See [No Summoning Sickness](#summoning_sickness). As it becomes strategically advantageous, each player should choose to move their souls in play. This can be done by following the lower lines which connect between the circular movement stands and the square territory stands. Every territory hosts a max of 3 souls (per player), and each soul has a finite number of spaces which it can traverse. When a soul moves, the card is placed on the mat slot with the same number as the territory moved into. In order to move, you must reveal the soul unless the card says otherwise. If an enemy is on the same stand that you moved to, you must engage an attack. Also, you cannot move past an enemy waiting on a movement slot unless a card effect permits doing so. See [Attack, Defense, Retreat, and Healing](#ADRH); otherwise, read [claiming territories](#claiming_territories) below if you just moved on to a territory stand.  
+Each territory contains stands for placing base camp tokens and soul tokens. When a card enters the map it starts at one of the player controlled base camps or their capital, either unrevealed or revealed, dependent on the player's choice. A soul played revealed is free to move in the same day it was played. See [No Summoning Sickness](#summoning_sickness). As it becomes strategically advantageous, each player should choose to move their souls in play. This can be done by following the lower lines which connect between the circular movement stands and the square territory stands. Every territory hosts a max of 3 souls (per player), and each soul has a finite number of stands which it can traverse. When a soul moves, the card is placed on the mat slot with the same number as the territory moved into. In order to move, you must reveal the soul unless the card says otherwise. If an enemy is on the same stand that you moved to, you must engage an attack. Also, you cannot move past an enemy waiting on a movement stand unless a card effect permits doing so. See [Attack, Defense, Retreat, and Healing](#ADRH); otherwise, read [claiming territories](#claiming_territories) below if you just moved on to a territory stand.  
   
 If a revealed soul is in a base camp, then no soul token is used. If the soul is currently on a movement stand, a soul token is used to represent this. If more than one soul is on the same movement stand, stack the individual tokens to represent the group. If you have two souls in the same territory on different movement stands, flip a soul token over and declare which soul is represented by that token. If your soul moves back into a base camp, then keep the card revealed, but remove its soul token from the board. With the exception of being totally destroyed, capitals cannot be taken until all other territories on the board are taken. However, any soul that needs to move through the opposing player's capital may do so without entering contention. It can land there on one day and needs to move out the next day. If it does not, it is the capital owner's option to take the loitering soul prisoner. See [Character and Species (Souls): Imprisoned Souls](#prison). For a capital that a card removes, moves or hands over, see [Capitals and Base Camps](#capitals_base_camps).
 
@@ -763,7 +763,7 @@ When souls lose a specified number of KEAL means bouts they become [downed](#fin
 | 4 | 2 |
 | 5 | 2 |
 
-The table is movement halved and rounded down, and it carries on the same way for a movement above 5. Half of a movement of 1 is less than a space, so such a soul moves only with an escort: two cards moving one space together, which is burden enough.
+The table is movement halved and rounded down, and it carries on the same way for a movement above 5. Half of a movement of 1 is less than a stand, so such a soul moves only with an escort: two cards moving one stand together, which is burden enough.
 
 Souls that effectively have unlimited movement range, or special movement conditions, continue to move under the same conditions even when downed.
 
@@ -777,7 +777,7 @@ In order to win the game, you must first claim territories. To claim territories
 
 When souls controlled by opposing players occupy the same territory, it is contested. When moving causes contention, players must perform the card activation sequence. See [Card Activation](#card_activation). Card effects often activate when you enter frenemy territory, and are triggered by a D20 roll. So, always roll when entering opposing territory with unrevealed cards. You will need to contend with their traps and terrain features before attacking revealed souls.  
   
-In order to claim the territory, you must take the base camp by moving a soul onto the territory stand and alleviate contention on that stand. The base camp is the source of control for its territory: once you take it, the territory is yours, along with its terrain features and dropped items (see below), even if your opponent still has revealed souls elsewhere in the territory. Those souls are now enemies in your territory, and the territory stays under contention until they leave or are defeated. If your opponent has multiple enemies on a stand, you can attack one or all (one at a time) of the enemies on the stand. If you decide to stop your attack or if you lose an attack, your opponent will either choose to counterattack, [retreat or reinforce](#retreat). If their counterattack stops before all your souls are defeated, on the following day, you have the option to continue the fight or retreat and move out of the space. You can also reinforce the conflict. See [Attack, Defense, Retreat, and Healing](#ADRH).  
+In order to claim the territory, you must take the base camp by moving a soul onto the territory stand and alleviate contention on that stand. The base camp is the source of control for its territory: once you take it, the territory is yours, along with its terrain features and dropped items (see below), even if your opponent still has revealed souls elsewhere in the territory. Those souls are now enemies in your territory. If your opponent has multiple enemies on a stand, you can attack one or all (one at a time) of the enemies on the stand. If you decide to stop your attack or if you lose an attack, your opponent will either choose to counterattack, [retreat or reinforce](#retreat). If their counterattack stops before all your souls are defeated, on the following day, you have the option to continue the fight or retreat. Contention in the territory is relieved when stands only contain souls you control or souls your opponent controls, never both on the same stand. You can also reinforce the conflict. See [Attack, Defense, Retreat, and Healing](#ADRH).  
   
 If you are not successful in taking the territory, your opponent is not obligated to reveal entities, traps, or terrain features unused in its defense. Once your opponent has exhausted all of their defense options for the base camp, and you move a soul into it, you should replace their base camp token with your base camp token. Losing a base camp results in the following change of control:
 
@@ -872,7 +872,7 @@ Mats connect a soul card's position with the soul token's position on the map. T
 
 -   The number of section slots must be greater than or equal to the number of territories.
 -   Territory reference numbers must be included and visible both with and without cards.
--   A transit territory space must be allocated on the mat.
+-   A transit territory slot must be allocated on the mat.
 
 ## Challenging BS {#BS}
 
@@ -900,7 +900,7 @@ Winner controls all territory in the kipuka. (Standard play style covered in thi
 Domination with more than two players, which the game can accommodate with minimal changes to the rules. Cram as many players as you want to try onto any board you want to try it with; limiting starting territories to 1 capital and 1 base camp each is our suggestion. For future tournaments, the proposal is 8 territories = 2 players max, 9-11 territories = 3 players max, 12 territories = 4 players max. At competitions expedition boards will be available for play and purchase that will accommodate many (read a lot, gross, giant boards) more players. Same rules as Domination, but more parties means a tougher fight and more decks than are available via a starter kit at the moment.
 
 **Band together:**
-Players must work together to defeat a third party (i.e., ref, celebrity player, autonomous party, etc.), The player with the largest number of spaces held wins. If the third party dominates the kipuka then both players lose.
+Players must work together to defeat a third party (i.e., ref, celebrity player, autonomous party, etc.), The player with the largest number of territories held wins. If the third party dominates the kipuka then both players lose.
 
 **King of the hill:**
 A territory is selected either randomly or by a ref that must be claimed and held for a number of diel cycles decided by the players to meet the victory condition. Players start with only a capital in adjacent territories.
@@ -926,16 +926,16 @@ After a fixed number of diel cycles, the player with the most territories plus t
 
 
 **Find the treasure (Special at competitions):**
-A ref secretly marks a space on the board with an item card, the first player to claim that space wins the match and receives the item card. Players start with only a capital in adjacent territories.
+A ref secretly marks a territory on the board with an item card, the first player to claim that territory wins the match and receives the item card. Players start with only a capital in adjacent territories.
 
 **Explorer (special at competition):**
-A ref secretly marks a space on the board with a terrain feature, the first player to claim that space and successfully use the card against their opponent wins the match and receives the terrain feature card. Players start with only a capital in adjacent territories.
+A ref secretly marks a territory on the board with a terrain feature, the first player to claim that territory and successfully use the card against their opponent wins the match and receives the terrain feature card. Players start with only a capital in adjacent territories.
 
 **Trap Springer (special at competition):**
-A ref secretly marks a space on the board with a trap card, the first player to set off the trap in that space wins the match and receives the trap card. Players start with only a capital in adjacent territories.
+A ref secretly marks a territory on the board with a trap card, the first player to set off the trap in that territory wins the match and receives the trap card. Players start with only a capital in adjacent territories.
 
 **Off to the rescue (special at competition):**
-A ref secretly marks a space on the board with a soul card, the first player to claim that space and usher the survivor back to their capital wins the match and receives the soul’s card. Players start with only a capital in adjacent territories
+A ref secretly marks a territory on the board with a soul card, the first player to claim that territory and usher the survivor back to their capital wins the match and receives the soul’s card. Players start with only a capital in adjacent territories
 
 **Cradle Robber (special at competition):**
-A ref secretly marks a space on the board with an incubation card drawn from a bag, with scarcity proportional to the incubation cards in circulation. The first person to find and take the surrounding sections (thereby protecting the card) wins the match and receives the incubation card. Players start with only a capital in adjacent territories.
+A ref secretly marks a territory on the board with an incubation card drawn from a bag, with scarcity proportional to the incubation cards in circulation. The first person to find and take the surrounding sections (thereby protecting the card) wins the match and receives the incubation card. Players start with only a capital in adjacent territories.

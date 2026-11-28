@@ -808,7 +808,7 @@
     "core_adaptation": "Algorithmic",
     "motivation": "Possessor",
     "habitat": "Digital Cloud",
-    "movement_range": "Any slot on the board where an Algorithmic or Mechanical soul is revealed",
+    "movement_range": "Any stand on the board where an Algorithmic or Mechanical soul is revealed",
     "die": "D6",
     "brawl_power": "ojod",
     "keal_means": [
