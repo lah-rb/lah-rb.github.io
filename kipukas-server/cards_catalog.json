@@ -262,7 +262,7 @@
     "history": "The biggest fish in the sea stretches into the time dimension. It often jumps to the next day or night to avoid being around conflict.",
     "game_effects": null,
     "criteria": "<b>Activation:</b> Instant <br> <b>Detection:</b> Impossible",
-    "activation": "This trap does not need to be laid before use. Play after the diel die roll, but before either player performs actions for their turn. For this roll you can turn night to day, or day to night. It cannot affect a storm roll.",
+    "activation": "This trap does not need to be laid before use. Play after the diel die roll, but before either player performs actions for their turn. For this roll the card's controller can turn night to day, or day to night. It cannot affect a storm roll.",
     "detection": "Impossible",
     "url": "https://www.kipukas.cards/cartesian_sea/"
   },
@@ -303,8 +303,8 @@
     "history": "Many have heard the rumors. Some have seen the fearsome creatures, but few have survived when met ankle to face with the black cat. Still fewer are those born to charm, entertain, and serve the spirits within. Among these leagues are those so in tune with the beasts that they win the beasts acclaim, no that's too strong, tolerance. These enchantresses even force the creatures to mind, sorry no, occasionally sway their opinion of what needs to be done. If you have experience with these creatures, you know the terror the enchantresses must inflict to get that type of response. Meow... ahhh!",
     "game_effects": null,
     "criteria": "Roll any set of doubles with 2 tries.",
-    "success": "The cats wreak havoc on your opponent's food supply. Exile all souls from one of your opponent's base camps for 2 days. Add a day if you rolled fish.",
-    "failure": "The cats did not mind. They became angry and attacked all the souls in one of your base camps chosen at random. (re-roll if roll misses your base camp number) They all lose one KEAL means, but are not wasted if downed.",
+    "success": "The cats wreak havoc on the other player's food supply. The card's controller exiles all souls from one of the other player's base camps for 2 days. Add a day if the controller rolled 🐟.",
+    "failure": "The cats did not mind. They became angry and attacked all the souls in one of the controller's base camps chosen at random. (re-roll if roll misses the controller's base camp number) They all lose one KEAL means, but are not wasted if downed.",
     "url": "https://www.kipukas.cards/enchantress_of_cats/"
   },
   {
@@ -344,7 +344,7 @@
     "history": "Piffions were the product of a comical experiment, paying homage to the works of an ancient genealogist known as Charles Darwin. Where Darwin bred fancy pigeons, the creators of these beauties wanted to prove the feasibility of the griffin form. Unfortunately, the experiment did not work as planned, and an early batch incapable of flight escaped into the city. Piffions are now as common there as pigeons are in most cities. Throwing fragrant seed is enough to summon a horde and create a good distraction.",
     "game_effects": null,
     "criteria": "<b>Activation:</b> Activates when a territory is attacked. <br> <b>Detection:</b> Impossible",
-    "activation": "Allows player to move one soul to an adjacent territory before the attack is launched without rolling to retreat.",
+    "activation": "Allows the card's controller to move one soul to an adjacent territory before the attack is launched without rolling to retreat.",
     "detection": "Impossible",
     "url": "https://www.kipukas.cards/feeding_the_piffions/"
   },
@@ -366,8 +366,8 @@
     "history": "Svetlana is the heiress to a great and ancient fortune from a family who possesses great pride. As such, she was highly encouraged to pursue rigorous formal education in the sciences in order to offer great impact on the world and further her family's name. She spent more than twice the average amount of time dedicated to her studies and emerged a prominent biophysicist whose work promoted the capabilities of cryogenics. Still, she often dreams of the life she desired when she was little. The life of free expression, the life of an artist. Svetlana, in her little free time, carves ice sculptures representative of her most recent research as catharsis to her present and past.",
     "game_effects": null,
     "criteria": "<b>Activation:</b> D20: 3, 4, 5, 6 <br> <b>Detection:</b> Std. D20: 17, 18, 19, 20",
-    "activation": "You can place, from your hand out of turn, a soul with an Endothermic core adaptation in the same territory as this card.",
-    "detection": "Your opponent can place, from their hand out of turn, a soul with an Endothermic core adaptation in the same territory as this card.",
+    "activation": "The card's controller can place, from their hand out of turn, a soul with an Endothermic core adaptation in the same territory as this card.",
+    "detection": "The other player can place, from their hand out of turn, a soul with an Endothermic core adaptation in the same territory as this card.",
     "url": "https://www.kipukas.cards/freezing_of_the_heart/"
   },
   {
@@ -442,9 +442,9 @@
     "tags": "cave mystical skull dragon explorer",
     "history": "Hiding deep within caverns of Dreadmont exists a gateway whence great power dwells. Few creatures have the means to survive the journey through the disorienting web-work passages, the ensnaring crevices, and sudden cliffs to reach the lower cave system. In the lower system there are fewer passages to follow, but horizontal points of rest become scarce. New treacherous obstacles such as rarified air displaced by toxic gases and water filled chambers join the effort to stave off explorers. Somewhere, miles below the surface, stands a tall cavern normally waiting in pitch black. However, when a skilled spelunker finds the cave with a heart open to receive the power and consequence dwelling beyond, a searing light emerges. Should the weary soul pass the final life binding test, they will find themselves passed through the gate in a state beyond contestation.",
     "game_effects": null,
-    "criteria": "Ante up a strong soul which has 2 or more KEAL means. Mark all but one of its KEAL means as injured if not already (or you may use any already downed soul if you are brave). It begins its journey to the cave. <br> <br> <p> Step 1: Roll to determine where cave is located (territory at random) <br><br> Step 2: Without healing, it must make it to the territory on a stand without contention (either a base camp or a movement stand) <br><br> <strong>The soul is now in the cave and cannot be followed, and has no effect on contention in the area.</strong> <br><br> Step 3: Roll, with the soul's normal attack roll, against your opponent with a D20 and win. Wait a turn. <br><br> Step 4: Roll, with the soul's normal attack roll, against your opponent with all their dice and win. <br><br> <br> Perform these steps within 3 days from the turn the card was played. </p>",
-    "success": "All steps were completed within 3 days. Your soul overcame impossible odds and faced the cave's torments. Choose up to 12 territories to lay waste and heal the anted soul.",
-    "failure": "One or more of the steps were failed, your opponent wasted the anted soul along the way, or you failed to make it to the cave in time. The soul you anted was not of the right heart. It is wasted.",
+    "criteria": "Ante up a strong soul which has 2 or more KEAL means. Mark all but one of its KEAL means as injured if not already (or the card's controller may use any already downed soul if they are brave). It begins its journey to the cave. <br> <br> <p> Step 1: Roll to determine where cave is located (territory at random) <br><br> Step 2: Without healing, it must make it to the territory on a stand without contention (either a base camp or a movement stand) <br><br> <strong>The soul is now in the cave and cannot be followed, and has no effect on contention in the area.</strong> <br><br> Step 3: Roll, with the soul's normal attack roll, against the other player with a D20 and win. Wait a turn. <br><br> Step 4: Roll, with the soul's normal attack roll, against the other player with all their dice and win. <br><br> <br> Perform these steps within 3 days from the turn the card was played. </p>",
+    "success": "All steps were completed within 3 days. The anted soul overcame impossible odds and faced the cave's torments. The card's controller chooses up to 12 territories to lay waste and heals the anted soul.",
+    "failure": "One or more of the steps were failed, the other player wasted the anted soul along the way, or it failed to make it to the cave in time. The anted soul was not of the right heart. It is wasted.",
     "url": "https://www.kipukas.cards/hidden_portal_of_lower_dreadmont_cave/"
   },
   {
@@ -759,9 +759,9 @@
     "tags": "mutant poem stench smell noise mishmash beast mythical moon heroine",
     "history": "In Diurnoct's forest, where moonbeams play, <br> A mystical realm teems with fungal sway,<br> Insects dance, and ruins whisper tales of old,<br> Amidst this wonder, a nuisance growing bold. <br><br>\nMeet the beast of mishmash might,<br> Lion's mane, horse's body, crow's feet in sight,<br> Cow's gentle head, rabbit ears so fine,<br> Three blue-green eyes gleam, but oh, the stench divine!<br> Night's cacophony, its righteous ear-piercing call,<br> Keeps villagers awake, if one then all.<br><br>\nEnter our heroine, with spirit bright,<br> Playful and mischievous, in the moon's pale light,<br> She seeks to protect her home dear,<br> With a plan to drive the beast away, no fear!<br> No traps or harm, just wit and guile,<br> To outsmart the creature, with a gentle smile.<br><br>\nArmed with forest knowledge, and a heart so light,<br> She approaches the beast, on this moon-kissed night,<br> Offering treats, and a gentle, guiding hand,<br> Dear mishmash friend, she says, let's find a new land.<br><br>\nThe beast, surprised by kindness, true and rare,<br> Follows the girl, with an awkward, lovable air.<br> Beyond the forest edge, a gentle river's flow,<br> Together they wander, through Diurnoct's glow.<br> Until the creature finds a new home, <br> Far, far away from the villager's moan.<br><br>\nBeaming a grin, our heroine returns, with victory and delight,<br> Her heart full of cheer, in the silent, moonlit night.<br> Now the village, so sleepy, may rest its weary head,<br> Bearing eyes, so heavy, may finally go to bed!<br> For though the beast was bothersome, and quite a test,<br> Her heartwarming solution, proved kindness is always best.<br><br>",
     "game_effects": null,
-    "criteria": "You unleash a creature which starts to torment one of your opponent's base camps with startling howls, thunderous racket, and foul stench. Each night throw a D6.",
-    "success": "D6 roll is 4 or greater. Randomly select an opponent's base camp. The next day the souls inside are too tired to move.",
-    "failure": "D6 roll is 3 or less. The girl is one step closer to taming the creature. Two failures and the creature is led away, leaving you to fight in another way!",
+    "criteria": "The card's controller unleashes a creature which starts to torment one of the other player's base camps with startling howls, thunderous racket, and foul stench. Each night the controller throws a D6.",
+    "success": "D6 roll is 4 or greater. Randomly select one of the other player's base camps. The next day the souls inside are too tired to move.",
+    "failure": "D6 roll is 3 or less. The girl is one step closer to taming the creature. Two failures and the creature is led away, leaving the controller to fight in another way!",
     "url": "https://www.kipukas.cards/mutant_hide_and_seek/"
   },
   {
@@ -831,8 +831,8 @@
   {
     "slug": "onironauta",
     "title": "Onironauta",
-    "type": "Sabotage",
-    "card_variation": "Sabotage",
+    "type": "Item",
+    "card_variation": "Good Omen",
     "core_adaptation": null,
     "motivation": null,
     "habitat": null,
@@ -844,10 +844,7 @@
     "scarcity": "Founder's Deck",
     "tags": "pink girl old master psycodelic storm tree mushroom two headed goat horse cloak",
     "history": "Wondering on a lost trail along the recesses of her mind, a girl ponders her existence. Does she walk among a dream of her own, or is she a mere figment. The play thing of some distant being watching her every move play out on his grand stage. Giving her subtle nudges. A left here, a right there, walk slowly around the bend. She feels like she has little control over any path she might take. Slipping into cognitive mist, each passing step feels a little less. A right here, a left there, lean forward against the resistance of the hill. Soon her soul frees in a total trance, completely uninhibited by healthy congative function. <br><br> It proves too blissful to last. With her last heavy blink, her senses shock to life. A desperate, yet sweet cry wallows in the grass along her path. A small creature, familiar, but oh, wildly different. A second head he had. One carefree and brash, to bring antics to her life. The other sweet and subdued, to prevent her from becoming too crude. The one with wild mane says 'Take the path forward, untold riches lie ahead'. The other, whose ears settle low, says, 'Take the path back, only safety is known from where you return.' <br><br> Unknowing what to do, the girl ponders for what feels like hours. Should I listen to you, oh free spirit, who promises a life of abandon and untold comfort. Or should I listen to you, oh cautious one, so faithful and true, offering contentment in what I already know. Like two tormenting children, their voices ring in her head, paralyzing her will to move ahead. The topic of choice circles, over and over, until she can hear of it no more. 'You only look forward, to your next thrill or your errant desires. And you only look back, to your bitter knowledge and selfish fears. For now I am running back, but only to a new road!' She runs and runs, fighting the storms of her life. Will they catch her? No, but the monsters just might!",
-    "game_effects": null,
-    "criteria": "A telekinetic manipulator goes head to head with the souls in a base camp vying for lucid control over their dreams. It must be one stand outside the base camp. This card may be used or continue to be used if the soul is downed, though it may become wasted. It can try to manipulate as many souls in the camp as desired. For each roll a KEAL means bout.",
-    "success": "Move each soul that loses 1 stand away from the base camp. The next day they are dazed and can't move from the stand.",
-    "failure": "The soul regains control of their dream, and harms the telekinetic in the process. They take either one KEAL means damage or a Final Blow and are wasted.",
+    "game_effects": "Good Omen. Equip to a Telekinetic or Magic soul. It gives +3 to taming cards on the field as long as the Omen stays equipped to a compatible soul.",
     "url": "https://www.kipukas.cards/onironauta/"
   },
   {
@@ -991,7 +988,7 @@
     "scarcity": "Founder's Deck",
     "tags": "boat lake swamp marsh trees maples arch",
     "history": "The passage through the maples is a ceremony held once every three years to symbolize the renewal of the life cycle of the bees. The culture responsible for holding the ceremony uses a traditional economy through their LACA division, which is primarily focused on the production of honey. Passing under the arch is a regular occurrence for the souls in this area, as they do so while taking stock to a larger port down river. The arch was built up many years ago and is considered a reminder that they live among the home of their ancestors.",
-    "game_effects": "Extends the movement range of souls that start in this territory by 1. During the night, while you control the territory this card is affixed to, instead of your normal hand refresh, you may add one honey card to your hand from either player's discard or your deck. Reshuffle your deck if you take this action.",
+    "game_effects": "Extends the movement range of souls that start in this territory by 1. During the night, while you control the territory this card is affixed to, instead of your normal hand refresh, you may add up to 2 honey or maple cards to your hand from either player's discard or your deck. Reshuffle your deck if you take this action.",
     "url": "https://www.kipukas.cards/passage_among_maples/"
   },
   {
@@ -1160,7 +1157,7 @@
     "scarcity": "Founder's Deck",
     "tags": "tea coffee forest spirit goddess lovely green",
     "history": "Somedays you just need a break, ya know? Like those days when the squirrels just won't stop chattering, or when the wolves keep needlessly scent marking your fav trees. They are like your BFFs and are always like, eww... I HATE it when they do that to me. I mean, you try to lead them away with your compulsory powers, but unlike people, wolves ALWAYS find their way home. Maybe your days don't look quite like mine, but I know, you know, that overly lively , just, ah! So the next time you get tired of your wolves, just sigh... become human and have a cup of tea with me, your lovely next door forest.",
-    "game_effects": "Can heal 1 KEAL means damage from all souls within the same forest movement stand (not base camp or capital) during a day diel cycle roll. All healed souls must rest (take no actions) until the next day is rolled. If the souls have already taken actions this day they are not eligible to receive this effect. Self Care cannot take other actions the day this effect is used. Self Care can engage in KEAL means bouts, but if she wins in lieu of damage, she transports the soul to a different forest movement stand on the board (player's choice). She can only be engaged in Final Blows.",
+    "game_effects": "Can heal 1 KEAL means damage from all souls within the same forest territory (not the capital) during a day diel cycle roll. All healed souls must rest (take no actions) until the next day is rolled. If the souls have already taken actions this day they are not eligible to receive this effect. Self Care cannot take other actions the day this effect is used. Self Care can engage in KEAL means bouts, but if she wins in lieu of damage, she transports the soul to a different forest territory on the board (player's choice). She can only be engaged in Final Blows. If she is the last soul on a base camp she must engage hostiles to protect the claim. Otherwise, she is treated like an unrevealed card and taken prisoner.",
     "url": "https://www.kipukas.cards/self_care/"
   },
   {
@@ -1200,8 +1197,8 @@
     "history": "The solemn court is held. The perpetrator knows of the wrong they are accused of and knows the conviction of their heart. This is not a court of people, this is a court of a king. The subject feels the weight and power of the king rock from side, to side as they discern with perfect judgement the fate of the accused. 'I hold the high seat, tasked to protect these lands. I feel the spirit of all those who tread upon me. Your guilt is not a question, but your omission stands as such. So tell me, what crimes against this kingdom will you admit to?'",
     "game_effects": null,
     "criteria": "Roll 2 D6, any set of doubles or opposites means success: <br> 1-1, 1-6, 2-2, 2-5, 3-3, 3-4, 4-4, 5-5, or 6-6 order does not matter.",
-    "success": "The spectral lands side with you. Choose three territories that can't be taken in the next 3 turns.",
-    "failure": "The spectral lands side with your opponent. Your opponent chooses 2 territories that can't be taken in the next 2 turns.",
+    "success": "The spectral lands side with the card's controller, who chooses three territories that can't be taken in the next 3 turns.",
+    "failure": "The spectral lands side with the other player, who chooses 2 territories that can't be taken in the next 2 turns.",
     "url": "https://www.kipukas.cards/spectral_lands_decree_and_hearing/"
   },
   {
@@ -1417,9 +1414,9 @@
     "tags": "fish time battle horse dragon imp castle",
     "history": "The days grew long and the king looked longingly out into a city, once grand, now in dismay. His pride goaded him into challenging an enemy he knew, in his heart, he could not beat. He watched his wife perish, children leave, and town crumble. Though he and his noble steed slayed the dragon of his youth, this king's folly left ruin where once a society thrived. The dawn broke, and he prepared for his last journey beyond the walls. His enemy knew of the surrender long before word spread among his people. As he traveled, the former king remembered how to act and where to go. Since he was a mere boy, he was groomed for the journey. Perhaps the successor, should there be a successor, shall lead his kingdom away from the demons among the walls.",
     "game_effects": "This card is placed as a terrain feature which cannot be replaced, unless a card which specifies it removes terrain features or curses is played.",
-    "criteria": "<b>Activation:</b> You lose the territory this trap is laid in <br> <b>Detection:</b> Your opponent has an effect in play that nullifies effects which target their capital.",
-    "activation": "This card is placed as a terrain feature which cannot be replaced, except by the effect of another card. Your opponent's capital moves to this location and becomes cursed with the following effect: <br> <br> All cards within the territory can only be used every other turn",
-    "detection": "This card is placed on the bottom of your opponent's deck.",
+    "criteria": "<b>Activation:</b> The card's controller loses the territory this trap is laid in <br> <b>Detection:</b> The other player has an effect in play that nullifies effects which target their capital.",
+    "activation": "This card is placed as a terrain feature which cannot be replaced, except by the effect of another card. The other player's capital moves to this location and becomes cursed with the following effect: <br> <br> All cards within the territory can only be used every other turn",
+    "detection": "This card is placed on the bottom of the other player's deck.",
     "url": "https://www.kipukas.cards/timebattle/"
   },
   {
@@ -1476,7 +1473,7 @@
     "history": "Watch out for this thingy's bottle. It will rip out, then trap any soul it desires. Open for negotiations, of course.",
     "game_effects": null,
     "criteria": "<b>Activation:</b> D20: 1, 2, 3, 4, 5, 6 <br> <b>Detection:</b> D20: 15, 16, 17, 18, 19, 20",
-    "activation": "Turns a soul into a trap card now called the bottle card. It becomes unable to use until activated. The bottle card attempts to activate when a soul steps into the same territory and when player decides to exchange the soul who entered the territory to free bottle card soul. Once exchanged, the freed card must be played by the conditions listed on the card this turn, else, the exchange fails and both cards are wasted. If you successfully exchange, the original bottle card is restored, then the other card becomes the new bottle card. Once activated, this card is kept in play until removed by the effect of another card. Neither player controls this card.",
+    "activation": "Turns a soul into a trap card now called the bottle card. It becomes unable to use until activated. The bottle card attempts to activate when a soul steps into the same territory and when player decides to exchange the soul who entered the territory to free bottle card soul. Once exchanged, the freed card must be played by the conditions listed on the card this turn, else, the exchange fails and both cards are wasted. If the exchange succeeds, the original bottle card is restored, then the other card becomes the new bottle card. Once activated, this card is kept in play until removed by the effect of another card. Neither player controls this card.",
     "detection": "Same as activation",
     "url": "https://www.kipukas.cards/to_catch_a_spirit/"
   },
@@ -1504,7 +1501,7 @@
     "scarcity": "Founder's Deck",
     "tags": "mohawk crazy cyber punk wires cables holographic screen goggles glasses",
     "history": "Aurora 'Rory' Gale stood anchored to her workstation, a cyber welding rig of immense infrastructural expanse across the entire acres wide station, as she gazed up at the labyrinthine tangle of NeuroScape's physical infrastructure. Another grueling shift was winding down, but the endless stream of diagnostic alerts refused to cease. As a Tier3 Operator for omniHolo Innovations, Rory's role was to manually splice, repair, and reboot the antiquated yet crucial hardware supporting the company's proprietary SpineNet, the backbone of the post modern internet. The air reeked of burnt circuitry and desperation. omniHolo's bean counting reluctance to upgrade the physical systems had turned her job into a never ending game of whack-a-bug. <br><br> Rory's arms, clad in a tight fitting, reinforced, feed-forward smart-assist enabled holoSuite, the latest omniHolo attempt to eke out just a few more tenths of labor efficiency, moved with precision. Rory's every move now felt guided by the whims of the holographic overlays dancing across her field of vision. She had lost count of the number of times she'd patched up the same frail junctures, only for them to fail again under the crushing load of global data traffic. After all, every move you make online costs someone Watts. SpineNet's virtual architecture was a marvel, but its physical foundation was a creaky, hack job relic. omniHolo's executives preached about 'prolonged system lifespan' and 'optimized maintenance costs,' while Rory bore the brunt of their frugality. Each spark that flew from her welding torch seemed to ignite a fresh ember of frustration within her. <br><br> A particularly vicious alert shrieked through the comms system, signaling yet another catastrophic failure in the 4D. Rory's response was immediate, but her movements felt mechanical, fueled by simmering resentment rather than focus. As she worked to bypass the faulty module, a thought crystallized: How many more times? The question detonated something within her. With a fierce cry, Rory hurled her welding torch aside, its glowing tip skittering across the floor. She then began to yank out bundles of wires and cables. Don't dare think she did not know what she was doing, oh no. With every pull, she surgically extracted the crucial l-amps while avoiding the life taking h-amps. Madness crept further across her face, broad in both smile and contempt. The system's alarms screamed for once causing her pleasure, not pain.",
-    "game_effects": "Unburdened Central can move into your opponent's capital. She cannot take the capital, unless all other territories are already claimed. Once in the capital, she cannot move in or out of the capital, and cannot be engaged in battle. All cards played in the capital must now be played revealed. At any time you may choose to waste Unburdened Central to waste an opponent's Glitch, Mechanical, Algorithmic, or Energetic souls played in the capital.",
+    "game_effects": "Unburdened Central can move into your opponent's capital. She cannot take the capital, unless all other territories are already claimed. Once in the capital, she cannot move in or out of the capital, and cannot be engaged in battle. All cards played in the capital must now be played revealed. At any time you may choose to waste Unburdened Central to waste an opponent's Glitch, Mechanical, Algorithmic, Energetic, or Entropic souls played in the capital.",
     "url": "https://www.kipukas.cards/unburdened_central/"
   },
   {
@@ -1525,8 +1522,8 @@
     "history": "A battle between ancestry and heritage rages. In attempts to prove their hold on the future, fathers and sons spill the blood of each. The knowledge of what builds the future, our present, dissipates from the warriors' conscious. In its place rises the focus to triumph, skewing the edges of internal right and wrong. Before the future is lost to those with brave and foolish hearts, angels intervened with pleas for mercy. Selflessly running between the projectiles, their wives and daughters had called back the warriors' hearts to reality. The first daughter to demonstrate her courage, Sabina, died under bloody cloth. In her honor, a temple and a steeple were constructed upon the spot of her death. As often happens to grand buildings over the passing times, they become repurposed to suit the modern culture. In this case, Sabina's temple found bustling life as it transformed to its region's largest emporium. While alluring to tourists, the emporium proves a glorious nest for scammers and thieves. Some find hidden jewels, archaeological treasures, or historical tomes while others find rubbish, malice, and sometimes death. Still, It has been said that when one casts their gaze to the sky beyond the vaulted glass they will feel overwhelmed with the courage of Sabina.",
     "game_effects": null,
     "criteria": "<b>Activation:</b> 1 through 11 <br> <b>Detection:</b> Std. D20: 17, 18, 19, 20",
-    "activation": "If it does not increase your hand size beyond 3, steal a card from your opponent's revealed hand or deck.",
-    "detection": "If it does not increase their hand size beyond 3, your opponent steals an item from your revealed hand or deck.",
+    "activation": "If it does not increase their hand size beyond 3, the card's controller steals a card from the other player's revealed hand or deck.",
+    "detection": "If it does not increase their hand size beyond 3, the other player steals an item from the controller's revealed hand or deck.",
     "url": "https://www.kipukas.cards/ushered_through_sabina_emporium/"
   },
   {
@@ -1546,9 +1543,9 @@
     "tags": "African head light bulb zulu mosaic all seeing eye color",
     "history": "Work for hire! Employ this digital fiend to wreak havoc upon your enemies' defenses! Act today before he goes on a mission for some one else, most notably your opponent! But wait, just in, he says he will throw in a healthy dose of chaos to go with that havoc! You just can't wait! Order now!",
     "game_effects": null,
-    "criteria": "Play the card at night. The virus infects your opponent's capital. You have the next 3 days where you can take it before capturing the rest of your opponent's territories.",
-    "success": "You take your opponent's capital within the 3 days time period. This does not end the game. The capital is destroyed and replaced with your base camp: your opponent has to deal with an ordinary base camp in its place.",
-    "failure": "You fail to take the capital within 3 days. Any souls still in the capital after the time period become imprisoned. After 10 diel cycles, your opponent chooses up to 2 souls to take under their control, they release 1 of the remaining souls to you, then your opponent wastes the rest.",
+    "criteria": "Play the card at night. The virus infects the other player's capital. The card's controller has the next 3 days where they can take it before capturing the rest of the other player's territories.",
+    "success": "The card's controller takes the other player's capital within the 3 days time period. This does not end the game. The capital is destroyed and replaced with the controller's base camp: the other player has to deal with an ordinary base camp in its place.",
+    "failure": "The card's controller fails to take the capital within 3 days. Any souls still in the capital after the time period become imprisoned. After 10 diel cycles, the other player chooses up to 2 souls to take under their control, they release 1 of the remaining souls to the controller, then the other player wastes the rest.",
     "url": "https://www.kipukas.cards/what_do_you_see_in_the_breach/"
   }
 ]

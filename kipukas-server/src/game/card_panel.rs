@@ -180,6 +180,10 @@ const SPECIES_NATURE: &[Row] = &[
 
 const ITEM_USE: &[Row] = &[row(Field::PlayStyle, "uncrafted use")];
 
+/// An item that comes precrafted has no uncrafted use: what its card says,
+/// it does as it is.
+const PRECRAFTED_USE: &[Row] = &[row(Field::PlayStyle, "game effects")];
+
 const PERSONAL_EFFECT: &[Row] = &[row(Field::PlayStyle, "entire game effect")];
 
 const TERRAIN_EFFECT: &[Row] = &[row(Field::PlayStyle, "game effects")];
@@ -241,6 +245,32 @@ pub fn card_type(layout: &str) -> Option<&'static CardType> {
     CARD_TYPES.iter().find(|t| t.name == layout)
 }
 
+/// The rows of an item that comes precrafted: an Equipment or an Omen (the
+/// rules' "Equipment and Omens"). Not a type of its own, and not in
+/// [`CARD_TYPES`]: such a card is an Item in every other way (its `layout`,
+/// the binder's filter, the rules it follows).
+static PRECRAFTED_ITEM: CardType = CardType {
+    name: "Item",
+    groups: &[IDENTITY, PRECRAFTED_USE, PROVENANCE],
+};
+
+/// Whether a card is an item that needs no crafting to play. Its card file
+/// says so by naming what it is as its `card_variation` ("Good Omen") where
+/// an item that waits for a recipe says "Item".
+pub fn is_precrafted(card: &Card) -> bool {
+    card.layout == "Item" && card.card_variation.is_some_and(|v| v != "Item")
+}
+
+/// The type a card's panel is composed from: its layout's, with the rows of
+/// a precrafted item for an item that is one.
+pub fn panel_type(card: &Card) -> Option<&'static CardType> {
+    if is_precrafted(card) {
+        Some(&PRECRAFTED_ITEM)
+    } else {
+        card_type(card.layout)
+    }
+}
+
 // ── Rendering ──────────────────────────────────────────────────────
 
 fn find_card(slug: &str) -> Option<&'static Card> {
@@ -288,7 +318,7 @@ pub fn render_panel(card: &Card) -> String {
 /// The panel of the copy of a card that is kept under `key`: the card's
 /// own text, and that copy's damage.
 fn render_panel_of(card: &Card, key: &str) -> String {
-    let Some(card_type) = card_type(card.layout) else {
+    let Some(card_type) = panel_type(card) else {
         return format!(
             r#"<span class="text-kip-red">Unknown card type: {}</span>"#,
             escape_html(card.layout)
@@ -528,9 +558,32 @@ mod tests {
     }
 
     #[test]
+    fn a_precrafted_item_has_game_effects_and_no_uncrafted_use() {
+        // An Equipment or an Omen needs no crafting to play, so "uncrafted
+        // use" would be the wrong name for what it does.
+        reset_state();
+        let omen = CARDS.iter().find(|c| is_precrafted(c)).expect("a precrafted item");
+        assert_eq!(omen.layout, "Item");
+        assert_eq!(
+            labels(&render_card_panel(omen.slug)),
+            ["card variation", "game effects", "Scarcity", "History"]
+        );
+        // It shows the same fields as any item, under another name.
+        let fields = |t: &CardType| t.rows().map(|r| r.field).collect::<Vec<Field>>();
+        assert_eq!(fields(&PRECRAFTED_ITEM), fields(card_type("Item").unwrap()));
+        // An item that waits for a recipe is not one.
+        for item in ["cloth", "feathers", "honey", "sticks", "string"] {
+            assert!(!is_precrafted(find_card(item).unwrap()), "{}", item);
+        }
+        reset_state();
+    }
+
+    #[test]
     fn each_remaining_type_shows_its_own_rows() {
         reset_state();
-        let first = |layout: &str| CARDS.iter().find(|c| c.layout == layout).unwrap().slug;
+        let first = |layout: &str| {
+            CARDS.iter().find(|c| c.layout == layout && !is_precrafted(c)).unwrap().slug
+        };
         assert_eq!(
             labels(&render_card_panel(first("Item"))),
             ["card variation", "uncrafted use", "Scarcity", "History"]
