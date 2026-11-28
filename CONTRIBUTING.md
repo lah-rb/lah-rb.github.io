@@ -119,6 +119,8 @@ What a card shows is defined once, in `kipukas-server/src/game/card_panel.rs`:
 
 A row is optional by nature: a card with no text for a field does not get the row. The Trap type's "game effects" row is there for the one trap that has that text.
 
+An item that comes precrafted (the rules' Equipment and Omens) is not a type of its own. Its `layout` is `Item`, so the binder's filter and the rules treat it as one, and its `card_variation` names what it is ("Good Omen") where an item that waits for a recipe says "Item". That is how the panel tells them apart (`is_precrafted`): a precrafted item's effects are shown as "game effects", since "uncrafted use" would be wrong for a card that needs no crafting.
+
 The tests in that file fail if a card has a `layout` with no type, if a type has no cards, or if a card file has text its type never shows (which is how Timebattle's unseen `play_style` was found).
 
 This schema is the only description of what a card shows. The card pages, the hand view and the browser all render from it.
