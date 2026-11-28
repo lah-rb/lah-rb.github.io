@@ -775,7 +775,7 @@ In order to win the game, you must first claim territories. To claim territories
 
 ### Contention {#contention}
 
-When souls controlled by opposing players occupy the same territory, it is contested. When moving causes contention, players must perform the card activation sequence. See [Card Activation](#card_activation). Card effects often activate when you enter frenemy territory, and are triggered by a D20 roll. So, always roll when entering opposing territory with unrevealed cards. You will need to contend with their traps and terrain features before attacking revealed souls.  
+When souls controlled by opposing players occupy the same stand, the territory is contested. Entering your opponent's territory is a separate matter: whenever a soul moves into a territory your opponent controls, players must perform the card activation sequence, whether or not any stand is shared. See [Card Activation](#card_activation). Card effects often activate when you enter frenemy territory, and are triggered by a D20 roll. So, always roll when entering opposing territory with unrevealed cards. You will need to contend with their traps and terrain features before attacking revealed souls.  
   
 In order to claim the territory, you must take the base camp by moving a soul onto the territory stand and alleviate contention on that stand. The base camp is the source of control for its territory: once you take it, the territory is yours, along with its terrain features and dropped items (see below), even if your opponent still has revealed souls elsewhere in the territory. Those souls are now enemies in your territory. If your opponent has multiple enemies on a stand, you can attack one or all (one at a time) of the enemies on the stand. If you decide to stop your attack or if you lose an attack, your opponent will either choose to counterattack, [retreat or reinforce](#retreat). If their counterattack stops before all your souls are defeated, on the following day, you have the option to continue the fight or retreat. Contention in the territory is relieved when stands only contain souls you control or souls your opponent controls, never both on the same stand. You can also reinforce the conflict. See [Attack, Defense, Retreat, and Healing](#ADRH).  
   
@@ -870,7 +870,7 @@ In addition to the boat(s) marking the water habitats, Kipukas maps use docks to
 
 Mats connect a soul card's position with the soul token's position on the map. This makes game play more comfortable by organizing the game space. Kipukas will have a set of mats, but will encourage community development and artist support with regard to producing more engaging and creative mats. Make them as personal as you wish. The only production guidelines are as follows:
 
--   The number of section slots must be greater than or equal to the number of territories.
+-   The number of territory slots must be greater than or equal to the number of territories.
 -   Territory reference numbers must be included and visible both with and without cards.
 -   A transit territory slot must be allocated on the mat.
 
@@ -938,4 +938,4 @@ A ref secretly marks a territory on the board with a trap card, the first player
 A ref secretly marks a territory on the board with a soul card, the first player to claim that territory and usher the survivor back to their capital wins the match and receives the soul’s card. Players start with only a capital in adjacent territories
 
 **Cradle Robber (special at competition):**
-A ref secretly marks a territory on the board with an incubation card drawn from a bag, with scarcity proportional to the incubation cards in circulation. The first person to find and take the surrounding sections (thereby protecting the card) wins the match and receives the incubation card. Players start with only a capital in adjacent territories.
+A ref secretly marks a territory on the board with an incubation card drawn from a bag, with scarcity proportional to the incubation cards in circulation. The first person to find and take the surrounding territories (thereby protecting the card) wins the match and receives the incubation card. Players start with only a capital in adjacent territories.
