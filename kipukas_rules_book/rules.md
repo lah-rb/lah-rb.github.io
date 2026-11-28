@@ -770,7 +770,7 @@ Souls that effectively have unlimited movement range, or special movement condit
 
 ### Exile {#exile}
 
-Some card effects exile the souls of a base camp. Every soul in the camp is forced to move 1 stand away. A soul that cannot move, because its movement is 0 and it has no escort or because an effect bans it from moving, is wasted. When the card gives the exile a length of time, the exiled souls cannot move back into that camp until the time is up.
+Some card effects exile the souls of a base camp. Every soul in the camp is forced to move 1 stand away. A soul that cannot move is wasted, whatever keeps it from moving: no escort for a soul whose movement is 0, or for a downed soul that moves only with one (see [Moving Downed Souls](#moving_downed_souls)), or an effect that bans it from moving. When the card gives the exile a length of time, the exiled souls cannot move back into that camp until the time is up.
 
 
 ### Claiming Territories {#claiming_territories}
