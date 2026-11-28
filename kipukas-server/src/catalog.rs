@@ -65,7 +65,6 @@ pub struct Card {
     pub promotion_conditions: Option<&'static str>,
 
     // What the game counts with.
-    pub injury_tolerance: u8,
     pub keal_means: &'static [KealMeans],
     /// Movement in spaces; 0 if the card's movement is text.
     pub movement_range: u8,

@@ -88,7 +88,6 @@ pub struct Card {
     pub history: Option<String>,
     pub promotion: Option<String>,
     pub promotion_conditions: Option<String>,
-    pub injury_tolerance: u8,
     pub keal_means: Vec<KealMeans>,
     pub movement_range: u8,
     pub die: String,
@@ -529,6 +528,18 @@ pub fn parse_card(file: &str, text: &str) -> Result<Card, Vec<String>> {
         }
     };
 
+    // Retired 2026-11-27. The number was shown on no page and had drifted
+    // from the hearts on nine cards: a soul's injuries are the hearts of its
+    // keal means. A line left in a card file would be read by nothing, so it
+    // is refused rather than passed over.
+    if let Some(line) = reader.get("injury_tolerance").map(line_of) {
+        reader.problem(
+            line,
+            "`injury_tolerance` is retired: the hearts (`count`) of the card's keal means say how many injuries it takes. Remove the line"
+                .to_string(),
+        );
+    }
+
     // Movement is a number of spaces, or text for a card that moves some
     // other way. The text is shown; the number is what the game counts with.
     let (movement_range, movement_range_text) = match reader.get("movement_range") {
@@ -571,7 +582,6 @@ pub fn parse_card(file: &str, text: &str) -> Result<Card, Vec<String>> {
         history: reader.trimmed("history"),
         promotion: reader.trimmed("promotion"),
         promotion_conditions: reader.trimmed("promotion_conditions"),
-        injury_tolerance: reader.whole("injury_tolerance", u8::MAX as u32).unwrap_or(0) as u8,
         keal_means: keal_means(&mut reader),
         movement_range,
         die: reader.text("die").unwrap_or_default(),
@@ -727,7 +737,6 @@ pub fn emit(cards: &[Card]) -> String {
             ("history", optional(&card.history)),
             ("promotion", optional(&card.promotion)),
             ("promotion_conditions", optional(&card.promotion_conditions)),
-            ("injury_tolerance", card.injury_tolerance.to_string()),
             ("keal_means", format!("&[{}]", keal_means.join(", "))),
             ("movement_range", card.movement_range.to_string()),
             ("die", format!("{:?}", card.die)),
@@ -790,7 +799,7 @@ mod tests {
         // What the card does not say.
         assert_eq!(c.thumbnail, "center");
         assert_eq!(c.habitat, None);
-        assert_eq!((c.injury_tolerance, c.movement_range, c.tameability), (0, 0, None));
+        assert_eq!((c.movement_range, c.tameability), (0, None));
         assert!(!c.hidden && !c.landscape);
         assert!(c.keal_means.is_empty());
     }
@@ -847,8 +856,8 @@ mod tests {
 
     #[test]
     fn numbers_and_flags_are_read() {
-        let c = card("injury_tolerance: 4\ntameability: 30\nhidden: true\nlandscape: false\nthumbnail: top");
-        assert_eq!((c.injury_tolerance, c.tameability, c.loyalty_days), (4, Some(30), None));
+        let c = card("tameability: 30\nhidden: true\nlandscape: false\nthumbnail: top");
+        assert_eq!((c.tameability, c.loyalty_days), (Some(30), None));
         assert_eq!(card("loyalty_days: 40").loyalty_days, Some(40));
         assert!(c.hidden && !c.landscape);
         assert_eq!(c.thumbnail, "top");
@@ -961,15 +970,21 @@ mod tests {
 
     #[test]
     fn a_number_that_is_not_one_is_refused_with_its_line() {
-        let found = problems("injury_tolerance: three");
+        let found = problems("tameability: three");
         assert_eq!(
             found,
-            "cards/cloth.html line 7: `injury_tolerance` must be a whole number from 0 to 255, written without quotes"
+            "cards/cloth.html line 7: `tameability` must be a whole number from 0 to 4294967295, written without quotes"
         );
-        assert!(problems("injury_tolerance: 300").contains("from 0 to 255"));
-        assert!(problems("injury_tolerance: \"3\"").contains("written without quotes"));
+        assert!(problems("loyalty_days: 3.5").contains("`loyalty_days` must be a whole number"));
+        assert!(problems("tameability: \"3\"").contains("written without quotes"));
         assert!(problems("tameability: -1").contains("`tameability` must be a whole number"));
         assert!(problems("movement_range: 300").contains("at most 255"));
+    }
+
+    #[test]
+    fn the_retired_injury_tolerance_is_refused_and_not_passed_over() {
+        let found = problems("injury_tolerance: 2");
+        assert!(found.starts_with("cards/cloth.html line 7: `injury_tolerance` is retired"), "{}", found);
     }
 
     #[test]
@@ -993,7 +1008,7 @@ mod tests {
 
     #[test]
     fn every_problem_in_a_card_is_reported_at_once() {
-        let found = problems("injury_tolerance: lots\nhidden: maybe\nthumbnail: middle");
+        let found = problems("tameability: lots\nhidden: maybe\nthumbnail: middle");
         assert_eq!(found.lines().count(), 3, "{}", found);
     }
 

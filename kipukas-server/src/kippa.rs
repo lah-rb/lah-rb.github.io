@@ -13,11 +13,16 @@ use serde_json::Value;
 use crate::catalog::Card;
 use crate::site;
 
+/// One of a card's keal means. `hearts` is the card file's `count`: how many
+/// injuries this keal means takes, one heart on the card's page for each.
+/// Kippa is given it under the name the rules and the page use; "count" said
+/// nothing of what was counted, and since 2026-11-27 it is the only place a
+/// card says how much it can take (`injury_tolerance` is retired).
 #[derive(Serialize)]
 struct KealMeans<'a> {
     name: &'a str,
     adaptations: &'a [&'a str],
-    count: u8,
+    hearts: u8,
 }
 
 /// One card. The order of the fields is the order they are written in.
@@ -31,7 +36,6 @@ struct Entry<'a> {
     core_adaptation: Option<&'a str>,
     motivation: Option<&'a str>,
     habitat: Option<&'a str>,
-    injury_tolerance: u8,
     movement_range: Value,
     die: String,
     brawl_power: &'a str,
@@ -41,6 +45,26 @@ struct Entry<'a> {
     tags: &'a str,
     history: Option<&'a str>,
     game_effects: Option<&'a str>,
+    // What a trap or a sabotage card does. Their pages show these and no
+    // game effects (`card_panel`), and until 2026-11-27 none of it reached
+    // Kippa: a trap was a title and a story. Left out of a card that has
+    // none, which is every card of another type.
+    /// Trap: its activation and detection numbers. Sabotage: what the player
+    /// must do or roll.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    criteria: Option<&'a str>,
+    /// Trap: what happens when it activates.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    activation: Option<&'a str>,
+    /// Trap: what happens when it is detected.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    detection: Option<&'a str>,
+    /// Sabotage: what happens when it succeeds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    success: Option<&'a str>,
+    /// Sabotage: what happens to the player when it fails.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    failure: Option<&'a str>,
     url: String,
 }
 
@@ -60,7 +84,7 @@ fn dice(card: &Card) -> String {
 /// How far a card moves: a number of spaces, or what the card says in words.
 ///
 /// A card that moves some other way than by a number of spaces writes its
-/// movement as text ("Move to any space in water, cannot move on land."), and
+/// movement as text ("Move to any stand in water, cannot move on land."), and
 /// its page shows that text (`card_panel`). Until 2026-11-27 such a card
 /// reached Kippa with a movement of 0, which is how a card with no movement
 /// at all is written.
@@ -89,20 +113,24 @@ pub fn catalog(cards: &[Card]) -> String {
             core_adaptation: card.core_adaptation,
             motivation: card.motivation,
             habitat: card.habitat,
-            injury_tolerance: card.injury_tolerance,
             movement_range: movement(card),
             die: dice(card),
             brawl_power: card.brawl_power,
             keal_means: card
                 .keal_means
                 .iter()
-                .map(|km| KealMeans { name: km.name, adaptations: km.adaptations, count: km.count })
+                .map(|km| KealMeans { name: km.name, adaptations: km.adaptations, hearts: km.count })
                 .collect(),
             tameability: card.tameability,
             scarcity: card.scarcity,
             tags: card.tags,
             history: card.history,
             game_effects: card.game_effects,
+            criteria: card.criteria,
+            activation: card.activation,
+            detection: card.detection,
+            success: card.success,
+            failure: card.failure,
             url: site::address(card),
         })
         .collect();
@@ -135,7 +163,11 @@ mod tests {
         assert_eq!(brox["type"], "Character");
         assert_eq!(brox["url"], "https://www.kipukas.cards/brox_the_defiant/");
         assert!(brox["keal_means"].as_array().unwrap().iter().any(|km| km["name"] == "Crushing Hope"));
-        assert!(brox["injury_tolerance"].is_u64());
+        // Its injuries are the hearts of its keal means, and nothing else.
+        assert!(brox.get("injury_tolerance").is_none());
+        let hearts: u64 = brox["keal_means"].as_array().unwrap().iter().map(|km| km["hearts"].as_u64().unwrap()).sum();
+        assert_eq!(hearts, 3);
+        assert!(brox["keal_means"].as_array().unwrap().iter().any(|km| km["hearts"] == 2), "one keal means with two hearts");
         // What a card does not have is null, not left out.
         let trap = entries.iter().find(|e| e["slug"] == "timebattle").unwrap();
         assert!(trap["tameability"].is_null() && trap["habitat"].is_null());
@@ -162,10 +194,66 @@ mod tests {
             }
         }
         let charm = entry("little_charm");
-        assert_eq!(charm["movement_range"], "Move to any space in water, cannot move on land.");
+        assert_eq!(charm["movement_range"], "Move to any stand in water, cannot move on land.");
         // A card with no movement at all is still written 0.
         let trap = entry("timebattle");
         assert_eq!(trap["movement_range"], 0);
+    }
+
+    #[test]
+    fn a_trap_and_a_sabotage_card_say_what_they_do() {
+        let entries = entries();
+        let entry = |slug: &str| entries.iter().find(|e| e["slug"] == slug).unwrap().clone();
+        for card in CARDS.iter().filter(|c| c.slug != "404") {
+            let e = entry(card.slug);
+            // All that the card's page shows of it, and nothing made up for
+            // a card that has none.
+            for (field, text) in [
+                ("criteria", card.criteria),
+                ("activation", card.activation),
+                ("detection", card.detection),
+                ("success", card.success),
+                ("failure", card.failure),
+            ] {
+                match text {
+                    Some(text) => assert_eq!(e[field], text, "{} {}", card.slug, field),
+                    None => assert!(e.get(field).is_none(), "{} {}", card.slug, field),
+                }
+            }
+            if card.layout == "Trap" {
+                assert!(e["criteria"].is_string() && e["activation"].is_string(), "{}", card.slug);
+            }
+            if card.layout == "Sabotage" {
+                assert!(
+                    e["criteria"].is_string() && e["success"].is_string() && e["failure"].is_string(),
+                    "{}",
+                    card.slug
+                );
+            }
+        }
+        assert!(entry("to_catch_a_spirit")["criteria"].as_str().unwrap().contains("Detection"));
+        // A soul has none of these.
+        assert!(entry("brox_the_defiant").get("criteria").is_none());
+    }
+
+    #[test]
+    fn every_keal_means_says_its_hearts() {
+        let entries = entries();
+        let mut several = 0;
+        for card in CARDS.iter().filter(|c| c.slug != "404") {
+            let e = entries.iter().find(|e| e["slug"] == card.slug).unwrap();
+            let given: Vec<(&str, u64)> = e["keal_means"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|km| (km["name"].as_str().unwrap(), km["hearts"].as_u64().unwrap()))
+                .collect();
+            let has: Vec<(&str, u64)> = card.keal_means.iter().map(|km| (km.name, km.count as u64)).collect();
+            assert_eq!(given, has, "{}", card.slug);
+            several += given.iter().filter(|(_, hearts)| *hearts > 1).count();
+        }
+        // Some keal means take more than one injury, and say so.
+        assert!(several > 0);
     }
 
     #[test]
