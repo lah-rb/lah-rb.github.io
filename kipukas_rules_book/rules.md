@@ -26,7 +26,7 @@ Kipukas is a visualization of a world where society creates new worlds as they s
 
 ### Winning the game
 
-Get off to a good start and establish base camps across the board. Win fights and think strategically to take your frenemies base camps and if you dare their capital! Once one player claims all base camps and capitals, they dominate the kipuka and win the game.
+Get off to a good start and establish base camps across the board. Win fights and think strategically to take your frenemies base camps and if you dare their capital! Once one player claims all base camps and capitals, they dominate the kipuka and win the game. See [Capitals and Base Camps](#capitals_base_camps).
 
 
 ## Required Game Pieces {#pieces}
@@ -121,6 +121,7 @@ The slot numbers reference the territory numbers on the board. When cards are pl
 ### Game Terminology {#terms}
 
 -   A turn in Kipukas refers to a single day, night or storm (diel cycle) roll. Turns are shared between the players.
+-   When a card counts time, it counts rolls. A turn and a diel cycle are the same count: every roll, whatever it shows. A day is a turn that comes up day, a night is one that comes up night, and a storm is one that comes up storm. So "the next 3 days" is the next three turns that come up day, however many nights and storms fall between them.
 -   An action refers to enacting a play rule. You can take as many actions (playing cards, moving souls, etc.) as possible during a diel cycle, but this consists of only one turn.
 -   A player with initiative takes the first action in a turn. Once an action is taken, the next player takes an action. This passes back and forth until either player takes initiative for the next turn.
 -   Characters and Species are collectively called souls. While they have subtle play differences, when the term soul is used they play in the same manner for that context.
@@ -213,7 +214,7 @@ In Kipukas there are several types of cards that compose a deck which are listed
 These are the slight variations between cards. Some variations are planned, while others are spontaneous. These may include changes in presentation, play characteristics, etc.
 
 
-## What modifies a roll? {#roll_modifiers}
+## What Modifies a Roll? {#roll_modifiers}
 
 **Apply effect to all battle rolls:**
 - **Affinity Type** If the card's adaptation matches the player's declared [affinity](#affinity) type, add 3 to every roll made for that card, attacking or defending
@@ -231,6 +232,13 @@ These are the slight variations between cards. Some variations are planned, whil
 - **Items** Players may attach certain [items](#items) and crafted items to a soul, which modifies that card’s rolls according to the specific card or recipe.
 - **Personal Effects** Play specifics vary with the [personal effect](#personal_effects), but generally target one player globally through the game.
 
+A card that modifies rolls without saying which rolls: see [Card Game Effects](#game_effects).
+
+**Read from the card's Combat Die Rolls:**
+- **Base #** This replaces a roll with the number listed. A card with Base 3 gets a 3 added to whatever its modifiers end up being instead of adding a roll, and a Base 0 would add nothing and rely only on a favorable type match-up to score.
+- **Base # + D6** Add the die roll after the + to the base and the type adjustment.
+- **Option to Re-roll** The KEAL means choice is set, but the dice can be re-rolled once if the player needs a higher attack or defense roll than they achieved the first time.
+
 
 ## Card Activation Sequence {#card_activation}
 
@@ -245,7 +253,7 @@ When souls move onto a movement or territory stand in a territory controlled by 
 
 ## Character and Species (Collectively Soul) Cards {#character_species}
 
-These cards are the soul of Kipukas. Species cards tell the story of a species as a whole, while characters tell the story of an individual within a species. The one playable difference between the two is [tameability](#tameability): a species must be tamed to be under your control, while a character needs no taming. Throughout this guide, we refer to these as souls or soul cards when the context applies to both characters and species. Most souls have the ability to move and interact with [traps](#traps) and [items](#items), unless otherwise stated. Each soul has a core adaptation and 1 or more KEAL means made up of [adaptations](#adaptation_overview). Additionally, each soul specifies how many movement/territory stands it can traverse in a day (Movement Range), hearts that track the injuries to its KEAL means and its [Final Blow](#final_blow) (Combat), additional play rules (Game Effects), which dice it rolls for attack and defense (Die Rolls), preferred territory type (Habitat), and a tie breaking sequence (Brawl Power).  
+These cards are the soul of Kipukas. Species cards tell the story of a species as a whole, while characters tell the story of an individual within a species. The one playable difference between the two is [tameability](#tameability): a species must be tamed to be under your control, while a character needs no taming. Throughout this guide, we refer to these as souls or soul cards when the context applies to both characters and species. Most souls have the ability to move and interact with [traps](#traps) and [items](#items), unless otherwise stated. Each soul has a core adaptation and 1 or more KEAL means made up of [adaptations](#adaptation_overview). Additionally, each soul specifies how many movement/territory stands it can traverse in a day (Movement Range), hearts that track the injuries to its KEAL means and its [Final Blow](#final_blow) (Combat), additional play rules (Game Effects), which dice it rolls for attack and defense (Combat Die Rolls), preferred territory type (Habitat), and a tie breaking sequence (Brawl Power).  
   
 We encourage you to develop story lines for your favorite cards to make the game more imaginative and personal. These should be pliable details developed through situational game play in order to form the soul's personality. Additionally, if some detail of game strategy, like increasing the power of a dragon with a stick, seems janky, you can [call out](#BS) the move as ridiculous even if the move is otherwise valid. If you learn by example better than explanation, read the [Contention Resolution Example](#contention_ex) in [Attack, Defense, Retreat and Healing](#ADRH) first then reference this section as needed. As interest grows, I plan on publishing play-through videos to kipukas.cards.
 
@@ -394,7 +402,7 @@ Either player can attempt to tame a rogue soul and bring it under their control.
 
 ### Imprisoned Souls {#prison}
 
-In certain circumstances, i.e. loitering (more than 1 day) in your opponent's capital, being left unrevealed in a base camp that is taken (see [Unrevealed Souls in a Fight](#unrevealed_souls)), and under the effect of certain cards, souls can be taken prisoner. In this state the soul resides in the basecamp/capital in the territory where the prison is located and is unable to be played by the card's owner. Territories can support a max of 3 prisoners. This is in addition to the 3 souls per player normally supported. It will remain in the imprisoned state until it is liberated by meeting the conditions listed on the prison play effect or (if unspecified) the basecamp/capital is taken from the opponent. And yes, that means your loitering soul will likely be imprisoned in the capital for the entire game. However, some cards will have play mechanics that allow for imprisoned souls to be sprung.
+In certain circumstances, i.e. loitering (more than 1 day) in your opponent's capital, being left unrevealed in a base camp that is taken (see [Unrevealed Souls in a Fight](#unrevealed_souls)), and under the effect of certain cards, souls can be taken prisoner. In this state the soul resides in the basecamp/capital in the territory where the prison is located and is unable to be played by the card's owner. Territories can support a max of 3 prisoners. This is in addition to the 3 souls per player normally supported. It will remain in the imprisoned state until it is liberated by meeting the conditions listed on the prison play effect or (if unspecified) the basecamp/capital is taken from the opponent. And yes, that means your loitering soul will likely be imprisoned in the capital for the entire game. However, some cards will have play mechanics that allow for imprisoned souls to be sprung. See also [Capitals and Base Camps](#capitals_base_camps).
 
 
 ### Affinity and Loyalty {#affinity}
@@ -502,6 +510,18 @@ If successful, move your party to the stand of your choosing, within the range g
 Additionally, if the situation is looking grim, but you don't want to lose the fight you can move souls into the conflict. This can occur in two ways. The first requires moving souls from nearby uncontended territory. This occurs with the same timing as a retreat (after an attack fails, soul is wasted, or the opponent stops attacking, but before your own counterattack) except that they are allowed to join the mess without rolling to enter. Additionally, if two territories are under contention near one another you can retreat a soul or group from one conflict to another by executing a successful retreat roll then moving the soul or party of souls into the other contended area.
 
 
+### Card Game Effects {#game_effects}
+
+Every card says how it changes play in its Game Effects. A few things hold for all of them:
+
+-   **The card comes first.** A card effect supersedes the standing rules it contradicts. Where the card is silent, the standing rules apply.
+-   **Timing.** Each class of card has its usual time of use, given in its own section of these rules. If an effect is used at another time, as a situational or an instant effect is, its card says so explicitly.
+-   **A soul named by an adaptation.** Unless stated otherwise, "a Mechanical soul" means a soul whose [core adaptation](#core_adaptation) is Mechanical, and so on for the other adaptations. The adaptations of its KEAL means do not count.
+-   **Rolls.** An effect that modifies a soul's rolls without saying which applies to the rolls that look for a threshold, not a pattern. Battle rolls and [retreat](#retreat) rolls: yes. The roll to swim and the [trap](#traps) roll: no.
+-   **Constantly downed.** Unless its card modifies the condition explicitly, a soul that is constantly downed suffers everything a downed soul does but the movement and attack restrictions. A storm that catches it exposed wastes it, for one, and an effect that targets downed souls targets it.
+-   **Area effects.** An effect on all souls on a stand or in a territory reaches the unrevealed souls and the prisoners there too.
+
+
 ### An Example Combat Round ( Contention Resolution ) {#contention_ex}
 
 ![hibert winged frog](./images/hilbert_king_of_avian_frogs.jxl)![myrthvither_raven](./images/myrthvither_raven.jxl)
@@ -545,10 +565,11 @@ This bout is taking place in territory 7 (highlighted with pink) which, as indic
 | Affinity Declared | Decrepit |
 | Core Adaptation | Avian |
 | Brawl Power | ZrrD |
-| Game Effects | Myrthvither Raven still moves revealed: it only needs to be detected to be engaged. Opponent must roll Std. detection (D20: 1, 2, 3, 4) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.  |
+| Game Effects | Myrthvither Raven still moves revealed: it only needs to be detected to be engaged. Opponent must roll Std. detection (D20: 17, 18, 19, 20) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.  |
 | Motivation | Satisfaction |
-| Die Roll | D6 |
+| Die Roll | Base 3 |
 | Habitat | Nomad |
+| Player's Personal Effect | Suspended Animation: Every 5 diel cycles you can suspend one soul that would be wasted the moment it would be wasted. Under suspension it cannot be wasted this turn, but it cannot move and cannot attack this turn either. |
 
 |             |     |
 |-|-|
@@ -562,15 +583,17 @@ In the above examples, we have our character, Hilbert, locked in battle with a s
 
 #### Defense {#ce_defense_action}
 
-Hilbert will use his King's Mojo (his only choice) to defend against the Raven's Symbiont Barrage. Each [KEAL means](keal_means_DHT) is chosen by the card's owner, and lasts for all combat between these souls on this day. The bonus will need to be determined using the [fists tool](#fists_tool) on kipukas.cards anor using the provided typing table guide if you prefer an arduous manual check. A key thing to note is that each type has a different effect on the other type's attack power. This adds or subtracts up to three points from the roll PER TYPE INTERACTION. This can really influence the result of the bout. As an extreme example, if a Cenozoic-Decrepit-Angelic KEAL means attacks a Decrepit-Angelic-Brutal KEAL means it will receive a crushing -13 to its roll. If it only rolls 2 D6 (quite common for cards with effects) it is an instant loss. However, in Hilbert's case the attack die modifier decreases the raven's attack roll by 6 (decrepit to angelic -1, decrepit to avian -2, decrepit to energetic +1, arboreal to angelic +2, arboreal to avian -3, arboreal to energetic -3 summed together equal -6). If the attack wins (which it has a miserable chance of accomplishing), the defender’s (Hilbert's) KEAL means becomes injured and the attacker has the opportunity to push on and attack again. This continues until the attacker loses, chooses to stop the attack, or the defender's last KEAL means becomes injured. Hilbert rolls with 2 D6 dice whereas the Myrthvither Raven rolls with only 1 D6. This coupled with the type advantage of Hilbert's KEAL means ensures his victory in this defense. So, the turn ends for the attacker.
+Hilbert will use his King's Mojo (his only choice) to defend against the Raven's Symbiont Barrage. Each [KEAL means](keal_means_DHT) is chosen by the card's owner, and lasts for all combat between these souls on this day. The bonus will need to be determined using the [fists tool](#fists_tool) on kipukas.cards anor using the provided typing table guide if you prefer an arduous manual check. A key thing to note is that each type has a different effect on the other type's attack power. This adds or subtracts up to three points from the roll PER TYPE INTERACTION. This can really influence the result of the bout. As an extreme example, if a Cenozoic-Decrepit-Angelic KEAL means attacks a Decrepit-Angelic-Brutal KEAL means it will receive a crushing -13 to its roll. If it only rolls 2 D6 (quite common for cards with effects) it is an instant loss. However, in Hilbert's case the attack die modifier decreases the raven's attack roll by 6 (decrepit to angelic -1, decrepit to avian -2, decrepit to energetic +1, arboreal to angelic +2, arboreal to avian -3, arboreal to energetic -3 summed together equal -6). If the attack wins (which it has a miserable chance of accomplishing), the defender’s (Hilbert's) KEAL means becomes injured and the attacker has the opportunity to push on and attack again. This continues until the attacker loses, chooses to stop the attack, or the defender's last KEAL means becomes injured. Hilbert rolls with 2 D6 dice whereas the Myrthvither Raven rolls no dice at all: its Base 3 gives it a 3 in place of a roll. See [What Modifies a Roll?](#roll_modifiers). This coupled with the type advantage of Hilbert's KEAL means ensures his victory in this defense. So, the turn ends for the attacker.
+
+For the Myrthvither Raven it would end worse than that. By its card it is wasted the moment it loses a KEAL means bout, attacking or defending, and it has just lost one. This is where its player's [personal effect](#personal_effects) comes in. Suspended Animation is used at that very moment: the raven is suspended instead of wasted. It cannot be wasted this turn, but it cannot move and cannot attack this turn either.
 
 #### Retreat, Reinforce, or Counter Attack {#ce_RRCA}
 
-Now Hilbert has several options. If he is worried about the raven receiving reinforcements he can opt to retreat by winning a dice throw. Additionally, as long as Hilbert has friendly souls nearby they join in on the fun and reinforce Hilbert's attack. See [Retreat and Reinforcement](#retreat). However, Hilbert is feeling his kingly confidence and thinking about all the loving he will receive as a war hero. He is going to attack the Myrthvither Raven alone. Normally, this would involve the reverse role of the previous scenario, but the Myrthvither Raven is special. It modifies how the opponent can engage it at the expense of having no tolerance for KEAL means injury. This means the first time it loses a combat defense, it is wasted without going to final bout. In order to face the Myrthvither, Hilbert must successfully roll the standard trap detection to find the raven. Assuming this is successful the raven will likely be defeated due to being weak compared to the almighty King Hilbert. The raven is a mere scout in the presence of greatness after all. If by some miracle of play and strategy (like powering it up with an item first) the Myrthvither Raven actually manages to beat Hilbert's roll, the current territory will remain under contention. In this case, the fighting will resume the next day with the player who claims initiative attacking first. Alternatively, either Hilbert or the raven can be attacked by a reinforcing soul moved into the territory during this day.
+Now Hilbert has several options. If he is worried about the raven receiving reinforcements he can opt to retreat by winning a dice throw. Additionally, as long as Hilbert has friendly souls nearby they join in on the fun and reinforce Hilbert's attack. See [Retreat and Reinforcement](#retreat). However, Hilbert is feeling his kingly confidence and thinking about all the loving he will receive as a war hero. He is going to attack the Myrthvither Raven alone. Normally, this would involve the reverse role of the previous scenario, but the Myrthvither Raven is special. It modifies how the opponent can engage it at the expense of having no tolerance for KEAL means injury. It is constantly downed, and the first time it loses a KEAL means bout it is wasted without going to a Final Blow. In order to face the Myrthvither, Hilbert must successfully roll the standard detection (a 17, 18, 19, or 20 on a D20) to find the raven. Assuming this is successful the raven would likely be defeated due to being weak compared to the almighty King Hilbert. The raven is a mere scout in the presence of greatness after all. Today, though, the raven is suspended: whatever Hilbert rolls, it cannot be wasted this turn. So the current territory will remain under contention, and the fighting will resume the next day with the player who claims initiative attacking first. Alternatively, either Hilbert or the raven can be attacked by a reinforcing soul moved into the territory during this day.
 
 #### Clutching Victory {#ce_victory}
 
-Here we could easily assume the raven was wasted on Hilbert's counter offensive. Instead, let's pretend that the Myrthvither Raven is now equipped with some item that gives it one additional KEAL means to lose. This would mean that it was not downed when Hilbert struck: his counter offensive cost it that extra KEAL means instead of wasting it, and only now is it downed and vulnerable to the [Final Blow](#final_blow). Now Hilbert presses the attack and engages in the Final Blow. Given that both cards have the Avian adaptation neither is at a disadvantage since two Avian adaptations do not interact. Additionally, neither motive has an advantage against the other: because Passion and Satisfaction do not interact, Hilbert does not receive the +10 bonus to the attack roll. However, the Myrthvither Raven's Satisfaction is in the Self preservation triad of [motivation](#motivation), so it may attempt a [retreat](#retreat) before the Final Blow. Let's assume the raven's escape fails. Hilbert's Passion is in the Set preservation triad, which would nullify an attacker's first win were he the one defending a Final Blow; while he attacks, it does nothing for him. If the Final Blow is successful, then the defender normally gets wasted and moves out of play. See [Discarding Cards and Deck Runout](#discarding_runout). If at any point the sum of the rolls and bonuses were tied, the battle match would end with a [brawl](#brawl). Let's assume the raven receives its final miracle and ties with Hilbert thereby starting a brawl. When we compare the value of Hilbert's HMPU, to the Myrthvither Raven's ZrrD. we see that Hilbert triumphs with a capital H over a capital Z. The battle is won, now Hilbert can return to his kingly diggs and reap the spoils of his victory! (or the game will continue on, just don't tell him that!)
+The next day the suspension has passed. Let's say Hilbert's player claimed initiative, so Hilbert attacks first, and that his detection roll finds the raven again. Here we could easily have Hilbert win a KEAL means bout, which wastes the raven outright. Instead, Hilbert goes straight for the kill: the raven is constantly downed, and a downed soul is vulnerable to the [Final Blow](#final_blow). So Hilbert presses the attack and engages in the Final Blow. Given that both cards have the Avian adaptation neither is at a disadvantage since two Avian adaptations do not interact. Additionally, neither motive has an advantage against the other: because Passion and Satisfaction do not interact, Hilbert does not receive the +10 bonus to the attack roll. However, the Myrthvither Raven's Satisfaction is in the Self preservation triad of [motivation](#motivation), so it may attempt a [retreat](#retreat) before the Final Blow. Let's assume the raven's escape fails. Hilbert's Passion is in the Set preservation triad, which would nullify an attacker's first win were he the one defending a Final Blow; while he attacks, it does nothing for him. If the Final Blow is successful, then the defender normally gets wasted and moves out of play. See [Discarding Cards and Deck Runout](#discarding_runout). If at any point the sum of the rolls and bonuses were tied, the battle match would end with a [brawl](#brawl). Let's assume the raven receives its final miracle and ties with Hilbert thereby starting a brawl. When we compare the value of Hilbert's HMPU, to the Myrthvither Raven's ZrrD. we see that Hilbert triumphs with a capital H over a capital Z. The battle is won, now Hilbert can return to his kingly diggs and reap the spoils of his victory! (or the game will continue on, just don't tell him that!)
 
 
 ## Terrain Features {#terrain_features}
@@ -585,7 +608,7 @@ Some cards apply an effect to a territory via a method of random selection. In o
 
 ## Trap Cards {#traps}
 
-Lay these in territories to activate as entities move between and through territories. These require a reasonable soul to lay them unless stated otherwise on the card. Upon moving a soul into a territory with frenemy unrevealed cards, traps must first be rolled against to see if any are activated. If the trap is activated via the conditions listed in the trap card's description, then apply its effects against the enemy attacker on top of the card stack. If the trap is not sprung, check the roll to determine if the trap is detected. If detected, remove from play; otherwise, the trap will attempt to activate as the enemies move through the territory where it is placed. Most traps activate on a D20 roll, which is why players must always roll when entering a territory under with opposing unrevealed cards. Traps are detected if a 1,2,3, or 4 is rolled, standard detection. Some cards may have the ability to change these numbers, so be careful! Once laid, these cards can be moved by a soul unless otherwise stated. They remain unrevealed during movement. 
+Lay these in territories to activate as entities move between and through territories. These require a reasonable soul to lay them unless stated otherwise on the card. Upon moving a soul into a territory with frenemy unrevealed cards, traps must first be rolled against to see if any are activated. If the trap is activated via the conditions listed in the trap card's description, then apply its effects against the enemy attacker on top of the card stack: the consequences on the card are now in gameplay instead of dormant. If the trap is not sprung, check the roll to determine if the trap is detected. If detected, remove from play; otherwise, the trap will attempt to activate as the enemies move through the territory where it is placed. Most traps activate on a D20 roll, which is why players must always roll when entering a territory with opposing unrevealed cards. The standard numbers sit at the two ends of the die. On the low end, a 1, 2, 3, or 4 activates the trap: standard activation. On the high end, a 17, 18, 19, or 20 detects it: standard detection. The middle is dead space, where nothing happens. A card that says "Std." means these numbers. Some cards may have the ability to change these numbers, so be careful! Once laid, these cards can be moved by a soul unless otherwise stated. They remain unrevealed during movement. 
 
 ## Sabotage Cards {#sabotage}
 
@@ -710,14 +733,14 @@ These cards can be purchased, traded, won or given away just as all the other ca
 
 ## Maps (The Kipukas) {#maps}
 
-Maps are 3D representations of territory and control. Each map hosts stands that represent traveling time and 8 to 12 territories that represent control. Each territory can host a max of 3 souls per player. In each territory there are stands for soul tokens and stands for base camp or capital tokens. Soul tokens represent the position of a revealed soul, while square base camps and capitals act as points of entry for new souls, a place for revealed or unrevealed souls to stay, and represent control of a territory. A capital is a base camp that is protected from assault until last: your opponent will not be able to take your capital until they take all other territories on the board. Card effects can also target a capital specifically. Otherwise, every rule that applies to base camps applies to capitals. Territories also represent opportunities or dangers for souls which typically dwell in or avoid the geography. See [Habitat](#habitat) and [Maps (The Kipukas): Geography](#geography). For competition purposes, only Kipukas produced boards are allowed. We do encourage adding adornments and personal flair to show off!
+Maps are 3D representations of territory and control. Each map hosts stands that represent traveling time and 8 to 12 territories that represent control. Each territory can host a max of 3 souls per player. In each territory there are stands for soul tokens and stands for base camp or capital tokens. Soul tokens represent the position of a revealed soul, while square base camps and capitals act as points of entry for new souls, a place for revealed or unrevealed souls to stay, and represent control of a territory. A capital is a base camp that is protected from assault until last: your opponent will not be able to take your capital until they take all other territories on the board. Card effects can also target a capital specifically. Otherwise, every rule that applies to base camps applies to capitals. See [Capitals and Base Camps](#capitals_base_camps) for all of their details in one place. Territories also represent opportunities or dangers for souls which typically dwell in or avoid the geography. See [Habitat](#habitat) and [Maps (The Kipukas): Geography](#geography). For competition purposes, only Kipukas produced boards are allowed. We do encourage adding adornments and personal flair to show off!
 
 
 ### Movement {#movement}
 
 Each territory contains slots for placing base camp tokens and soul tokens. When a card enters the map it starts at one of the player controlled base camps or their capital, either unrevealed or revealed, dependent on the player's choice. A soul played revealed is free to move in the same day it was played. See [No Summoning Sickness](#summoning_sickness). As it becomes strategically advantageous, each player should choose to move their souls in play. This can be done by following the lower lines which connect between the circular movement stands and the square territory stands. Every territory hosts a max of 3 souls (per player), and each soul has a finite number of spaces which it can traverse. When a soul moves, the card is placed on the mat slot with the same number as the territory moved into. In order to move, you must reveal the soul unless the card says otherwise. If an enemy is on the same stand that you moved to, you must engage an attack. Also, you cannot move past an enemy waiting on a movement slot unless a card effect permits doing so. See [Attack, Defense, Retreat, and Healing](#ADRH); otherwise, read [claiming territories](#claiming_territories) below if you just moved on to a territory stand.  
   
-If a revealed soul is in a base camp, then no soul token is used. If the soul is currently on a movement stand, a soul token is used to represent this. If more than one soul is on the same movement stand, stack the individual tokens to represent the group. If you have two souls in the same territory on different movement stands, flip a soul token over and declare which soul is represented by that token. If your soul moves back into a base camp, then keep the card revealed, but remove its soul token from the board. With the exception of being totally destroyed, capitals cannot be taken until all other territories on the board are taken. However, any soul that needs to move through the opposing player's capital may do so without entering contention. It can land there on one day and needs to move out the next day. If it does not, it is the capital owner's option to take the loitering soul prisoner. See [Character and Species (Souls): Imprisoned Souls](#prison)
+If a revealed soul is in a base camp, then no soul token is used. If the soul is currently on a movement stand, a soul token is used to represent this. If more than one soul is on the same movement stand, stack the individual tokens to represent the group. If you have two souls in the same territory on different movement stands, flip a soul token over and declare which soul is represented by that token. If your soul moves back into a base camp, then keep the card revealed, but remove its soul token from the board. With the exception of being totally destroyed, capitals cannot be taken until all other territories on the board are taken. However, any soul that needs to move through the opposing player's capital may do so without entering contention. It can land there on one day and needs to move out the next day. If it does not, it is the capital owner's option to take the loitering soul prisoner. See [Character and Species (Souls): Imprisoned Souls](#prison). For a capital that a card removes, moves or hands over, see [Capitals and Base Camps](#capitals_base_camps).
 
 
 ### Transit Territories {#transit_territories}
@@ -745,7 +768,7 @@ Souls that effectively have unlimited movement range, or special movement condit
 
 ### Claiming Territories {#claiming_territories}
 
-In order to win the game, you must first claim territories. To claim territories, you must move at least one soul into the base camp of the territory you wish to claim. If it is empty, congrats, you have a new base camp! Place a base camp token on the terrain stand, then continue your turn. Otherwise, if the territory has a claim on it, you must oust your opponent by defeating their souls in its base camp before you can replace their claim with your own. See [Contention](#contention) next. There is no limit to the number of territories that can be claimed in a single day. If you think you can take all territories, including the opposing player's capital, in a single day, go for the win!
+In order to win the game, you must first claim territories. To claim territories, you must move at least one soul into the base camp of the territory you wish to claim. If it is empty, congrats, you have a new base camp! Place a base camp token on the terrain stand, then continue your turn. Otherwise, if the territory has a claim on it, you must oust your opponent by defeating their souls in its base camp before you can replace their claim with your own. See [Contention](#contention) next. There is no limit to the number of territories that can be claimed in a single day. If you think you can take all territories, including the opposing player's capital, in a single day, go for the win! See also [Capitals and Base Camps](#capitals_base_camps).
 
 
 ### Contention {#contention}
@@ -768,6 +791,39 @@ An unrevealed soul cannot engage in combat: it does not attack, and it cannot be
 -   **Keep them unrevealed**, and the base camp is taken. Those souls are then revealed to your opponent, along with any unrevealed terrain features, and become prisoners of the base camp. You have given up the territory for the chance to use them later. See [Imprisoned Souls](#prison).
 
 All of this goes for a capital as it does for a base camp.
+
+
+### Capitals and Base Camps {#capitals_base_camps}
+
+Everything about the two tokens of control, gathered in one place. Each point is told in full in the section it names.
+
+**What they are**
+
+-   A base camp or capital token on a territory stand represents control of that territory. The base camp is the source of control: whoever holds it holds the territory, with its terrain features and dropped items. See [Contention](#contention).
+-   They are the points of entry for new souls, and a place for revealed or unrevealed souls to stay. A revealed soul in a base camp uses no soul token. See [Movement](#movement).
+-   They are shelter: a card within a capital or base camp takes no damage from a storm. See [Storm Actions](#storm).
+-   They hold a territory's prisoners: 3 at most, on top of the 3 souls per player the territory supports. See [Imprisoned Souls](#prison).
+-   A capital is a base camp that is protected from assault until last. Card effects can also target a capital specifically. Otherwise, every rule that applies to base camps applies to capitals. See [Maps](#maps).
+
+**Placing and claiming them**
+
+-   Each player places their capital during [Game Setup](#game_setup), then claims with base camps until both players have 3 territories.
+-   From then on, you claim a territory by moving a soul onto its territory stand: at once if it is empty, or by defeating your opponent's souls in the base camp first. See [Claiming Territories](#claiming_territories).
+-   Souls of the Digital Cloud habitat are unable to take or hold base camps or capitals. See [Habitat Effects](#habitat_effects).
+
+**Losing them**
+
+-   Your opponent cannot take your capital until they have taken all other territories on the board. A soul may still pass through an opposing capital without entering contention: it can land there on one day and needs to move out the next, or the capital's owner may take it prisoner. See [Movement](#movement).
+-   Losing a base camp hands its territory over. Terrain features and dropped items go to the new occupier, souls left in the base camp are imprisoned, and traps stay with the player who lost it. See [Contention](#contention) and [Unrevealed Souls in a Fight](#unrevealed_souls).
+-   Prisoners are liberated when the base camp or capital that holds them is taken, unless the effect that imprisoned them lists other conditions. See [Imprisoned Souls](#prison).
+-   If a rogue defeats all soul cards in a territory's base camp, the claim token is removed. See [Rogue Species](#rogue).
+-   Once one player claims all base camps and capitals, they win the game. See [Winning the game](#win).
+
+**When a card removes, moves or hands over a capital**
+
+-   **Removed** (as Meteor Shower does): the capital is truly removed from the game. The player does not lose the game, but can only work with base camps unless a card restores a capital.
+-   **Moved** (as Timebattle does): the old capital is replaced by a base camp of its current owner, unless stated otherwise, and in the targeted territory the base camp is replaced by the capital token of the player who was the target of the move.
+-   **Handed over** (as What Do You See in the Breach does): the capital is destroyed and replaced with the victor's base camp. Like the removed case, the player who lost the capital does not lose, but has to deal with an ordinary base camp in its place.
 
 
 ### Geography {#geography}
