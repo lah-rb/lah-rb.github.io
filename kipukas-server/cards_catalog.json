@@ -160,7 +160,7 @@
     "motivation": "service",
     "habitat": "Digital Cloud",
     "injury_tolerance": 0,
-    "movement_range": 0,
+    "movement_range": "Requires being equipped to a carrier card to move. If this card is removed from its carrier outside the capital it becomes wasted.",
     "die": "n/a ( D6 in capital )",
     "brawl_power": "Hh2Y",
     "keal_means": [
@@ -176,7 +176,7 @@
     "scarcity": "Founder's Deck",
     "tags": "brick color chip computer lightning processor",
     "history": "Biochemists, tasked by a group of descendants in Indochina, designed a bacterium capable of transmitting electric signals around the cell wall to their colony through the cell's pilus (hair-like appendages). These were then coaxed into bacterial arrays capable of enduring higher currents. All of this was with the intent of producing full-fledged micro-processors capable of storing data without the use of any metal in order to smuggle secrets into communist China. The first iteration of the project, though prohibitively expensive, proved successful without the governments determining foul play. The agents responsible for delivering the devices proved to be the weak point of the process. Many got caught, due to repeat travel, while others were incapable of maintaining the conditions sufficient for the chip's survival. Due to the touchy nature of the chip's survival, data was never captured and the project lived on. Some wonder if these colonies are capable of self awareness.",
-    "game_effects": "Requires being equipped to a carrier card to move. Any territory Balanced Inline Processing Colony is in adds 1 and 2 to the successful sabotage die roll for sabotage targeting that territory. If this card is removed by force from its carrier it becomes wasted. It can only survive without a carrier in your capital where it can use the security systems and cryotec to defend and preserve itself. Its keal means tolerance becomes 1 and it gains Security Hacking keal means in the capital.",
+    "game_effects": "Any territory Balanced Inline Processing Colony is in adds 1 and 2 to the successful sabotage die roll for sabotage targeting that territory. It can only survive without a carrier in your capital where it can use the security systems and cryotec to defend and preserve itself. Its keal means tolerance becomes 1 and it gains Security Hacking keal means in the capital.",
     "url": "https://www.kipukas.cards/balanced_inline_processing_colony/"
   },
   {
@@ -329,7 +329,7 @@
     "scarcity": "Founder's Deck",
     "tags": "feather bird sky down float",
     "history": "Was something killed? Should I be cautious?",
-    "game_effects": "Requires two feathers cards to use effect: <br> Trap activates on 3,6,9. Opponent loses next turn",
+    "game_effects": "Trap activates on 3,6,9. Opponent loses next turn",
     "url": "https://www.kipukas.cards/feathers/"
   },
   {
@@ -496,7 +496,7 @@
     "scarcity": "Founder's Deck",
     "tags": "honey pot bee news",
     "history": "Sticky and rare? Sweet nonetheless.",
-    "game_effects": "Yum! Recover one keal mean in diel cycles if played alone, or 2 diel cycles if played with another honey",
+    "game_effects": "Equip to a soul. It can use honey to heal 1 keal means injury under standard healing conditions.",
     "url": "https://www.kipukas.cards/honey/"
   },
   {
@@ -809,7 +809,7 @@
     "scarcity": "Founder's Deck",
     "tags": "raven plant flower thorns crow",
     "history": "The Myrthvither Raven is constantly moving and easily adapts to new environments. It possesses a wicked intelligence and tends to be quite self serving.  Often, these ravens know several languages and can effectively communicate between species. Imbued with foliage near death, they easily disguise themselves in natural environments. They act as nearly perfect scouts, if offered a strong enough incentive to put themselves at risk. Many request exotic ant species as payment. Their intent with this behavior is unclear, however, some have observed ants living within their plant mass, a likely sign of a symbiotic relationship.",
-    "game_effects": "Myrthvither Raven still moves revealed: it only needs to be detected to be engaged. Opponent must roll Std. detection (D20: 1, 2, 3, 4) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.",
+    "game_effects": "Myrthvither Raven still moves revealed: it only needs to be detected to be engaged. Opponent must roll Std. detection (D20: 17, 18, 19, 20) before engaging in a keal means bout. Constantly downed. Able to move and attack normally when downed. If Myrthvither Raven loses a keal means bout, waste the Myrthvither Raven. Reveals cards in a territory as it moves into the territory. These cards can be reset to unrevealed once they are not in the same territory as Myrthvither Raven.",
     "url": "https://www.kipukas.cards/myrthvither_raven/"
   },
   {
@@ -1055,7 +1055,7 @@
     "motivation": "Spirit",
     "habitat": "Mountain",
     "injury_tolerance": 2,
-    "movement_range": 0,
+    "movement_range": "Roll a D20 to play card. The Pyrostegia Dragon is placed on the map space whose number corresponds to the number rolled if its geography is Forest. Once placed, it can move to any forest area instantly as long as there is conflict in the space. It cannot move normally.",
     "die": "D20",
     "brawl_power": "G8OO",
     "keal_means": [
@@ -1079,7 +1079,7 @@
     "scarcity": "Founder's Deck",
     "tags": "flower dragon plant fire pyro Chinese",
     "history": "Born from the burning forests, these spirits inhabit and breathe new life into the remains of the residing flora. Their one sense of purpose and reason for bearing life is to bring peace to the souls inhabiting anor visiting their home. Often conflicts arise, sometimes with outside influences, which disturb the delicate peace shared by the forest creatures. Should the disturbance go so far as to arouse the interest of the Spirit of the Pyrostegia Dragon, the forgoers need not worry about the rustling of leaves, for the dead fear nothing in the forest.",
-    "game_effects": "Roll a D20 to play card. The Pyrostegia Dragon is placed on the map space whose number corresponds to the number rolled if its geography is Forest. Once placed, it can move to any forest area instantly as long as there is conflict in the space. It cannot move normally. May sacrifice itself to waste all souls in the space.",
+    "game_effects": "May sacrifice itself to waste all souls in the space.",
     "url": "https://www.kipukas.cards/pyrostegia_dragon/"
   },
   {
@@ -1297,7 +1297,7 @@
     "scarcity": "Founder's Deck",
     "tags": "string thread cord rope needle Warhal",
     "history": "Oh, I'm sorry, did I tie you up?",
-    "game_effects": "Requires equipping two string cards to a soul to use effect:<br><br> If you beat your opponent in a keal means bout, then instead of taking damage the soul can't move or attack until a friendly soul moves into the same territory and cuts them out.",
+    "game_effects": "If you beat your opponent in a KEAL means bout, you can play this card. Then instead of taking damage the soul can't move or attack until a friendly soul moves into the same territory and cuts them out.",
     "url": "https://www.kipukas.cards/string/"
   },
   {
@@ -1317,7 +1317,7 @@
     "scarcity": "Founder's Deck",
     "tags": "color brick wave water paisley drop crystal",
     "history": "Not to merely freeze a solid in place or capture it for a moment in time, but to trick matter into believing it can be both. The simultaneity captured in the phase transformation perpetuated for more than a fleeting instance. The essence of peace, an anti-entropy, where the system no longer feels imperfect in its own energy state. Is such possibility where we live or could it be a choice. To accept the wholeness of ourselves and be as we are now. Where our rigor says no, our spirit pleads yes.",
-    "game_effects": "Every 5 diel cycles you can suspend all actions in a territory for the turn. This includes both players, and neither player can move in or out of the territory.",
+    "game_effects": "Every 5 diel cycles you can suspend one soul that would be wasted the moment it would be wasted. Under suspension it cannot be wasted this turn, but it cannot move and cannot attack this turn either.",
     "url": "https://www.kipukas.cards/suspended_animation/"
   },
   {
@@ -1511,7 +1511,7 @@
     "card_variation": "Character",
     "core_adaptation": "Glitch",
     "motivation": "Conscience",
-    "habitat": "Digital Cloud",
+    "habitat": "Nomad",
     "injury_tolerance": 1,
     "movement_range": 1,
     "die": "D6",
