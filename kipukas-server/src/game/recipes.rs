@@ -30,15 +30,22 @@ pub const MOST: usize = 3;
 /// card, named here by its address.
 pub const ITEMS: [&str; 5] = ["cloth", "feathers", "honey", "sticks", "string"];
 
+/// What each item is called when it is used alone. What it does then is not
+/// kept here: it is what the item's card says (see [`alone`]). Until
+/// 2026-11-27 the lookup kept its own wording for these five, and for three
+/// of them it had drifted from the card.
+const ALONE: &[(&str, &str)] = &[
+    ("cloth", "A \"Disguise\""),
+    ("feathers", "Was something killed?"),
+    ("honey", "Yum!"),
+    ("sticks", "Hit with it..."),
+    ("string", "Tangle up the situation!"),
+];
+
 /// The recipes: the items combined (in the order of [`ITEMS`]), what they
-/// make, and what that does. There is one for every combination of one to
+/// make, and what that does. There is one for every combination of two or
 /// three items.
 const RECIPES: &[(&[&str], &str, &str)] = &[
-    (&["cloth"], "A \"Disguise\"", "Add 1 to escape roll"),
-    (&["feathers"], "Was something killed?", "Opponent loses next turn. Trap activates on D20: 3, 5, 11, Std Detection. Two Feathers cards must be played together to activate effect."),
-    (&["honey"], "Yum!", "Recover 1 keal means in 4 turns, or in 2 turns if two Honey cards are played together."),
-    (&["sticks"], "Hit with it...", "Add 1 to attack roll. No dragons..."),
-    (&["string"], "Tangle up the situation!", "Opponent loses 2 damage from their next attack roll. Two String cards must be played together to activate effect."),
     (&["cloth", "feathers"], "Pillow:", "Recover 1 keal means at night in a basecamp. Fixture item, can be stolen if not moved after a basecamp is lost."),
     (&["cloth", "honey"], "Bee Bomb!", "After 3 diel cycles, all souls in the territory lose a keal means."),
     (&["feathers", "honey"], "Sticky feather trap!", "Take 1 damage from target's rolls until they attempt to swim in or cross water (without a boat). Trap activates on D20: 3, 5, 11, Std Detection."),
@@ -92,8 +99,17 @@ pub fn pick(name: &str) {
     });
 }
 
+/// What an item does alone: the game effects of its card, in the card's own
+/// words.
+fn alone(item: &str) -> &'static str {
+    CARDS.iter().find(|card| card.slug == item).and_then(|card| card.game_effects).unwrap_or("")
+}
+
 /// What the items make and what that does, if they make anything.
 pub fn recipe(items: &[&str]) -> Option<(&'static str, &'static str)> {
+    if let [item] = items {
+        return ALONE.iter().find(|(named, _)| named == item).map(|(_, makes)| (*makes, alone(item)));
+    }
     RECIPES
         .iter()
         .find(|(combined, _, _)| *combined == items)
@@ -216,7 +232,10 @@ mod tests {
             let found = RECIPES.iter().filter(|(combined, _, _)| *combined == items.as_slice()).count();
             if items.len() <= MOST {
                 combinations += 1;
-                assert_eq!(found, 1, "{:?}", items);
+                // One item alone is named in ALONE and described by its card.
+                let named = ALONE.iter().filter(|(item, _)| items.as_slice() == [*item]).count();
+                assert_eq!(found + named, 1, "{:?}", items);
+                assert_eq!(named == 1, items.len() == 1, "{:?}", items);
                 let (makes, does) = recipe(&items).unwrap();
                 assert!(!makes.is_empty() && !does.is_empty(), "{:?}", items);
             } else {
@@ -224,8 +243,21 @@ mod tests {
             }
         }
         assert_eq!(combinations, 25);
-        assert_eq!(RECIPES.len(), 25);
+        assert_eq!(ALONE.len() + RECIPES.len(), 25);
         assert_eq!(recipe(&[]), None);
+    }
+
+    #[test]
+    fn an_item_alone_does_what_its_card_says() {
+        for item in ITEMS {
+            let card = CARDS.iter().find(|card| card.slug == item).unwrap();
+            let says = card.game_effects.unwrap_or_else(|| panic!("{} has no game effects", item));
+            assert_eq!(recipe(&[item]).unwrap().1, says, "{}", item);
+            // The lookup shows the text escaped, so a card that marks its
+            // text up (a line break, say) would show the tags.
+            assert!(!says.contains('<'), "{} has markup in its game effects: {}", item, says);
+        }
+        assert_eq!(recipe(&["dragon"]), None);
     }
 
     #[test]
@@ -260,7 +292,7 @@ mod tests {
         pick("sticks");
         let html = render();
         assert_eq!(boxes(&html)[3], ("sticks".to_string(), true, false));
-        assert!(html.contains(r#"<strong class="text-xl">Hit with it...</strong><br><span>Add 1 to attack roll. No dragons...</span>"#));
+        assert!(html.contains(r#"<strong class="text-xl">Hit with it...</strong><br><span>Add one to attack roll.</span>"#));
         assert_eq!(shown(&html), ["Sticks"]);
         assert_eq!(pluses(&html), 0);
 

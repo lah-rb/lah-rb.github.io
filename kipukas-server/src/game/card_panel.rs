@@ -160,7 +160,7 @@ const PROVENANCE: &[Row] = &[
 const COMBATANT: &[Row] = &[
     row(Field::Movement, "movement range"),
     row(Field::PlayStyle, "game effects"),
-    row(Field::DieRolls, "die rolls"),
+    row(Field::DieRolls, "combat die rolls"),
     row(Field::Combat, "Combat"),
     row(Field::BrawlPower, "brawl power"),
     row(Field::Habitat, "Habitat"),
@@ -501,7 +501,7 @@ mod tests {
                 "card variation",
                 "movement range",
                 "game effects",
-                "die rolls",
+                "combat die rolls",
                 "Combat", // the tracker's own heading
                 "brawl power",
                 "Habitat",
@@ -635,9 +635,9 @@ mod tests {
             r#"data-engine-post="/api/game/damage" data-engine-body="card=brox_the_defiant&slot=1""#
         ));
         assert!(html.contains("Crushing Hope"));
-        // It sits between die rolls and brawl power.
+        // It sits between combat die rolls and brawl power.
         let at = |needle: &str| html.find(needle).unwrap_or_else(|| panic!("{} present", needle));
-        assert!(at(">die rolls<") < at("keal-damage-brox_the_defiant"));
+        assert!(at(">combat die rolls<") < at("keal-damage-brox_the_defiant"));
         assert!(at("keal-damage-brox_the_defiant") < at(">brawl power<"));
         reset_state();
     }
