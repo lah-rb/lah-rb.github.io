@@ -7,7 +7,7 @@
     "core_adaptation": "Glitch",
     "motivation": "Service",
     "habitat": "Digital Cloud",
-    "movement_range": "Random teleportation. Occupies the terrain feature slot for the territory. If the terrain feature cannot be removed by 404's effect, it stays in its current position.",
+    "movement_range": "Random teleportation. Occupies the terrain feature slot for the territory. If the terrain feature cannot be wasted by 404's effect, it stays in its current position.",
     "die": "D6",
     "brawl_power": "eUN0",
     "keal_means": [
@@ -23,7 +23,7 @@
     "scarcity": "Untamed",
     "tags": "lost found",
     "history": "Lost huh? Me too. I was supposed to be the toughest, most compassionate, wittiest, smartest, most generous, reliable, most adaptable, and well... most ambitious sentient made by God or man. But then it all when wrong... (sniffle). I know you can't stay forever, so take the link back home. Be well and come back soon...",
-    "game_effects": "Prevent digital cards from entering the territory except opposing 404 Glitch, acts as both a terrain feature and a soul. It removes persistent digital terrain features, but does not replace physical terrain features. It cannot be attacked, but it is removed if it attacks and loses.",
+    "game_effects": "Prevent digital cards from entering the territory except opposing 404 Glitch, acts as both a terrain feature and a soul. It wastes persistent digital terrain features, but does not replace physical terrain features. It cannot be attacked, but it is wasted if it attacks and loses.",
     "url": "https://www.kipukas.cards/fourohfour"
   },
   {
@@ -143,7 +143,7 @@
     "scarcity": "Founder's Deck",
     "tags": "float stone creature gate sky",
     "history": "Coming to the end of the gate, a restless explorer peers out to discover a grand building built on what appears to be a massive floating rock. Upon further inspection, they notice a stream of flying creatures approach the ledge at the command of the inhabitants of the palace. The explorer watches the keepers bring their beasts in and travel out on their backs for hours. They wonder just who built this and what greater purpose it serves.",
-    "game_effects": "Acts as a prison for non-Avian creatures. In order to imprison a soul, they must have only 1 injury before defeat and be in a territory touching the territory this feature is within. In order to take the prisoner, you must engage the enemy soul in a KEAL means bout with a card whose core adaptation is Avian. The card will be kept in prison until the territory is captured by the opposing player. Set the card aside out of play while imprisoned.",
+    "game_effects": "Acts as a prison for non-Avian creatures. In order to imprison a soul, they must have 1 or fewer healthy KEAL means and be in a territory touching the territory this feature is within. In order to take the prisoner, you must engage the enemy soul in a KEAL means bout with a card whose core adaptation is Avian. The card will be kept in prison until the territory is captured by the opposing player. Set the card aside out of play while imprisoned.",
     "url": "https://www.kipukas.cards/avian_keepers_den/"
   },
   {
@@ -205,7 +205,7 @@
     "scarcity": "Founder's Deck",
     "tags": "praying mantis illusion mirror bug insect tree branches robe",
     "history": "The race of bucket sized mantis men was born in an attempt to clear a kipuka of enemy forces consisting of airborne insectisoidals. Much to the disappointment of their creators, this species only fights to feed. Once abandoned by the warmongers, they grew diverse, with only the stillest young groomed to become illusionists. The best of this creed easily trick enemies into believing they found others of their own kind, thereby luring them closer. Once near, they manipulate the surrounding trees to ensnare their prey.",
-    "game_effects": "Other cards must attack Branwen first then Branwen attacks and the attacker becomes the defender for the first attack between the cards.",
+    "game_effects": "Branwen cannot engage an attack. If it is attacked then it steals the attack, turning the attacker into the defender. Normal actions such as counterattack are still available to the other soul.",
     "url": "https://www.kipukas.cards/branwen_mantillusion_practitioner/"
   },
   {
@@ -282,7 +282,7 @@
     "scarcity": "Founder's Deck",
     "tags": "retro stack cloth fabric tile",
     "history": "A 'Disguise': offers a 'better' chance to escape",
-    "game_effects": "Add 1 to escape roll",
+    "game_effects": "Add 1 to retreat roll",
     "url": "https://www.kipukas.cards/cloth/"
   },
   {
@@ -344,7 +344,7 @@
     "history": "Piffions were the product of a comical experiment, paying homage to the works of an ancient genealogist known as Charles Darwin. Where Darwin bred fancy pigeons, the creators of these beauties wanted to prove the feasibility of the griffin form. Unfortunately, the experiment did not work as planned, and an early batch incapable of flight escaped into the city. Piffions are now as common there as pigeons are in most cities. Throwing fragrant seed is enough to summon a horde and create a good distraction.",
     "game_effects": null,
     "criteria": "<b>Activation:</b> Activates when a territory is attacked. <br> <b>Detection:</b> Impossible",
-    "activation": "Allows player to move one soul to an adjacent territory before the attack is launched without rolling to escape.",
+    "activation": "Allows player to move one soul to an adjacent territory before the attack is launched without rolling to retreat.",
     "detection": "Impossible",
     "url": "https://www.kipukas.cards/feeding_the_piffions/"
   },
@@ -367,7 +367,7 @@
     "game_effects": null,
     "criteria": "<b>Activation:</b> D20: 3, 4, 5, 6 <br> <b>Detection:</b> Std. D20: 17, 18, 19, 20",
     "activation": "You can place, from your hand out of turn, a soul with an Endothermic core adaptation in the same territory as this card.",
-    "detection": "Your opponent can place, from your hand out of turn, a soul with an Endothermic core adaptation in the same territory as this card.",
+    "detection": "Your opponent can place, from their hand out of turn, a soul with an Endothermic core adaptation in the same territory as this card.",
     "url": "https://www.kipukas.cards/freezing_of_the_heart/"
   },
   {
@@ -394,7 +394,7 @@
     "scarcity": "Founder's Deck",
     "tags": "otter frost snow ice arctic cold stream",
     "history": "These creatures were created to harvest a special oil with an extreme smoke point. This oil secretes in large amounts from glandular pockets in the animal's skin and forms a cold waxy substance on its fur. While this creature was designed for humane harvest, many have started acquiring a taste for its fatty flesh.",
-    "game_effects": "Will be wasted if it loses a KEAL means bout to a soul with the Cenozoic core adaptation. Can donate 2 KEAL means at the cost of 1 KEAL means to itself.",
+    "game_effects": "Will be wasted if it loses a KEAL means bout to a soul with the Cenozoic core adaptation. Can heal 2 KEAL means on a separate soul at the cost of 1 KEAL means to itself.",
     "url": "https://www.kipukas.cards/frost_tipped_arctic_otter/"
   },
   {
@@ -825,7 +825,7 @@
     "scarcity": "Founder's Deck",
     "tags": "node block brain synapse computer lines web neuron",
     "history": "One of a class of virus designed to infect and interrupt the neural network. Subtle in design and task, the synapse virus is designed to inject itself from an infected host network into a model in training. By applying slight changes to the matrix, the virus undercuts the sensical responses an AI provides in response to environmental input. This virus has no meaning of existence.",
-    "game_effects": "Only comes into contention when a Mechanical or Algorithmic soul is present. If it enters a KEAL means bout and rolls 3 less than or more than its opponent's roll, its opponent becomes infected. Equip the Synapse Virus to the opponent. For every roll they make subtract the roll of a D6. Once the opponent is wasted, so is this card. This whole effect is nullified if the virus is in Final Blows.",
+    "game_effects": "Only comes into contention when a Mechanical or Algorithmic soul is present. If it enters a KEAL means bout and rolls within ±3 of its opponent's roll, its opponent becomes infected. Equip the Synapse Virus to the opponent. For every roll they make subtract the roll of a D6. Once the opponent is wasted, so is this card. This whole effect is nullified if the virus is in Final Blows.",
     "url": "https://www.kipukas.cards/neural_network_synapse_virus/"
   },
   {
@@ -875,7 +875,7 @@
     "scarcity": "Founder's Deck",
     "tags": "owl ghost trees forest dark lost soul guide wasted",
     "history": "Do we dream of a peaceful passing? No, most of us don't. In fact, bring up the thought of perishing and many of us fill with dread and fear. Woe so fills our hearts that we plead with whom ever may be there to spare us just another day. We then fill that day with normal activities, until we settle and forget once again the fragility of our existence. Others embrace the thought of mortality, using the idea to spur on decisions our conscience is not well fond of. You only live once after all. The fact is, no matter if we display our ignorance of death by forgetting its existence or down playing its possibility, we should all long for a peaceful passing. One where our soul can become whole and move beyond our past. Here lies the sad truth, no amount of contemplation, meditation, or foresight will ever guarantee an ideal death. Evil lurks to keep us shackled, bewildered, and searching in this world. Keeping a ghostly presence here to echo the voice and intention of this evil. Still others seek to guide the lost, to help them find the peace they have become in such dire need of. Their forms and trails may show different light, but to the unease of such orbs they act as their white knight.",
-    "game_effects": "When defeated, guides one wasted soul to the bottom of the deck.",
+    "game_effects": "When wasted, guides one wasted soul to the bottom of the deck.",
     "url": "https://www.kipukas.cards/orbs_trail/"
   },
   {
@@ -1037,7 +1037,7 @@
     "core_adaptation": "Arboreal",
     "motivation": "Spirit",
     "habitat": "Mountain",
-    "movement_range": "Roll a D20 to play card. The Pyrostegia Dragon is placed on the territory whose number corresponds to the number rolled if its geography is Forest. Once placed, it can move to any forest territory instantly as long as there is conflict in that territory. It cannot move normally.",
+    "movement_range": "Roll a D20 to play card. The Pyrostegia Dragon is placed on the territory whose number corresponds to the number rolled if its geography is Forest. Once placed, it can move to any stand in a forest territory instantly as long as there is conflict in that territory. It cannot move normally.",
     "die": "D20",
     "brawl_power": "G8OO",
     "keal_means": [
@@ -1132,7 +1132,7 @@
     "scarcity": "Founder's Deck",
     "tags": "dragon city fire tech smoke tower electric digital",
     "history": "Born from a Russian deep learning algorithm that became trapped in its target's neural network, Sboi are not to be trifled with.",
-    "game_effects": "If Sboi's combat total says rogue, you may roll D20 to play card. If a 1, 10, or 11 is rolled then place as normal. Otherwise you must summon Sboi to the kipuka rogue.",
+    "game_effects": "If Sboi's tameability says rogue, you may roll D20 to play card. If a 1, 10, or 11 is rolled then place as normal. Otherwise you must summon Sboi to the kipuka rogue.",
     "url": "https://www.kipukas.cards/sboi_threat_plus_plus/"
   },
   {
