@@ -323,7 +323,7 @@
     "scarcity": "Founder's Deck",
     "tags": "feather bird sky down float",
     "history": "Was something killed? Should I be cautious?",
-    "game_effects": "Trap activates on 3,6,9. Opponent loses next turn",
+    "game_effects": "Drop in a territory you control. Traps there activate on one number more (1 to 5 on a standard trap).",
     "url": "https://www.kipukas.cards/feathers/"
   },
   {
@@ -1085,7 +1085,7 @@
     "scarcity": "Founder's Deck",
     "tags": "rooster flower plant grass light calling",
     "history": "Created as a symbolic creature, this rooster calls the sun each morning faithfully. Each day, it feeds body and soul by reveling in the light. As the sun sleeps, so does the faithful companion until its inevitable rise after the night.",
-    "game_effects": "Provided this card is not downed, every other turn you may turn a night diel roll to day before any actions are taken in the turn.",
+    "game_effects": "Provided this card is not downed, every other night you may turn a night diel roll to day before any actions are taken in the turn.",
     "url": "https://www.kipukas.cards/rooster_calling_of_light/"
   },
   {
@@ -1140,7 +1140,7 @@
     "core_adaptation": "Telekinetic",
     "motivation": "Possessor",
     "habitat": "Forest",
-    "movement_range": "1 every other day",
+    "movement_range": "1 every other day. If she wins a KEAL means bout, in lieu of damage she transports the soul to any stand in a different forest territory on the board (player's choice).",
     "die": "D6",
     "brawl_power": "P2IR",
     "keal_means": [
@@ -1157,7 +1157,7 @@
     "scarcity": "Founder's Deck",
     "tags": "tea coffee forest spirit goddess lovely green",
     "history": "Somedays you just need a break, ya know? Like those days when the squirrels just won't stop chattering, or when the wolves keep needlessly scent marking your fav trees. They are like your BFFs and are always like, eww... I HATE it when they do that to me. I mean, you try to lead them away with your compulsory powers, but unlike people, wolves ALWAYS find their way home. Maybe your days don't look quite like mine, but I know, you know, that overly lively , just, ah! So the next time you get tired of your wolves, just sigh... become human and have a cup of tea with me, your lovely next door forest.",
-    "game_effects": "Can heal 1 KEAL means damage from all souls within the same forest territory (not the capital) during a day diel cycle roll. All healed souls must rest (take no actions) until the next day is rolled. If the souls have already taken actions this day they are not eligible to receive this effect. Self Care cannot take other actions the day this effect is used. Self Care is cloaked. She can engage in KEAL means bouts, but if she wins in lieu of damage, she transports the soul to any stand in a different forest territory on the board (player's choice). If she is the last soul guarding a base camp from attackers she must engage them to protect the claim. If she does not, she is treated like an unrevealed card and taken prisoner.",
+    "game_effects": "Can heal 1 KEAL means damage from all souls within the same forest territory (not the capital) during a day diel cycle roll. All healed souls must rest (take no actions) until the next day is rolled. If the souls have already taken actions this day they are not eligible to receive this effect. Self Care cannot take other actions the day this effect is used. Self Care is cloaked. She can engage in KEAL means bouts, but a win transports the soul in lieu of damage (see her movement). If she is the last soul guarding a base camp from attackers she must engage them to protect the claim. If she does not, she is treated like an unrevealed card and taken prisoner.",
     "url": "https://www.kipukas.cards/self_care/"
   },
   {

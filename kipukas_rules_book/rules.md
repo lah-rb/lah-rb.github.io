@@ -778,7 +778,7 @@ Souls that effectively have unlimited movement range, or special movement condit
 
 ### Exile {#exile}
 
-Some card effects exile the souls of a base camp. Every soul in the camp is forced to move 1 stand away. A soul that cannot move is wasted, whatever keeps it from moving: no escort for a soul whose movement is 0, or for a downed soul that moves only with one (see [Moving Downed Souls](#moving_downed_souls)), or an effect that bans it from moving. When the card gives the exile a length of time, the exiled souls cannot move back into that camp until the time is up. For the duration of the exile no new souls can enter or be placed in the exiled base camp or capital either.
+Some card effects exile the souls of a base camp. Every soul in the camp is forced to move 1 stand away. A soul that cannot move is wasted, whatever keeps it from moving: no escort for a soul whose movement is 0, or for a downed soul that moves only with one (see [Moving Downed Souls](#moving_downed_souls)), or an effect that bans it from moving. When the card gives the exile a length of time, the exiled souls cannot move back into that camp until the time is up. For the duration of the exile no new souls of the player who is the target of the effect can enter or be placed in the exiled base camp or capital either. This applies only to that player, not globally: the other player's souls can enter it.
 
 
 ### Claiming Territories {#claiming_territories}
@@ -839,7 +839,7 @@ Everything about the two tokens of control, gathered in one place. Each point is
 -   Your opponent cannot take your capital until they have taken all other territories on the board. A soul may still pass through an opposing capital without entering contention: it can land there on one day and needs to move out the next, or the capital's owner may take it prisoner. See [Movement](#movement).
 -   Losing a base camp hands its territory over. Terrain features and dropped items go to the new occupier, souls left in the base camp are imprisoned, and traps stay with the player who lost it. See [Contention](#contention) and [Unrevealed Souls in a Fight](#unrevealed_souls).
 -   Prisoners are liberated when the base camp or capital that holds them is taken, unless the effect that imprisoned them lists other conditions. See [Imprisoned Souls](#prison).
--   A card effect can exile the souls of a base camp: every soul in it is forced to move 1 stand away, and one that cannot move is wasted. For the duration of the exile no new souls can enter it or be placed in it. See [Exile](#exile).
+-   A card effect can exile the souls of a base camp: every soul in it is forced to move 1 stand away, and one that cannot move is wasted. For the duration of the exile no new souls of the player who is the target of the effect can enter it or be placed in it. See [Exile](#exile).
 -   If a rogue defeats all soul cards in a territory's base camp, the claim token is removed. See [Rogue Species](#rogue).
 -   Once one player claims all base camps and capitals, they win the game. See [Winning the game](#win).
 
