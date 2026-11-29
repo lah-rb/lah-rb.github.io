@@ -788,7 +788,7 @@ In order to win the game, you must first claim territories. To claim territories
 
 ### Contention {#contention}
 
-When souls controlled by opposing players occupy the same stand, the territory is contested. Entering your opponent's territory is a separate matter: whenever a soul moves into a territory your opponent controls, players must perform the card activation sequence, whether or not any stand is shared. See [Card Activation](#card_activation). Card effects often activate when you enter frenemy territory, and are triggered by a D20 roll. So, always roll when entering opposing territory with unrevealed cards. You will need to contend with their traps and terrain features before attacking revealed souls.  
+When souls controlled by opposing players occupy the same stand, the territory is contested. The one exception is a [cloaked](#cloaked) soul: a stand shared with one is not under contention until it engages. Entering your opponent's territory is a separate matter: whenever a soul moves into a territory your opponent controls, players must perform the card activation sequence, whether or not any stand is shared. See [Card Activation](#card_activation). Card effects often activate when you enter frenemy territory, and are triggered by a D20 roll. So, always roll when entering opposing territory with unrevealed cards. You will need to contend with their traps and terrain features before attacking revealed souls.  
   
 In order to claim the territory, you must take the base camp by moving a soul onto the territory stand and alleviate contention on that stand. The base camp is the source of control for its territory: once you take it, the territory is yours, along with its terrain features and dropped items (see below), even if your opponent still has revealed souls elsewhere in the territory. Those souls are now enemies in your territory. If your opponent has multiple enemies on a stand, you can attack one or all (one at a time) of the enemies on the stand. If you decide to stop your attack or if you lose an attack, your opponent will either choose to counterattack, [retreat or reinforce](#retreat). If their counterattack stops before all your souls are defeated, on the following day, you have the option to continue the fight or retreat. Contention in the territory is relieved when stands only contain souls you control or souls your opponent controls, never both on the same stand. You can also reinforce the conflict. See [Attack, Defense, Retreat, and Healing](#ADRH).  
   
@@ -806,6 +806,14 @@ An unrevealed soul cannot engage in combat: it does not attack, and it cannot be
 -   **Keep them unrevealed**, and the base camp is taken. Those souls are then revealed to your opponent, along with any unrevealed terrain features, and become prisoners of the base camp. You have given up the territory for the chance to use them later. See [Imprisoned Souls](#prison).
 
 All of this goes for a capital as it does for a base camp.
+
+#### Cloaked Souls {#cloaked}
+
+A soul whose card says it is cloaked cannot be engaged while it stays cloaked. An opposing soul can share its stand and still cannot attack it: as long as the cloaked soul does not engage, the stand is not under contention.
+
+When the cloaked soul decides to engage, it becomes uncloaked and the stand is under contention like normal. Say it attacks a KEAL means and misses: the counterattack swings back to the other soul, which can damage the uncloaked soul's KEAL means. Once it is downed, it can be engaged again, as any downed soul can be in a [Final Blow](#final_blow). If it alleviates the contention and is not downed, it reverts to cloaked.
+
+A cloak holds no ground. A base camp is taken by moving a soul onto its stand when nothing there contends for it, and a cloaked soul that does not engage does not contend. If it is the last soul guarding the base camp from attackers and does not engage them, the base camp is taken, and the cloaked soul is treated like an unrevealed soul left in it: it is taken prisoner. See [Unrevealed Souls in a Fight](#unrevealed_souls).
 
 
 ### Capitals and Base Camps {#capitals_base_camps}
