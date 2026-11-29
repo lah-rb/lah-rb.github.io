@@ -26,7 +26,7 @@ Kipukas is a visualization of a world where society creates new worlds as they s
 
 ### Winning the game
 
-Get off to a good start and establish base camps across the board. Win fights and think strategically to take your frenemies base camps and if you dare their capital! Once one player claims all base camps and capitals, they dominate the kipuka and win the game. See [Capitals and Base Camps](#capitals_base_camps).
+Get off to a good start and establish base camps across the board. Win fights and think strategically to take your opponents' base camps and if you dare their capital! Once one player claims all base camps and capitals, they dominate the kipuka and win the game. See [Capitals and Base Camps](#capitals_base_camps).
 
 
 ## Required Game Pieces {#pieces}
@@ -159,7 +159,7 @@ While it may seem counter intuitive for night not to follow day, don't think of 
     The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
     **OR**
     The active player reveals anor moves 1 soul to adjacent stands within their movement range. See [Maps (The Kipukas): Movement](#movement)
-    -   Upon movement into a territory where your opponent has unrevealed cards, your opponent will have you roll a D20 for trap activation/detection. If one of these cards becomes activated, deal with the consequences. See [Card Activation Sequence](#card_activation) and [Trap Cards](#traps).
+    -   Upon movement into a territory where your opponent has unrevealed cards or a revealed trap, your opponent will have you roll a D20 for trap activation/detection. If one of these cards becomes activated, deal with the consequences. See [Card Activation Sequence](#card_activation) and [Trap Cards](#traps).
     -   If the movement or territory stand that you moved onto is occupied, then attack the soul(s) on that stand. See [Attack, Defense, Retreat, and Healing](#ADRH)
     -   If the stand occupied is a territory stand, and it is not under contention, place or replace a base camp token on the territory. See [Maps (The Kipukas): Claiming Territories](#claiming_territories).
 
@@ -243,7 +243,7 @@ A card that modifies rolls without saying which rolls: see [Card Game Effects](#
 
 ## Card Activation Sequence {#card_activation}
 
-When souls move onto a movement or territory stand in a territory controlled by their opponent a series of events might occur. If your opponent has any unrevealed cards you must roll a D20 for activation and detection. See [Trap Cards](#traps). The order in which card effects are applied follows:
+When souls move onto a movement or territory stand in a territory controlled by their opponent a series of events might occur. If your opponent has any unrevealed cards you must roll a D20 for activation and detection. Unrevealed cards are rolled against because you have no way of knowing whether they are traps, unrevealed souls or something else. Once a trap is revealed you know what it is, and it still has to be rolled against: a detection is what takes it out of play. See [Trap Cards](#traps). The order in which card effects are applied follows:
 
 >1.  Trap activation/detection roll
 >2.  Terrain Features
@@ -387,7 +387,7 @@ Two things follow from the numbers. A player with no history with a card can bri
 
 ### Rogue Species {#rogue}
 
-Each day, before either player's turn, you must roll for the rogue species' movement. Assign the paths connected to its current movement/territory stand, numbers 1-6. Roll a D6, then move the species along the appropriate path. Repeat until it has moved its entire Movement Range. Movement is the responsibility of the person who originally played the rogue. If the territory it moves into is occupied by souls you or your frenemy controls, it must attack all souls (for both players) in the territory until it loses once. Rogues can move into and attack souls within either player's capital.  
+Each day, before either player's turn, you must roll for the rogue species' movement. Assign the paths connected to its current movement/territory stand, numbers 1-6. Roll a D6, then move the species along the appropriate path. Repeat until it has moved its entire Movement Range. Movement is the responsibility of the person who originally played the rogue. If the territory it moves into is occupied by souls you or your opponent controls, it must attack all souls (for both players) in the territory until it loses once. Rogues can move into and attack souls within either player's capital.  
   
 Players engage in [contention actions](#ADRH) (attack, retreat, or reinforce) against rogues like they do against their opponent. You can also enter an agreement with your opponent to attack rogues in a certain order anor abstain from attacking each other until the rogue is defeated. Trading or gifting cards in hand is acceptable for these negotiations (Your hand cannot have more than 3 cards, no exceptions!) Dishonesty in these agreements is entirely possible, so be careful. Souls on the top of the card stack will be attacked first.  
   
@@ -612,7 +612,7 @@ Some cards apply an effect to a territory via a method of random selection. In o
 
 ## Trap Cards {#traps}
 
-Lay these in territories to activate as entities move between and through territories. These require a reasonable soul to lay them unless stated otherwise on the card. Upon moving a soul into a territory with frenemy unrevealed cards, traps must first be rolled against to see if any are activated. If the trap is activated via the conditions listed in the trap card's description, then apply its effects against the enemy attacker on top of the card stack: the consequences on the card are now in gameplay instead of dormant. If the trap is not sprung, check the roll to determine if the trap is detected. If detected, remove from play; otherwise, the trap will attempt to activate as the enemies move through the territory where it is placed. A trap that has activated is not spent: unless another condition takes it out of play, it stays revealed on the field and still acts as a trap, waiting for detection. Souls that enter its territory roll against it as before, even though it is no longer unrevealed. Most traps activate on a D20 roll, which is why players must always roll when entering a territory with opposing unrevealed cards. The standard numbers sit at the two ends of the die. On the low end, a 1, 2, 3, or 4 activates the trap: standard activation. On the high end, a 17, 18, 19, or 20 detects it: standard detection. The middle is dead space, where nothing happens. A card that says "Std." means these numbers. Some cards may have the ability to change these numbers, so be careful! Once laid, these cards can be moved by a soul unless otherwise stated. They remain unrevealed during movement. 
+Lay these in territories to activate as entities move between and through territories. These require a reasonable soul to lay them unless stated otherwise on the card. Upon moving a soul into a territory with your opponent's unrevealed cards, traps must first be rolled against to see if any are activated. If the trap is activated via the conditions listed in the trap card's description, then apply its effects against the enemy attacker on top of the card stack: the consequences on the card are now in gameplay instead of dormant. If the trap is not sprung, check the roll to determine if the trap is detected. If detected, remove from play; otherwise, the trap will attempt to activate as the enemies move through the territory where it is placed. A trap that has activated is not spent: unless another condition takes it out of play, it stays revealed on the field and still acts as a trap, waiting for detection. Souls that enter its territory roll against it as before, even though it is no longer unrevealed. Most traps activate on a D20 roll, which is why players must always roll when entering a territory with opposing unrevealed cards. The standard numbers sit at the two ends of the die. On the low end, a 1, 2, 3, or 4 activates the trap: standard activation. On the high end, a 17, 18, 19, or 20 detects it: standard detection. The middle is dead space, where nothing happens. A card that says "Std." means these numbers. Some cards may have the ability to change these numbers, so be careful! Once laid, these cards can be moved by a soul unless otherwise stated. They remain unrevealed during movement. 
 
 ## Sabotage Cards {#sabotage}
 
@@ -663,7 +663,7 @@ A personal effect is used on your own turn: as your option at step 4 of [Day Act
 
 -   Add to your control of a species, as a card effect towards [taming](#tameability) it
 -   Immediate crafting of recipes that would otherwise require a special soul to be in play
--   Decreased frenemy effects
+-   Decreased opponent effects
 -   Search your deck and draw any card of a given type, either at the start of the game or after so many diel cycles
 
 
@@ -789,7 +789,7 @@ In order to win the game, you must first claim territories. To claim territories
 
 ### Contention {#contention}
 
-When souls controlled by opposing players occupy the same stand, the territory is contested. The one exception is a [cloaked](#cloaked) soul: a stand shared with one is not under contention until it engages. Entering your opponent's territory is a separate matter: whenever a soul moves into a territory your opponent controls, players must perform the card activation sequence, whether or not any stand is shared. See [Card Activation](#card_activation). Card effects often activate when you enter frenemy territory, and are triggered by a D20 roll. So, always roll when entering opposing territory with unrevealed cards. You will need to contend with their traps and terrain features before attacking revealed souls.  
+When souls controlled by opposing players occupy the same stand, the territory is contested. The one exception is a [cloaked](#cloaked) soul: a stand shared with one is not under contention until it engages. Entering your opponent's territory is a separate matter: whenever a soul moves into a territory your opponent controls, players must perform the card activation sequence, whether or not any stand is shared. See [Card Activation](#card_activation). Card effects often activate when you enter your opponent's territory, and are triggered by a D20 roll. So, always roll when entering opposing territory with unrevealed cards or a revealed trap. You will need to contend with their traps and terrain features before attacking revealed souls.  
   
 In order to claim the territory, you must take the base camp by moving a soul onto the territory stand and alleviate contention on that stand. The base camp is the source of control for its territory: once you take it, the territory is yours, along with its terrain features and dropped items (see below), even if your opponent still has revealed souls elsewhere in the territory. Those souls are now enemies in your territory. If your opponent has multiple enemies on a stand, you can attack one or all (one at a time) of the enemies on the stand. If you decide to stop your attack or if you lose an attack, your opponent will either choose to counterattack, [retreat or reinforce](#retreat). If their counterattack stops before all your souls are defeated, on the following day, you have the option to continue the fight or retreat. Contention in the territory is relieved when stands only contain souls you control or souls your opponent controls, never both on the same stand. You can also reinforce the conflict. See [Attack, Defense, Retreat, and Healing](#ADRH).  
   
