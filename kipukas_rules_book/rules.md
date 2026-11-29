@@ -370,7 +370,7 @@ Use the **fists tool** on kipukas.cards to determine the typing match-ups for KE
 
 **α mechanic** that applies only to species cards. Some species are easy to work with while others are quite persnickety. The tameability scale represents this phenomenon. 0 means the species does not require taming, those with 10 are the most difficult to tame, and ∞ means the species is untameable (no amount of bonuses will tame them). Characters never need taming.
 
-A species is tame once what you bring to it stacks equally with its tameability. At this point, the soul will be under the full control of the player. Three things stack, and together they come to 10 at most:
+A species is tame once what you bring to it stacks to its tameability or above. At this point, the soul will be under the full control of the player. Anything above is just buffer: your opponent has that much more to take away before the species goes rogue. Three things stack, and together they come to 10 at most:
 
 | What you bring | Worth | Where it comes from |
 |-|-|-|
@@ -396,7 +396,7 @@ If a rogue defeats all soul cards in a territory's base camp, remove the claim t
 
 ### Taming Rogue Species {#taming}
 
-Either player can attempt to tame a rogue soul and bring it under their control. This will require the taming player's own stack for that species (their affinity, their card effects in play and their loyalty with that card) to equal its tameability. This is the same manner that species which require taming are placed normally. Taming will occur at the beginning of the day before contention is resolved. It is first available to the player with initiative. The player who attempts taming must have a fully controlled soul **already** in the same territory as the rogue soul.
+Either player can attempt to tame a rogue soul and bring it under their control. This will require the taming player's own stack for that species (their affinity, their card effects in play and their loyalty with that card) to equal or exceed its tameability. This is the same manner that species which require taming are placed normally. Taming will occur at the beginning of the day before contention is resolved. It is first available to the player with initiative. The player who attempts taming must have a fully controlled soul **already** in the same territory as the rogue soul.
 
 > When your opponent tames a soul you played, hand the card to them on kipukas.cards so that its injuries go with it. See [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
 
@@ -419,7 +419,7 @@ Affinity is a choice you make for one game. Loyalty is the history you build wit
 
 **Loyalty:** Each time you play a specific Character or Species card in combat, your loyalty with that card grows (once per day per card). It is worth up to 4 towards taming a species, a point at a time as your days with that card add up. How many days that takes differs from card to card, and the card does not say. Loyalty is yours and not the card's: a soul your opponent hands you answers to your own history with it, not to theirs. In time, loyalty may also grow once per match at tournaments, and a soul you came to own through an [incubation card](#incubation_cards) may come with loyalty already earned.
 
-**Tameability interaction:** When affinity, card effects, and loyalty stack equally with the species card's tameability, the card will be tamed. See [Tameability](#tameability) for the full rules on taming and [rogue](#rogue) species.
+**Tameability interaction:** When affinity, card effects, and loyalty stack to the species card's tameability or above, the card will be tamed. See [Tameability](#tameability) for the full rules on taming and [rogue](#rogue) species.
 
 For details on using the affinity, loyalty, and tameability tools on kipukas.cards see [Using the Binder](/using_the_binder#affinity-tool) in the About Kipukas articles page in the binder.
 
