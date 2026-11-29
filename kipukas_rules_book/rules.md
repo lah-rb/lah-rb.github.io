@@ -521,6 +521,7 @@ Every card says how it changes play in its Game Effects. A few things hold for a
 -   **Rolls.** An effect that modifies a soul's rolls without saying which applies to the rolls that look for a threshold, not a pattern. Battle rolls and [retreat](#retreat) rolls: yes. The roll to swim and the [trap](#traps) roll: no.
 -   **Constantly downed.** Unless its card modifies the condition explicitly, a soul that is constantly downed suffers everything a downed soul does but the movement and attack restrictions. A storm that catches it exposed wastes it, for one, and an effect that targets downed souls targets it. It can still only be engaged in a [Final Blow](#final_blow) once every one of its KEAL means is injured.
 -   **Area effects.** An effect on all souls on a stand or in a territory reaches the unrevealed souls and the prisoners there too.
+-   **Stacking.** Unless otherwise noted, effects stack without limit. A limit that a rule or a card does state still holds, as the 3 that card effects come to in [Tameability](#tameability).
 
 
 ### An Example Combat Round ( Contention Resolution ) {#contention_ex}
