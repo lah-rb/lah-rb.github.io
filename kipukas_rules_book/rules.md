@@ -67,7 +67,7 @@ This organizes the play by keeping track of which cards are in which territory
 **[Card Decks](#building_decks)**
 One deck per player. Both must be built with 30 cards and should meet the criteria listed at Building Decks.
 
-**Initiative Token**
+**[Initiative Token](#initiative)**
 The player who holds this token holds the power to play first next round.
 
 **Phone Stands**
@@ -121,7 +121,7 @@ The slot numbers reference the territory numbers on the board. When cards are pl
 -   A turn in Kipukas refers to a single day, night or storm (diel cycle) roll. Turns are shared between the players.
 -   When a card counts time, it counts rolls. A turn and a diel cycle are the same count: every roll, whatever it shows. A day is a turn that comes up day, a night is one that comes up night, and a storm is one that comes up storm. So "the next 3 days" is the next three turns that come up day, however many nights and storms fall between them.
 -   An action refers to enacting a play rule. You can take as many actions (playing cards, moving souls, etc.) as possible during a diel cycle, but this consists of only one turn.
--   A player with initiative takes the first action in a turn. Once an action is taken, the next player takes an action. This passes back and forth until either player takes initiative for the next turn.
+-   A player with initiative takes the first action in a turn. Once an action is taken, the next player takes an action. This passes back and forth until a player has no moves left or takes initiative for the next turn; the other player may then go on acting until they are done too (see [Day Actions](#day)).
 -   Characters and Species are collectively called souls. While they have subtle play differences, when the term soul is used they play in the same manner for that context.
 -   A card's controller is the player who controls it now: the player who played it, until a rule or an effect hands control of it to the other player, as with a stolen card, a tamed rogue or the terrain features of a base camp that is taken. Trap and sabotage cards name their two players this way: "the card's controller", and "the other player", who is the controller's opponent.
 -   Kipuka (singular) refers to the 3D terrain that the game is played on.
@@ -148,10 +148,17 @@ While it may seem counter intuitive for night not to follow day, don't think of 
   
 **Each diel roll, and its actions, apply to all players for that turn.**
 
+### Initiative {#initiative}
+
+Taking initiative claims the first action of the next turn (see [Day Actions](#day) and [Night Actions](#night)). Only one player can claim it in a turn. A player who has taken initiative is only permitted reactionary actions for the rest of that turn:
+
+-   **Permitted:** retreat; defensive bouts; already laid trap actions; already played reactionary effects generally.
+-   **Not permitted:** counterattack; playing additional cards; movement; purposeful effect activation; healing, unless from a passive effect (from a trap, etc.).
+
 ### Day Actions (Blazing Sun) {#day}
 
 1.  The turn starts with the player holding initiative.
-2.  You may take initiative right off the bat, even with enemies in your territory. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you!
+2.  You may take initiative right off the bat, even with enemies in your territory. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you! See [Initiative](#initiative).
 3.  Otherwise, if enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
 4.  Once you have dealt with contention carried over from the previous day the active player has four options: 
     The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
@@ -166,7 +173,7 @@ While it may seem counter intuitive for night not to follow day, don't think of 
     **OR**
     The active player heals with one of their healers. See [Healing](#healing).
 5.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally take one of the options of step 4 (play a card, move a soul, use their personal effect or heal) and resolve any resulting contention.
-6.  Steps 2-5 repeat until one player decides they have no moves left. At this point they can take initiative unless it has already been claimed. At this point the other player may repeat steps 3-5 as many times as they desire.
+6.  Steps 2-5 repeat until one player decides they have no moves left. That player can then take initiative, unless it has already been claimed. A player who has taken initiative takes no more actions this day, only reactions (see [Initiative](#initiative)). The other player may then repeat steps 3-5 as many times as they desire.
 7.  Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
 
 
@@ -180,7 +187,7 @@ Like during the day, the player holding initiative begins the turn. The active p
 -   You may play a sabotage card. See [Sabotage cards](#sabotage).
 -   You may activate your personal effect. See [Personal Effect Cards](#personal_effects).
 -   You may heal with one of your healers. See [Healing](#healing).
--   You may call initiative for the next diel cycle (No further actions can be taken this turn)
+-   You may call initiative for the next diel cycle (No further actions can be taken this turn; see [Initiative](#initiative))
 
 Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
 
@@ -638,7 +645,7 @@ What one of these cards gives to taming counts among the card effects of your st
 
 ### Recipes {#recipes}
 
-During our founders period, we have released all recipe combinations that are possible to make with the founder's deck items, and any player may use any of them. To look one up, open the menu in the toolbar on kipukas.cards and choose View Item Recipes. Tick the item cards you want to combine: tick one to see what that item does alone, or two or three to see what they craft. The recipe's name and effect appear with pictures of the items it takes. Untick an item to try another combination. When a recipe is crafted, either player can check it there. See [Using the Binder](/using_the_binder#recipes-lookup) in the About Kipukas articles page in the binder for a screenshot and details.
+During our founders period, we have released all recipe combinations that are possible to make with the founder's double deck items, and any player may use any of them. To look one up, open the menu in the toolbar on kipukas.cards and choose View Item Recipes. Tick the item cards you want to combine: tick one to see what that item does alone, or two or three to see what they craft. The recipe's name and effect appear with pictures of the items it takes. Untick an item to try another combination. When a recipe is crafted, either player can check it there. See [Using the Binder](/using_the_binder#recipes-lookup) in the About Kipukas articles page in the binder for a screenshot and details.
 
 
 ## Personal Effect Cards {#personal_effects}
@@ -709,8 +716,8 @@ Many games have a mechanic, often called summoning sickness, where the card that
 
 ## Building Decks {#building_decks}
 
-Decks are built gradually in Kipukas. To keep barriers to entry as low as possible we offer a starter kit that includes a starter map (changes by season), a starter deck or two of your choice (at first only the founder's deck is available), and two sets of tokens. Growing your deck after you purchase a starter kit (or if you are ambitious, before ever purchasing one) involves purchasing other starter decks separately, purchasing individual cards from kipukas.com, purchasing and waiting out the incubation period for incubation cards, or trading with people that you trust. Kipukas cards are valuable pieces of fine art, as such we take their trade and resell seriously.  
-As for recipes, all of the founder's deck recipes are on the binder today (see [Recipes](#recipes)).
+Decks are built gradually in Kipukas. To keep barriers to entry as low as possible we offer a starter kit that includes a starter map (changes by season), a starter deck or two of your choice (at first only the founder's double deck is available), and two sets of tokens. Growing your deck after you purchase a starter kit (or if you are ambitious, before ever purchasing one) involves purchasing other starter decks separately, purchasing individual cards from kipukas.com, purchasing and waiting out the incubation period for incubation cards, or trading with people that you trust. Kipukas cards are valuable pieces of fine art, as such we take their trade and resell seriously.  
+As for recipes, all of the founder's double deck recipes are on the binder today (see [Recipes](#recipes)).
 
 ### Deck Structure {#deck_structure}
 
