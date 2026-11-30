@@ -1,0 +1,188 @@
+---
+layout: default
+permalink: /plans_and_ideas
+title: "Plans and Ideas"
+description: "What we would like to add to Kipukas as it matures: recipe cards, brokered
+trades, competitions and more. None of it is how the game works today."
+bg-terra: "bg-hero-pattern "
+---
+{% include toolbar.html
+  hamburger=true
+  logo=true
+  goHome=true
+  lastPage=true
+  install_pwa=true
+  hideTools=true
+  base_fill='fill-kip-goldenrod'
+  base_stroke='stroke-kip-goldenrod'
+  background_color='bg-slate-100/80'
+%}
+<template x-if="true">
+  <!-- This fixes the cls issue completely -->
+  <div class="flex place-content-center w-screen h-fit">
+    <div
+      class="z-10 grid grid-cols-1 bg-amber-50 outline outline-kip-drk-goldenrod text-kip-drk-goldenrod text-justify leading-loose px-2 md:px-10 w-5/6 h-fit min-h-screen scroll-smooth text-sm md:text-lg">
+
+      <h1 class="z-20 text-2xl relative text-kip-drk-goldenrod top-0 md:text-4xl py-5 place-self-center">
+        {{ page.title }}
+      </h1>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        The <a href="/game_rules/" class="underline">Rules</a> describe the game as it plays today. This page
+        gathers what we would like to add as Kipukas matures. None of it is how the game works today, and any of it
+        may change.
+      </p>
+      <div class="bg-kip-red w-3/4 h-0.5 place-self-center"></div>
+
+      <!-- ─── Recipes ─── -->
+      <h2 id="recipes" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">Recipes</h2>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        Today every recipe that can be made with the founder's deck items is released, and any player may use any
+        of them (see <a href="/game_rules/#recipes" class="underline">Recipes</a> in the rules). The online lookup
+        will always reside on the kipukas binder.
+      </p>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        As the game matures, we intend recipes to be discovered and kept for reference rather than published. We
+        plan on making recipes into recipe cards, given out with orders, for players to keep in their own recipe
+        deck. You would present the recipe from your recipe deck to the other player to prove you can play the item
+        combo. We also plan on making the founder's deck recipes into recipe cards, and they will stay open use.
+        For recipes at competitions, see <a href="#competition-differences" class="underline">below</a>.
+      </p>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        Once recipe cards are produced, we intend to give them out with orders: one recipe with the purchase of
+        three cards, or three recipes with the purchase of one starter pack. You would be able to request a certain
+        recipe in the order notes, and it would replace one of the random recipes you would have received. Recipes
+        would then also act as information that players can trade.
+      </p>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        In the future, we plan on letting you submit the recipe of an item you crafted to Kipukas, then purchase a
+        single card representation of the crafted item.
+      </p>
+
+      <!-- ─── Trading ─── -->
+      <h2 id="trading" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">Brokered Trades</h2>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        Kipukas cards are valuable pieces of fine art, as such we take their trade and resell seriously. After
+        launch, we intend to broker any sale or trade you request through Kipukas. A brokered trade would involve
+        both parties sending their cards to Kipukas. Each card in the trade would be authenticated using our 7
+        factor authentication process. If all cards involved in the trade are presumed authentic, we would complete
+        the trade and send the cards to their new owners. If any cards are found to be inauthentic, the trade would
+        be canceled, the authentic cards would be returned to their owners and the inauthentic cards would be
+        retained by Kipukas. This process would protect your information, as neither party gets to know the other's
+        address, while protecting you from counterfeit cards. We also intend to put cards that you want to trade,
+        sell, or auction on our website and inform you of offers as they are made, and to offer Kipukas Trade Deals,
+        an exceptional trade from time to time (more often as the customer base builds).
+      </p>
+
+      <!-- ─── Decks and pieces ─── -->
+      <h2 id="decks-and-pieces" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">Decks and Pieces</h2>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        At first only the founder's deck is available, but more adaptation-specific starter decks will be produced.
+      </p>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        The mini dry-erase boards for writing down your choice in attack and defense will be available as a perk
+        in our initial crowdfunding campaign, or at kipukas.com when the store goes live. They are optional: the
+        <a href="/game_rules/#fists_tool" class="underline">fists tool</a> does the same job.
+      </p>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        Some cards will support mini-games where appropriate, i.e. a thief themed card may involve a timed lock
+        picking competition. When defending against mini-games there are a few options: beat them at their own game,
+        attack them before they can attack you, or engage them with terrain features, traps, and items to defeat
+        them without playing the mini-game. If the mini-game does not result in a clear winner, the souls will
+        engage in a <a href="/game_rules/#brawl" class="underline">brawl</a>.
+      </p>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        In time, a soul you came to own through an
+        <a href="/game_rules/#incubation_cards" class="underline">incubation card</a> may come with loyalty already
+        earned.
+      </p>
+
+      <!-- ─── Videos ─── -->
+      <h2 id="videos" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">Videos</h2>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        When possible, we will post videos to clarify game play aspects and intent of the mechanics. Kippa, the
+        rules assistant, has largely taken over that job, so these videos are a much lower priority than most of
+        this page. The one exception is an introductory video to accompany the launch.
+      </p>
+
+      <!-- ─── Competitions ─── -->
+      <h2 id="competitions" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">Competitions</h2>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        The rules are geared for a future with competitions where everything will be scrutinized. The rarest card
+        categories are
+        normally reserved for competition winners and special event giveaways (an
+        <a href="/game_rules/#incubation_cards" class="underline">incubation card</a> with a long incubation period
+        reaches them too).
+      </p>
+
+      <h3 id="competition-differences" class="z-20 text-lg md:text-xl pt-4 pb-2 place-self-center">How Competition Play Would Differ from the Rules</h3>
+
+      <ul class="z-20 w-5/6 md:w-4/6 place-self-center pb-2 list-disc pl-6">
+        <li class="pb-2"><b>Boards:</b> for competition purposes, only Kipukas produced boards are allowed. At
+          competitions expedition boards will be available for play and purchase that will accommodate many (read a
+          lot, gross, giant boards) more players.</li>
+        <li class="pb-2"><b>Mass conflict:</b> for future tournaments, the proposal is 8 territories = 2 players
+          max, 9-11 territories = 3 players max, 12 territories = 4 players max.</li>
+        <li class="pb-2"><b>Recipes:</b> the founder's deck recipes will always be accepted at competitions as open
+          use. In competition, recipes could also be guessed and confirmed by event refs or competitors. If
+          confirmed, you could use the recipe in the match. Only one recipe could be used in this fashion, and a
+          wrong guess would immediately discard the items involved in the guess.</li>
+        <li class="pb-2"><b>Stealing:</b> if the card allows for stealing revealed, you cannot scan the opponent's
+          cards to make your decision in competitive play. If your stealing move would leave you with more than 3
+          cards in your hand, it is canceled and, in competition, the card that initiated the steal is
+          discarded.</li>
+        <li class="pb-2"><b>Deck runout:</b> if both parties are in total agreement to keep the peace, this is fully
+          acceptable at competitions.</li>
+        <li class="pb-2"><b>Highest body count:</b> the number of soul cards and total card limit are not left to
+          the players' agreement at competition, where deck building strategy is a sizable component in this style
+          of play.</li>
+      </ul>
+
+      <h3 id="competition-play-styles" class="z-20 text-lg md:text-xl pt-4 pb-2 place-self-center">Competition Play Styles</h3>
+
+      <ul class="z-20 w-5/6 md:w-4/6 place-self-center pb-2 list-disc pl-6">
+        <li class="pb-2"><b>Find the treasure:</b> a ref secretly marks a territory on the board with an item card,
+          the first player to claim that territory wins the match and receives the item card. Players start with
+          only a capital in adjacent territories.</li>
+        <li class="pb-2"><b>Explorer:</b> a ref secretly marks a territory on the board with a terrain feature, the
+          first player to claim that territory and successfully use the card against their opponent wins the match
+          and receives the terrain feature card. Players start with only a capital in adjacent territories.</li>
+        <li class="pb-2"><b>Trap Springer:</b> a ref secretly marks a territory on the board with a trap card, the
+          first player to set off the trap in that territory wins the match and receives the trap card. Players
+          start with only a capital in adjacent territories.</li>
+        <li class="pb-2"><b>Off to the rescue:</b> a ref secretly marks a territory on the board with a soul card,
+          the first player to claim that territory and usher the survivor back to their capital wins the match and
+          receives the soul's card. Players start with only a capital in adjacent territories.</li>
+        <li class="pb-2"><b>Cradle Robber:</b> a ref secretly marks a territory on the board with an incubation
+          card drawn from a bag, with scarcity proportional to the incubation cards in circulation. The first person
+          to find and take the surrounding territories (thereby protecting the card) wins the match and receives the
+          incubation card. Players start with only a capital in adjacent territories.</li>
+      </ul>
+
+      <!-- ─── Conscious Territory ─── -->
+      <h2 id="conscious-territory" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">Conscious Territory</h2>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        The themes in Kipukas were originally inspired by a book concept I call Conscious Territory (see
+        <a href="/game_rules/#background" class="underline">Background</a> in the rules). Here is an early cover.
+      </p>
+
+      <div class="z-20 w-5/6 md:w-4/6 place-self-center pb-6 flex flex-wrap gap-4 justify-center">
+        <img src="/game_rules/images/front_cover.jxl?d=1024" alt="An early cover for Conscious Territory"
+          class="w-full max-w-xs h-fit rounded shadow" loading="lazy" />
+      </div>
+
+    </div>
+  </div>
+</template>

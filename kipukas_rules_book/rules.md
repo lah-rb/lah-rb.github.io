@@ -17,9 +17,7 @@ Kipukas is a game which draws the best concepts from creature card games and mel
 
 ## Background (You may skip if you prefer){#background}
 
-Kipukas is a visualization of a world where society creates new worlds as they see fit. Each of these worlds are known as kipuka, which comes from the Hawaiian word for 'land between lava flows', and is symbolic of the destruction and rebirth of worlds. Cloning and genetic manipulation are the preferred methods of populating, expanding, and manipulating the worlds. In the game, the kipukas are represented by the 3D game map and the souls take life in the cards. The game represents the strife to control the world, while the players provide the motivation for the strife. The companion book series, Conscious Territory, which takes a deep dive into these concepts, is in progress with the first three chapters released and ready for reading. I have personally enjoyed working the concepts and hope you will enjoy contemplating them as well.
-
-![ConsciousTerritory Cover](./images/front_cover.jxl)
+Kipukas is a visualization of a world where society creates new worlds as they see fit. Each of these worlds are known as kipuka, which comes from the Hawaiian word for 'land between lava flows', and is symbolic of the destruction and rebirth of worlds. Cloning and genetic manipulation are the preferred methods of populating, expanding, and manipulating the worlds. In the game, the kipukas are represented by the 3D game map and the souls take life in the cards. The game represents the strife to control the world, while the players provide the motivation for the strife. The themes in Kipukas were originally inspired by a book concept I call Conscious Territory. I have been building on both part time for half a decade. Many games are adapted from a fictional theme. However, Conscious Territory and Kipukas both levy heavy demands on one another, building the fiction cooperatively. I have personally enjoyed working the concepts and hope you will enjoy contemplating them as well.
 
 
 ## Objective: Conquer {#win}
@@ -79,7 +77,7 @@ These make scanning the QR codes nice and easy
 You are [here](#overview). These are available on the card binder, kipukas.cards, for your digital viewing or printing pleasure.
 
 **Mini Dry Erase Boards (and Pens)**
-Optional, and not in the starter kit. They are for writing down your choice in attack and defense, so that both players can reveal at the same time. The [fists tool](#fists_tool) does the same job. The boards will be available as a perk in our initial crowdfunding campaign, or at kipukas.com when the store goes live.
+Optional, and not in the starter kit. They are for writing down your choice in attack and defense, so that both players can reveal at the same time. The [fists tool](#fists_tool) does the same job.
 
 **Friend**
 We can’t provide this one. We measured, they don’t fit in the box.  
@@ -417,7 +415,7 @@ Affinity is a choice you make for one game. Loyalty is the history you build wit
 - you receive a **+3 bonus to attack and defense rolls** made for that card, [Final Blow](#final_blow) included;
 - if the card is a species, your affinity is worth 3 towards taming it.
 
-**Loyalty:** Each time you play a specific Character or Species card in combat, your loyalty with that card grows (once per day per card). It is worth up to 4 towards taming a species, a point at a time as your days with that card add up. How many days that takes differs from card to card, and the card does not say. Loyalty is yours and not the card's: a soul your opponent hands you answers to your own history with it, not to theirs. In time, a soul you came to own through an [incubation card](#incubation_cards) may come with loyalty already earned.
+**Loyalty:** Each time you play a specific Character or Species card in combat, your loyalty with that card grows (once per day per card). It is worth up to 4 towards taming a species, a point at a time as your days with that card add up. How many days that takes differs from card to card, and the card does not say. Loyalty is yours and not the card's: a soul your opponent hands you answers to your own history with it, not to theirs.
 
 **Tameability interaction:** When affinity, card effects, and loyalty stack to the species card's tameability or above, the card will be tamed. See [Tameability](#tameability) for the full rules on taming and [rogue](#rogue) species.
 
@@ -451,16 +449,11 @@ Souls can be healed by other souls, terrain features, or items with a healing ab
 ### Methods of Attack Against KEAL Means {#attack}
 
 -   The default will be dice based attacking. The attacking die (dice) will be determined by the attacking card. [Affinity](#affinity) and [materials](#materials) bonuses may apply. Check the typing tools and guides for applicable bonuses.
--   Some cards will support mini-games where appropriate, i.e. a thief themed card may involve a timed lock picking competition.
 
 
 ### Methods of Defense Against KEAL Means {#defense}
 
 -   The default will be dice based defending. The defending die type will be determined by the defending card. [Affinity](#affinity) and [materials](#materials) bonuses may apply. Check the typing guides for applicable bonuses.
--   When defending against mini-games there are a few options
-    1.  Beat them at their own game
-    2.  Attack them before they can attack you
-    3.  Engage them with terrain features, traps, and items to defeat them without playing the mini-game
 
 
 ### Final Blow {#final_blow}
@@ -470,7 +463,7 @@ Once a soul’s KEAL means count is maxed, it may be engaged in a final attack. 
 
 ### Brawl in the Event of a Tie {#brawl}
 
-If an attack results in a tie (the values of the attack and defense dice rolls, after modifiers are applied, are equal) or the mini-game does not result in a clear winner, the souls will engage in a brawl. In order to complete a brawl, both players need to look at their soul's 4 digit brawl sequence. The brawl sequence consists of letters, numbers, dashes, and underscores. In order to determine the victor, players compare the characters from left to right according to the table below.
+If an attack results in a tie (the values of the attack and defense dice rolls, after modifiers are applied, are equal), the souls will engage in a brawl. In order to complete a brawl, both players need to look at their soul's 4 digit brawl sequence. The brawl sequence consists of letters, numbers, dashes, and underscores. In order to determine the victor, players compare the characters from left to right according to the table below.
 
 Compare the first character of each sequence. If they are the same, move to the next, and so on: the first place where the two sequences differ decides the brawl, and the stronger character there wins. From strongest to weakest the characters run A to Z, then a to z, then 9 down to 0, then the dash, then the underscore. Among letters the earlier letter in the alphabet is the stronger (B beats F); among numbers the larger is the stronger (9 beats 3). The kind of character comes first: any capital letter beats any lowercase letter (M beats m, and Z beats a), any lowercase letter beats any number, and any number beats the dash and the underscore.
 
@@ -626,7 +619,7 @@ These cards are used in crafting. Crafting provides potions, equipment, and othe
 
 ### Crafting {#crafting}
 
-Crafting occurs at night, when a player combines two to three item cards according to a [recipe](#recipes). Once an item is crafted, keep the cards together to represent that item. In the future, we plan on letting you submit the recipe to Kipukas, then purchase a single card representation of the crafted item.  
+Crafting occurs at night, when a player combines two to three item cards according to a [recipe](#recipes). Once an item is crafted, keep the cards together to represent that item.  
   
 Crafted items may enhance cards from other categories or produce cards from other categories. Once applied to a card, an enhancement can be moved or removed, unless otherwise specified. Crafting character cards is the only way to have more than a single copy of a character in your deck, but you can only have one natural character card and one crafted character card. There will be no exceptions to this rule. Once an item is crafted, it either needs to be used according to the recipe's description or dropped in a controlled territory. To use dropped or hidden items in a craft, you simply pull the item from the uncontended territory and craft as normal. If a territory is taken which contains unrevealed dropped items, the items must be revealed. Control of the revealed cards, while in play, is given to the new claim holder. The claim holder must then decide to use, ignore (leave dropped), or discard the items to the card owner's discard. Hidden items (from card effects) played under the mat remain hidden from the new owner.
 
@@ -645,10 +638,7 @@ What one of these cards gives to taming counts among the card effects of your st
 
 ### Recipes {#recipes}
 
-During our founders period, we have released all recipe combinations that are possible to make with the founder's deck items, and any player may use any of them. To look one up, open the menu in the toolbar on kipukas.cards and choose View Item Recipes. Tick the item cards you want to combine: tick one to see what that item does alone, or two or three to see what they craft. The recipe's name and effect appear with pictures of the items it takes. Untick an item to try another combination. When a recipe is crafted, either player can check it there. See [Using the Binder](/using_the_binder#recipes-lookup) in the About Kipukas articles page in the binder for a screenshot and details.  
-These recipes will always be accepted at competitions as open use, and the online lookup will always reside on the kipukas binder.
-
-As the game matures, we intend recipes to be discovered and kept for reference rather than published. This is the intended shape, not how recipes work today. We plan on making recipes into recipe cards, given out with orders (see [Building Decks](#building_decks)), for players to keep in their own recipe deck. You would present the recipe from your recipe deck to the other player to prove you can play the item combo. In competition, recipes could also be guessed and confirmed by event refs or competitors. If confirmed, you could use the recipe in the match. Only one recipe could be used in this fashion, and a wrong guess would immediately discard the items involved in the guess. We also plan on making the founder's deck recipes into recipe cards, and they will stay open use.
+During our founders period, we have released all recipe combinations that are possible to make with the founder's deck items, and any player may use any of them. To look one up, open the menu in the toolbar on kipukas.cards and choose View Item Recipes. Tick the item cards you want to combine: tick one to see what that item does alone, or two or three to see what they craft. The recipe's name and effect appear with pictures of the items it takes. Untick an item to try another combination. When a recipe is crafted, either player can check it there. See [Using the Binder](/using_the_binder#recipes-lookup) in the About Kipukas articles page in the binder for a screenshot and details.
 
 
 ## Personal Effect Cards {#personal_effects}
@@ -669,7 +659,7 @@ A personal effect is used on your own turn: as your option at step 4 of [Day Act
 
 ## Stealing Cards {#stealing}
 
-We don't condone stealing another player's card out of game. However, if you would consider such a thing, I doubt you care what we think. Despite this, we are more than happy to encourage stealing in game! Cards will tell you to steal either from your opponent's hand, deck or either. You might be able to steal the cards revealed or unrevealed, depending on the instruction of the card. Either way, you begin by declaring whether you will steal from your opponent's hand or deck. Then your opponent will fan out the cards you have chosen, either facing them (unrevealed) or you (revealed). Then you pick the card that you fancy and place it in your hand. If the card allows for stealing revealed, you CANNOT scan the opponent's cards to make your decision in competitive play. For friendly play, handle that as you like. Most IMPORTANT, you CANNOT gain more than 3 cards in your hand from stealing. This is completely forbidden in Kipukas. If your stealing move would leave you with more than 3 cards in your hand it is canceled and, in competition, the card that initiated the steal is discarded. It should go without saying that stolen cards return to their original owners at the end of the game. The other options are gambling or actual thievery, in either case you should consult your local laws on the legality of your behavior.
+We don't condone stealing another player's card out of game. However, if you would consider such a thing, I doubt you care what we think. Despite this, we are more than happy to encourage stealing in game! Cards will tell you to steal either from your opponent's hand, deck or either. You might be able to steal the cards revealed or unrevealed, depending on the instruction of the card. Either way, you begin by declaring whether you will steal from your opponent's hand or deck. Then your opponent will fan out the cards you have chosen, either facing them (unrevealed) or you (revealed). Then you pick the card that you fancy and place it in your hand. Most IMPORTANT, you CANNOT gain more than 3 cards in your hand from stealing. This is completely forbidden in Kipukas. If your stealing move would leave you with more than 3 cards in your hand it is canceled. It should go without saying that stolen cards return to their original owners at the end of the game. The other options are gambling or actual thievery, in either case you should consult your local laws on the legality of your behavior.
 
 
 ## Discarding Cards and Deck Runout {#discarding_runout}
@@ -679,7 +669,7 @@ Once a card becomes wasted, it is discarded into a pile and cannot be played aga
 1.  **Keep the peace:** Allow the player with more territories to win. If an equal number of territories is possessed, the game is a tie. (Good for a shorter game)
 2.  **Call the reserves:** Both players choose whether to reuse the deck they just fought with or change to another deck. If changing decks, the second deck must be pre-built, conformant and ready to play. The player who had the last soul on the kipuka states whether they will keep or use a new deck first.
 
-It is worth while to note that if both parties are in total agreement to keep the peace this is fully acceptable at competitions. If an agreement can't be reached within a few minutes, just rage-quit, because the other person must be pretty insufferable. Why were you playing a game with them in the first place?
+If an agreement can't be reached within a few minutes, just rage-quit, because the other person must be pretty insufferable. Why were you playing a game with them in the first place?
 
 
 ## Card Placement {#placement}
@@ -719,8 +709,8 @@ Many games have a mechanic, often called summoning sickness, where the card that
 
 ## Building Decks {#building_decks}
 
-Decks are built gradually in Kipukas. To keep barriers to entry as low as possible we offer a starter kit that includes a starter map (changes by season), a starter deck or two of your choice (at first only the founder's deck is available, but more adaptation-specific starter decks will be produced), and two sets of tokens. Growing your deck after you purchase a starter kit (or if you are ambitious, before ever purchasing one) involves purchasing other starter decks separately, purchasing individual cards from kipukas.com, purchasing and waiting out the incubation period for incubation cards, or trading with people that you trust. Kipukas cards are valuable pieces of fine art, as such we take their trade and resell seriously. After launch, we intend to broker any sale or trade you request through Kipukas. This is the intended shape, not a service we offer yet. A brokered trade would involve both parties sending their cards to Kipukas. Each card in the trade would be authenticated using our 7 factor authentication process. If all cards involved in the trade are presumed authentic, we would complete the trade and send the cards to their new owners. If any cards are found to be inauthentic, the trade would be canceled, the authentic cards would be returned to their owners and the inauthentic cards would be retained by Kipukas. This process would protect your information, as neither party gets to know the other’s address, while protecting you from counterfeit cards. We also intend to put cards that you want to trade, sell, or auction on our website and inform you of offers as they are made, and to offer Kipukas Trade Deals, an exceptional trade from time to time (more often as the customer base builds).  
-As for recipes, all of the founder's deck recipes are on the binder today (see [Recipes](#recipes)). Once recipe cards are produced, we intend to give them out with orders: one recipe with the purchase of three cards, or three recipes with the purchase of one starter pack. You would be able to request a certain recipe in the order notes, and it would replace one of the random recipes you would have received. Recipes would then also act as information that players can trade.
+Decks are built gradually in Kipukas. To keep barriers to entry as low as possible we offer a starter kit that includes a starter map (changes by season), a starter deck or two of your choice (at first only the founder's deck is available), and two sets of tokens. Growing your deck after you purchase a starter kit (or if you are ambitious, before ever purchasing one) involves purchasing other starter decks separately, purchasing individual cards from kipukas.com, purchasing and waiting out the incubation period for incubation cards, or trading with people that you trust. Kipukas cards are valuable pieces of fine art, as such we take their trade and resell seriously.  
+As for recipes, all of the founder's deck recipes are on the binder today (see [Recipes](#recipes)).
 
 ### Deck Structure {#deck_structure}
 
@@ -740,11 +730,11 @@ As for recipes, all of the founder's deck recipes are on the binder today (see [
 | Incubation | 0 |
 
 ### Incubation Cards {#incubation_cards}
-These cards can be purchased, traded, won or given away just as all the other card types; however, these cannot be played. Instead, they represent an incubation time which, when complete, allows them to be traded for a soul. In time, a soul you came to own this way may come with loyalty already earned. See [Affinity](#affinity). The longer the incubation period, the rarer the card Kipukas will send to you. The prices of these cards are lower than the equivalent character or species available for purchase. Also, incubation cards allow access to the rarest card categories, normally reserved for competition winners and special event giveaways, if you are willing to wait out a long incubation period. The number of these cards is fixed for each category, so when they sell out, you will have to wait until one of the incubation cycles completes in order to incubate a soul of your own. For the unparalleled and winners circle rarity cards, you will be allowed to request a core adaptation. If you wish, you may also submit an artist’s rendition of the card with a backstory, then request that the card be incubated. It is not a guarantee that it will be produced; however, it may be considered.
+These cards can be purchased, traded, won or given away just as all the other card types; however, these cannot be played. Instead, they represent an incubation time which, when complete, allows them to be traded for a soul. The longer the incubation period, the rarer the card Kipukas will send to you. The prices of these cards are lower than the equivalent character or species available for purchase. Also, incubation cards allow access to the rarest card categories if you are willing to wait out a long incubation period. The number of these cards is fixed for each category, so when they sell out, you will have to wait until one of the incubation cycles completes in order to incubate a soul of your own. For the unparalleled and winners circle rarity cards, you will be allowed to request a core adaptation. If you wish, you may also submit an artist’s rendition of the card with a backstory, then request that the card be incubated. It is not a guarantee that it will be produced; however, it may be considered.
 
 ## Maps (The Kipukas) {#maps}
 
-Maps are 3D representations of territory and control. Each map hosts stands that represent traveling time and 8 to 12 territories that represent control. Each territory can host a max of 3 souls per player. In each territory there are stands for soul tokens and stands for base camp or capital tokens. Soul tokens represent the position of a revealed soul, while square base camps and capitals act as points of entry for new souls, a place for revealed or unrevealed souls to stay, and represent control of a territory. A capital is a base camp that is protected from assault until last: your opponent will not be able to take your capital until they take all other territories on the board. Card effects can also target a capital specifically. Otherwise, every rule that applies to base camps applies to capitals. See [Capitals and Base Camps](#capitals_base_camps) for all of their details in one place. Territories also represent opportunities or dangers for souls which typically dwell in or avoid the geography. See [Habitat](#habitat) and [Maps (The Kipukas): Geography](#geography). For competition purposes, only Kipukas produced boards are allowed. We do encourage adding adornments and personal flair to show off!
+Maps are 3D representations of territory and control. Each map hosts stands that represent traveling time and 8 to 12 territories that represent control. Each territory can host a max of 3 souls per player. In each territory there are stands for soul tokens and stands for base camp or capital tokens. Soul tokens represent the position of a revealed soul, while square base camps and capitals act as points of entry for new souls, a place for revealed or unrevealed souls to stay, and represent control of a territory. A capital is a base camp that is protected from assault until last: your opponent will not be able to take your capital until they take all other territories on the board. Card effects can also target a capital specifically. Otherwise, every rule that applies to base camps applies to capitals. See [Capitals and Base Camps](#capitals_base_camps) for all of their details in one place. Territories also represent opportunities or dangers for souls which typically dwell in or avoid the geography. See [Habitat](#habitat) and [Maps (The Kipukas): Geography](#geography). We do encourage adding adornments and personal flair to show off!
 
 
 ### Movement {#movement}
@@ -911,7 +901,7 @@ There is a lot going on in this game. Along the way, we will make mechanics that
 
 ### This Game is Hard! {#hard}
 
-Yes, it is definitely a lot to learn at first. Kipukas is a game that rewards repeated play with ease. The more you can play the game, the better you will know the card mechanics of your deck, the turn structure, and the interactions between the pieces. The overall plan is to progressively create tools to aid players in keeping track of their game. Either way, we try our best to make this rules set as comprehensive and digestible as possible. When possible, we will post videos to clarify game play aspects and intent of the mechanics. In all, don't worry about capturing every aspect of this game. As I stated, there is a lot going on. Have fun with it, make house rules, and we are always open to suggestions. These rules are geared for a future with competitions where everything will be scrutinized. At this point, don't get too bogged down and just find a way to play that is fun for you and your friends.
+Yes, it is definitely a lot to learn at first. Kipukas is a game that rewards repeated play with ease. The more you can play the game, the better you will know the card mechanics of your deck, the turn structure, and the interactions between the pieces. The overall plan is to progressively create tools to aid players in keeping track of their game. Either way, we try our best to make this rules set as comprehensive and digestible as possible. In all, don't worry about capturing every aspect of this game. As I stated, there is a lot going on. Have fun with it, make house rules, and we are always open to suggestions. At this point, don't get too bogged down and just find a way to play that is fun for you and your friends.
 
 
 ## Play Style Options {#playstyleoptions}
@@ -920,20 +910,20 @@ Yes, it is definitely a lot to learn at first. Kipukas is a game that rewards re
 Winner controls all territory in the kipuka. (Standard play style covered in this guide)
 
 **Mass conflict:**
-Domination with more than two players, which the game can accommodate with minimal changes to the rules. Cram as many players as you want to try onto any board you want to try it with; limiting starting territories to 1 capital and 1 base camp each is our suggestion. For future tournaments, the proposal is 8 territories = 2 players max, 9-11 territories = 3 players max, 12 territories = 4 players max. At competitions expedition boards will be available for play and purchase that will accommodate many (read a lot, gross, giant boards) more players. Same rules as Domination, but more parties means a tougher fight and more decks than are available via a starter kit at the moment.
+Domination with more than two players, which the game can accommodate with minimal changes to the rules. Cram as many players as you want to try onto any board you want to try it with; limiting starting territories to 1 capital and 1 base camp each is our suggestion. Same rules as Domination, but more parties means a tougher fight and more decks than are available via a starter kit at the moment.
 
 **Band together:**
-Players must work together to defeat a third party (i.e., ref, celebrity player, autonomous party, etc.), The player with the largest number of territories held wins. If the third party dominates the kipuka then both players lose.
+Players must work together to defeat a third party. The player with the largest number of territories held wins. If the third party dominates the kipuka then both players lose.
 
 **King of the hill:**
-A territory is selected either randomly or by a ref that must be claimed and held for a number of diel cycles decided by the players to meet the victory condition. Players start with only a capital in adjacent territories.
+A territory, selected either randomly or by a neutral third party (a friend or relative willing to indulge you in playing this insane game), must be claimed and held for a number of diel cycles decided by the players to meet the victory condition. Players start with only a capital in adjacent territories.
 
 **Captive:**
 Each player gives the other a soul card, which they shuffle into their deck. Once drawn, the player must play the card unrevealed. The first player to reveal and lead their soul back to their capital wins
 
 
 **Highest body count:**
-Territory claims do not matter. Capitals cannot be taken. The game ends when either player runs out of cards. The victor is the player that managed to defeat the most soul cards. A number of soul cards and total card limit should be agreed upon except at competition where deck building strategy is a sizable component in this style of play
+Territory claims do not matter. Capitals cannot be taken. The game ends when either player runs out of cards. The victor is the player that managed to defeat the most soul cards. A number of soul cards and total card limit should be agreed upon.
 
 **The ends must justify the means:**
 The player with the most territory gained to souls lost after a fixed number of diel cycles wins.
@@ -946,19 +936,3 @@ The player to control the most coastline after a fixed number of diel cycles is 
 
 **The hunt:**
 After a fixed number of diel cycles, the player with the most territories plus the hunt bonus (player with most souls with a certain type defeated receives a +3 bonus) wins. Both players must have an agreed number of those types in their decks. The huntable cards must be played and cannot be discarded. Additionally, an overall deck size must be agreed upon.
-
-
-**Find the treasure (Special at competitions):**
-A ref secretly marks a territory on the board with an item card, the first player to claim that territory wins the match and receives the item card. Players start with only a capital in adjacent territories.
-
-**Explorer (special at competition):**
-A ref secretly marks a territory on the board with a terrain feature, the first player to claim that territory and successfully use the card against their opponent wins the match and receives the terrain feature card. Players start with only a capital in adjacent territories.
-
-**Trap Springer (special at competition):**
-A ref secretly marks a territory on the board with a trap card, the first player to set off the trap in that territory wins the match and receives the trap card. Players start with only a capital in adjacent territories.
-
-**Off to the rescue (special at competition):**
-A ref secretly marks a territory on the board with a soul card, the first player to claim that territory and usher the survivor back to their capital wins the match and receives the soul’s card. Players start with only a capital in adjacent territories
-
-**Cradle Robber (special at competition):**
-A ref secretly marks a territory on the board with an incubation card drawn from a bag, with scarcity proportional to the incubation cards in circulation. The first person to find and take the surrounding territories (thereby protecting the card) wins the match and receives the incubation card. Players start with only a capital in adjacent territories.
