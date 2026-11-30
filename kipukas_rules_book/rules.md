@@ -155,6 +155,8 @@ Taking initiative claims the first action of the next turn (see [Day Actions](#d
 -   **Permitted:** retreat; defensive bouts; already laid trap actions; already played reactionary effects generally.
 -   **Not permitted:** counterattack; playing additional cards; movement; purposeful effect activation; healing, unless from a passive effect (from a trap, etc.).
 
+A counterattack is not one of these reactions: a player who has taken initiative cannot counterattack, even when the other player's attack on them fails or is stopped.
+
 ### Day Actions (Blazing Sun) {#day}
 
 1.  The turn starts with the player holding initiative.
@@ -508,7 +510,7 @@ The stand must be within the max Movement Range of the slowest card in the group
   
 If successful, move your party to the stand of your choosing, within the range given above. Partial retreats are allowed. Downed souls may only retreat under escort of a soul with 1 or more KEAL means. For the retreat, they move at the max movement of the escort. Afterwards, they move at the speed of the downed soul. See [Moving Downed Souls](#moving_downed_souls). If unsuccessful, the retreating soul(s) forgo their ability to attack for the day.
 
-Additionally, if the situation is looking grim, but you don't want to lose the fight you can move souls into the conflict. This can occur in two ways. The first requires moving souls from nearby uncontended territory. This occurs with the same timing as a retreat (after an attack fails, soul is wasted, or the opponent stops attacking, but before your own counterattack) except that they are allowed to join the mess without rolling to enter. Additionally, if two territories are under contention near one another you can retreat a soul or group from one conflict to another by executing a successful retreat roll then moving the soul or party of souls into the other contended area.
+Additionally, if the situation is looking grim, but you don't want to lose the fight you can move souls into the conflict. This can occur in two ways. The first requires moving souls from nearby uncontended territory. This occurs with the same timing as a retreat (after an attack fails, soul is wasted, or the opponent stops attacking, but before your own counterattack) except that they are allowed to join the mess without rolling to enter. A player who has taken initiative cannot reinforce this way (see [Initiative](#initiative)). Additionally, if two territories are under contention near one another you can retreat a soul or group from one conflict to another by executing a successful retreat roll then moving the soul or party of souls into the other contended area.
 
 
 ### Card Game Effects {#game_effects}
