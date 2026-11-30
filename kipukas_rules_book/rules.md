@@ -417,7 +417,7 @@ Affinity is a choice you make for one game. Loyalty is the history you build wit
 - you receive a **+3 bonus to attack and defense rolls** made for that card, [Final Blow](#final_blow) included;
 - if the card is a species, your affinity is worth 3 towards taming it.
 
-**Loyalty:** Each time you play a specific Character or Species card in combat, your loyalty with that card grows (once per day per card). It is worth up to 4 towards taming a species, a point at a time as your days with that card add up. How many days that takes differs from card to card, and the card does not say. Loyalty is yours and not the card's: a soul your opponent hands you answers to your own history with it, not to theirs. In time, loyalty may also grow once per match at tournaments, and a soul you came to own through an [incubation card](#incubation_cards) may come with loyalty already earned.
+**Loyalty:** Each time you play a specific Character or Species card in combat, your loyalty with that card grows (once per day per card). It is worth up to 4 towards taming a species, a point at a time as your days with that card add up. How many days that takes differs from card to card, and the card does not say. Loyalty is yours and not the card's: a soul your opponent hands you answers to your own history with it, not to theirs. In time, a soul you came to own through an [incubation card](#incubation_cards) may come with loyalty already earned.
 
 **Tameability interaction:** When affinity, card effects, and loyalty stack to the species card's tameability or above, the card will be tamed. See [Tameability](#tameability) for the full rules on taming and [rogue](#rogue) species.
 

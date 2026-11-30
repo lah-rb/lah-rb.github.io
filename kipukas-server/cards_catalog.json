@@ -1271,7 +1271,7 @@
     "scarcity": "Founder's Deck",
     "tags": "string thread cord rope needle Warhal",
     "history": "Oh, I'm sorry, did I tie you up?",
-    "game_effects": "If you beat your opponent in a KEAL means bout, you can play this card. Then instead of taking damage the soul can't move or attack until a friendly soul moves into the same territory and cuts them out.",
+    "game_effects": "If you beat your opponent in a KEAL means bout, you can play this card. Then instead of taking damage the soul is tied up. This item is now considered equipped to the soul. Until the tied up soul's controller moves another soul into the uncontended territory to cut and waste this string, this soul remains unable to move, attack, or defend a base camp while String is equipped.",
     "url": "https://www.kipukas.cards/string/"
   },
   {
