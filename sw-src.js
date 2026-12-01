@@ -187,7 +187,15 @@ async function decodeJxlRequest(request, event) {
 }
 
 const jxlHandler = async ({ request, event }) => {
-  const hasDownscale = new URL(request.url).searchParams.has('d');
+  // The page asks again for art it could not show before this service worker
+  // took over (pwa-update-handler.js, first visit) with a mark, `sw`, that is
+  // no part of the picture: dropped here, so the same picture is one entry.
+  const asked = new URL(request.url);
+  if (asked.searchParams.has('sw')) {
+    asked.searchParams.delete('sw');
+    request = new Request(asked.href);
+  }
+  const hasDownscale = asked.searchParams.has('d');
   // Thumbnails (?d=) and full detail images cache separately, each capped.
   const cache = await caches.open(hasDownscale ? DECODED_CACHE : FULL_CACHE);
 
@@ -234,6 +242,85 @@ registerRoute(jxlMatcher, jxlHandler);
 // ============================================
 // RUNTIME CACHING STRATEGIES
 // ============================================
+
+// PAGES. The binder's pages are no part of the precache, which holds only
+// the shell: a first visit's service worker then takes over in seconds, and
+// the art (which only it can decode) shows without waiting for every page.
+// A page is kept when it is visited, and all of them are fetched in the
+// background once a page has settled (warmPages, asked for by
+// pwa-update-handler.js), so the site still works offline after one visit.
+const PAGES_CACHE = 'kipukas-pages';
+const PAGES_META = 'kipukas-pages-meta';
+
+// The ways a page is asked for: /x, /x.html, /x/ and /x/index.html are one page.
+function pageKeys(url) {
+  const path = url.pathname;
+  const paths = [path];
+  if (path.endsWith('/')) paths.push(path + 'index.html');
+  else if (!path.endsWith('.html')) paths.push(path + '.html', path + '/index.html');
+  return paths.map((p) => new URL(p, self.location.origin).href);
+}
+
+async function pageFromCache(url) {
+  const cache = await caches.open(PAGES_CACHE);
+  for (const key of pageKeys(url)) {
+    const hit = await cache.match(key, { ignoreSearch: true });
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+registerRoute(
+  ({ request, url }) => request.mode === 'navigate' && url.origin === self.location.origin,
+  new NetworkFirst({
+    cacheName: PAGES_CACHE,
+    networkTimeoutSeconds: 3,
+    matchOptions: { ignoreSearch: true },
+    plugins: [
+      {
+        cacheWillUpdate: async ({ response }) =>
+          response && response.status === 200 ? response : null,
+        // Offline and not kept under this address: under another of its own.
+        handlerDidError: ({ request }) => pageFromCache(new URL(request.url)),
+      },
+    ],
+  })
+);
+
+// Fetch every page the build lists (offline-pages.json, scripts/offline-pages.ts)
+// that is not kept yet or has changed since. One at a time, best-effort.
+let pagesWarming = null;
+async function warmPages() {
+  let list;
+  try {
+    const res = await fetch('/offline-pages.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    list = await res.json();
+  } catch (_e) {
+    return; // offline: next time
+  }
+  const cache = await caches.open(PAGES_CACHE);
+  const meta = await caches.open(PAGES_META);
+  for (const { url, rev } of list.pages || []) {
+    const abs = new URL(url, self.location.origin).href;
+    try {
+      const had = await meta.match(abs);
+      if (had && (await had.text()) === rev && (await cache.match(abs))) continue;
+      const res = await fetch(abs, { cache: 'no-cache' });
+      if (res.ok) {
+        await cache.put(abs, res);
+        await meta.put(abs, new Response(rev));
+      }
+    } catch (_e) { /* offline or quota: next time */ }
+  }
+}
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'WARM_PAGES') {
+    if (!pagesWarming) pagesWarming = warmPages().finally(() => { pagesWarming = null; });
+    event.waitUntil(pagesWarming);
+  }
+});
 
 // Strategy 1: HTML Pages — NetworkFirst (fresh content is critical)
 registerRoute(

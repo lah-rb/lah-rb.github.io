@@ -732,7 +732,9 @@ The complete build runs in this order (executed by `deno task build`):
 6. jekyll build        → Generate _site/ from all sources. As its last step,
                          _plugins/card_pages.rb has the engine write the card
                          pages, their preview pictures and the cards' data file
-7. build:sw            → Workbox injectManifest → sw.js with precache manifest
+7. build:sw            → scripts/offline-pages.ts → _site/offline-pages.json (the pages
+                         the service worker fetches in the background), then Workbox
+                         injectManifest → sw.js with the precache manifest (the shell only)
 8. build:minify        → Minify the site's JavaScript
 ```
 

@@ -13,8 +13,11 @@ module.exports = {
 
   globDirectory: '_site/',
   globPatterns: [
-    // HTML pages
-    '**/*.html',
+    // The binder's home only. The other pages (3.5 MB of them) kept every
+    // first visit waiting before the service worker could take over and show
+    // the art; they are kept as they are visited and fetched in the
+    // background afterwards (scripts/offline-pages.ts, sw-src.js warmPages).
+    'index.html',
     // Core assets
     'assets/css/**/*.css',
     'assets/js/**/*.js',
