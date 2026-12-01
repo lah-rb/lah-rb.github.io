@@ -88,9 +88,10 @@ const THUMB_CACHE_MAX = 300; // ~small BMPs
 const FULL_CACHE_MAX = 12; // ~3.8MB BMP each → bounded ≈ 46MB
 
 // Warm the offline cache after the user installs the PWA (triggered by
-// install_pwa.html). Pulls the deferred assets — listed in offline-manifest.json
-// — into the same runtime caches the request handlers read from, so a later
-// offline session works fully. Idempotent (skips already-cached entries) and
+// install_pwa.html, and again at each launch of the installed app). Pulls
+// every page (offline-pages.json) and the deferred assets — listed in
+// offline-manifest.json — into the same runtime caches the request handlers
+// read from, so a later offline session works fully. Idempotent (skips already-cached entries) and
 // resumable; every fetch is best-effort so a single failure never aborts the run.
 async function warmOfflineCache() {
   let manifest;
@@ -109,6 +110,11 @@ async function warmOfflineCache() {
       if (r.ok) await cache.put(key || url, r.clone());
     } catch (_e) { /* best-effort; offline/quota — non-fatal */ }
   };
+
+  // 0. Every page first (sw-src.js warmPages, the small part): an installed
+  //    app is the whole site offline, not only the pages visited so far.
+  if (!pagesWarming) pagesWarming = warmPages().finally(() => { pagesWarming = null; });
+  await pagesWarming;
 
   // 1. QR decoder etc. — small, into the StaleWhileRevalidate assets cache.
   const assets = await caches.open('kipukas-assets');
