@@ -8,6 +8,62 @@
  * This component handles: TOC modal, scroll-spy, search, chat (Kippa), print.
  */
 
+/**
+ * Kippa's chat history: this browser's conversations, in IndexedDB (database
+ * "kippa", store "chats"). A chat is { id, title, created, updated, messages:
+ * [{ text, isUser }] }: the questions and Kippa's answers, nothing else. It
+ * never leaves the browser. The newest KEEP chats are kept. Where IndexedDB
+ * cannot be opened (some private windows) every call rejects, and the chat
+ * works as before, without a history.
+ */
+const kippaChats = (() => {
+  const KEEP = 50;
+  let opened = null;
+  const open = () =>
+    opened ||
+    (opened = new Promise((resolve, reject) => {
+      if (!globalThis.indexedDB) {
+        reject(new Error('no IndexedDB'));
+        return;
+      }
+      const req = indexedDB.open('kippa', 1);
+      req.onupgradeneeded = () => {
+        const store = req.result.createObjectStore('chats', { keyPath: 'id' });
+        store.createIndex('updated', 'updated');
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    }).catch((err) => {
+      opened = null; // a later call may try again
+      throw err;
+    }));
+  // One request in one transaction; resolves to the request's result once the
+  // transaction has completed (so a write is on disk when it resolves).
+  const run = async (mode, ask) => {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const t = db.transaction('chats', mode);
+      const req = ask(t.objectStore('chats'));
+      t.oncomplete = () => resolve(req ? req.result : undefined);
+      t.onerror = () => reject(t.error);
+      t.onabort = () => reject(t.error);
+    });
+  };
+  const list = async () =>
+    ((await run('readonly', (s) => s.getAll())) || []).sort((a, b) => b.updated - a.updated);
+  return {
+    get: (id) => run('readonly', (s) => s.get(id)),
+    remove: (id) => run('readwrite', (s) => s.delete(id)),
+    clear: () => run('readwrite', (s) => s.clear()),
+    list,
+    async put(chat) {
+      await run('readwrite', (s) => s.put(chat));
+      const all = await list();
+      for (const old of all.slice(KEEP)) await run('readwrite', (s) => s.delete(old.id));
+    },
+  };
+})();
+
 document.addEventListener('alpine:init', () => {
   Alpine.data('rulesBook', () => ({
     // ── TOC (modal) ───────────────────────────────────────────
@@ -47,6 +103,12 @@ document.addEventListener('alpine:init', () => {
     _noNotice: false,
     _ws: null,
     _subscriptionId: 0,
+    // The conversation shown, as kept in the history (null: not saved yet).
+    chatId: null,
+    _chatCreated: 0,
+    showHistory: false,
+    historyList: [],
+    _clearArmed: false,
     _wsReconnectAttempts: 0,
     _maxReconnectAttempts: 5,
 
@@ -547,9 +609,160 @@ document.addEventListener('alpine:init', () => {
 
     toggleChat() {
       this.chatOpen = !this.chatOpen;
+      if (this.chatOpen && this.messages.length === 0) this._loadCurrentChat();
       if (this.chatOpen && !this._ws) {
         this.initWebSocket();
       }
+    },
+
+    // ── Chat history ──────────────────────────────────────────
+
+    _greet() {
+      this.messages = [{
+        text: "Hi! I'm Kippa. Ask me anything about the Kipukas rules.",
+        isUser: false,
+        streaming: false,
+        isGreeting: true,
+      }];
+    },
+
+    // Which conversation is the current one: kept beside the history, in this
+    // browser only.
+    _pointer(id) {
+      try {
+        if (id === undefined) return localStorage.getItem('kippaCurrentChat');
+        if (id === null) localStorage.removeItem('kippaCurrentChat');
+        else localStorage.setItem('kippaCurrentChat', id);
+      } catch (_) { /* storage blocked */ }
+      return null;
+    },
+
+    _show(chat) {
+      this.chatId = chat.id;
+      this._chatCreated = chat.created;
+      this.messages = chat.messages.map((m) => ({ text: m.text, isUser: m.isUser, streaming: false }));
+      this.$nextTick(() => {
+        const el = this.$refs.chatMessages;
+        if (el) el.scrollTop = el.scrollHeight;
+      });
+    },
+
+    async _loadCurrentChat() {
+      const id = this._pointer();
+      if (id) {
+        try {
+          const chat = await kippaChats.get(id);
+          if (chat && chat.messages.length) {
+            this._show(chat);
+            return;
+          }
+        } catch (_) { /* no history in this browser */ }
+      }
+      if (this.messages.length === 0) this._greet();
+    },
+
+    // Keep the conversation as it now stands: the questions and the answers
+    // that have finished, not the greeting, a note or an answer still coming.
+    async _saveChat() {
+      const kept = this.messages
+        .filter((m) => !m.isGreeting && !m.isNote && !m.streaming && m.text.trim())
+        .map((m) => ({ text: m.text, isUser: m.isUser }));
+      if (!kept.length) return;
+      const now = Date.now();
+      if (!this.chatId) {
+        this.chatId = `${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+        this._chatCreated = now;
+        this._pointer(this.chatId);
+      }
+      const first = kept.find((m) => m.isUser);
+      const title = first ? first.text.replace(/\s+/g, ' ').slice(0, 80) : 'Chat with Kippa';
+      try {
+        await kippaChats.put({
+          id: this.chatId,
+          title,
+          created: this._chatCreated || now,
+          updated: now,
+          messages: kept,
+        });
+      } catch (_) { /* no history in this browser */ }
+    },
+
+    newChat() {
+      if (this.chatStreaming) return;
+      this.chatId = null;
+      this._chatCreated = 0;
+      this._pointer(null);
+      this._greet();
+      this.showHistory = false;
+    },
+
+    async openHistory() {
+      try {
+        this.historyList = (await kippaChats.list()).map((c) => ({
+          id: c.id,
+          title: c.title,
+          updated: c.updated,
+          count: c.messages.length,
+        }));
+      } catch (_) {
+        this.historyList = [];
+      }
+      this._clearArmed = false;
+      this.showHistory = true;
+    },
+
+    async openChat(id) {
+      if (this.chatStreaming) return;
+      try {
+        const chat = await kippaChats.get(id);
+        if (!chat) return;
+        this._show(chat);
+        this._pointer(chat.id);
+        this.showHistory = false;
+      } catch (_) { /* no history in this browser */ }
+    },
+
+    async deleteChat(id) {
+      try {
+        await kippaChats.remove(id);
+      } catch (_) { /* no history in this browser */ }
+      if (id === this.chatId) {
+        this.chatId = null;
+        this._pointer(null);
+        if (!this.chatStreaming) this._greet();
+      }
+      this.historyList = this.historyList.filter((c) => c.id !== id);
+    },
+
+    // Two taps: the first arms it for a few seconds.
+    async clearHistory() {
+      if (!this._clearArmed) {
+        this._clearArmed = true;
+        setTimeout(() => {
+          this._clearArmed = false;
+        }, 4000);
+        return;
+      }
+      this._clearArmed = false;
+      try {
+        await kippaChats.clear();
+      } catch (_) { /* no history in this browser */ }
+      this.historyList = [];
+      this.chatId = null;
+      this._pointer(null);
+      if (!this.chatStreaming) this._greet();
+    },
+
+    chatWhen(ts) {
+      const d = new Date(ts);
+      const today = new Date().toDateString() === d.toDateString();
+      return today
+        ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+        : d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    },
+
+    escapeHtml(text) {
+      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     },
 
     initWebSocket() {
@@ -559,6 +772,7 @@ document.addEventListener('alpine:init', () => {
             'Kippa is unavailable offline. Search the rules or browse the table of contents instead!',
           isUser: false,
           streaming: false,
+          isNote: true,
         });
         return;
       }
@@ -581,14 +795,9 @@ document.addEventListener('alpine:init', () => {
         if (msg.type === 'connection_ack') {
           this.chatConnected = true;
           this._wsReconnectAttempts = 0;
-          // Clear stale context (bfcache / soft-nav) and start fresh
-          this.messages = [];
-          this.messages.push({
-            text: "Hi! I'm Kippa. Ask me anything about the Kipukas rules.",
-            isUser: false,
-            streaming: false,
-            isGreeting: true,
-          });
+          // The conversation stays as it is across a reconnect (it is kept in
+          // the history); only an empty chat gets the greeting.
+          if (this.messages.length === 0) this._greet();
         } else if (msg.type === 'connection_error') {
           this.chatConnected = false;
         }
@@ -615,6 +824,7 @@ document.addEventListener('alpine:init', () => {
       this.messages.push({ text: prompt, isUser: true, streaming: false });
       this.chatInput = '';
       this.chatStreaming = true;
+      this._saveChat();
 
       const contextPrompt = this._buildContextPrompt(prompt);
 
@@ -633,16 +843,19 @@ document.addEventListener('alpine:init', () => {
           text: "Sorry, I couldn't come up with an answer that time. Please try asking again.",
           isUser: false,
           streaming: false,
+          isNote: true,
         });
       } catch {
         this.messages.push({
           text: 'Sorry, something went wrong. Please try again.',
           isUser: false,
           streaming: false,
+          isNote: true,
         });
       } finally {
         this.chatStreaming = false;
         this.chatNotice = '';
+        this._saveChat();
       }
     },
 
@@ -662,8 +875,8 @@ document.addEventListener('alpine:init', () => {
      */
     _buildContextPrompt(currentPrompt) {
       const MAX_HISTORY = 3; // last 3 exchanges ≈ 6 messages
-      // Filter out greeting, streaming, and the message we just pushed
-      const finished = this.messages.filter((m) => !m.streaming && !m.isGreeting);
+      // Filter out greeting, notes, streaming, and the message we just pushed
+      const finished = this.messages.filter((m) => !m.streaming && !m.isGreeting && !m.isNote);
       // Take the last N*2 messages (pairs of user+assistant), excluding
       // the current user message we just appended
       const history = finished.slice(0, -1).slice(-(MAX_HISTORY * 2));
