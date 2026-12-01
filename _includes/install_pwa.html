@@ -91,18 +91,46 @@
             deferredPrompt = null;
         });
     } else {
-        alert(`You are unable to install the Kipukas Binder web app at this time.
-        
-If you already installed our app, then great! This is expected because you don't need to install it again. Click ok to hide the install button.
-        
-If you have not already installed our pwa, check if your browser (and launcher if on android) support(s) pwa installs. While many browsers work well, Chromium based browsers (i.e. Bromite, Vanadium, Brave, and of course Google Chrome) deliver the most consistent experience across devices followed closely by firefox. We will go ahead and hide the install button.`);
-
-        // Hide the install button
+        // No install prompt from the browser: Firefox never gives one, Safari
+        // neither, and Chromium not once the app is installed. Say how this
+        // browser installs a web app instead (its own menu), and keep the
+        // button: the help can be asked for again.
         const body = document.body;
         if (body && body._x_dataStack) {
-            body._x_dataStack[0].hideInstallButton = true;
+            body._x_dataStack[0].installHelp = installHelpText();
+            body._x_dataStack[0].showInstallHelp = true;
         }
     }
+}
+
+// How this browser installs a web app from its own menu.
+function installHelpText() {
+    const ua = navigator.userAgent;
+    const iOS = /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const android = /Android/.test(ua);
+    const firefox = /Firefox\/|FxiOS/.test(ua);
+    const chromium = /Chrome\/|Chromium\/|Edg\//.test(ua);
+    const safariMac = !iOS && /Macintosh/.test(ua) && /Safari\//.test(ua) && !chromium;
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+        return 'You are already using the installed app.';
+    }
+    if (iOS) {
+        return 'Tap the Share button, then Add to Home Screen. The app keeps its own copy of the binder, made the first time you open it (with a connection).';
+    }
+    if (android && firefox) {
+        return "Open Firefox's menu (the three dots) and tap Add app to Home screen. When you open the app, it fetches everything it needs to work offline.";
+    }
+    if (android) {
+        return "Open your browser's menu (the three dots) and tap Install app or Add to Home screen. If the app is already installed, open it from your home screen.";
+    }
+    if (safariMac) {
+        return 'In Safari, choose File, then Add to Dock.';
+    }
+    if (firefox) {
+        return "Look in Firefox's menu for an option to add the binder as an app. If there is none, the binder works in the browser as it is, and offline after your first visit; Chrome, Edge or Safari can install it.";
+    }
+    return "Your browser did not offer an install. Look in its menu for Install app or Add to Home screen. If the app is already installed, open it from your home screen or app list.";
 }
     
 </script>
@@ -128,4 +156,14 @@ If you have not already installed our pwa, check if your browser (and launcher i
   denyButtonText="I'll use the website as is."
   denyClick='showInstallModal = !showInstallModal'
   optionalContent=hideButton
+%}
+
+{% include modal.html
+  showCriteria='showInstallHelp'
+  modalTitle='How to install'
+  modalMessage='<span x-text="installHelp"></span>'
+  acceptButtonText='Got it'
+  acceptClick='showInstallHelp = false'
+  denyButtonText='Hide the install button'
+  denyClick='showInstallHelp = false, hideInstallButton = true'
 %}
