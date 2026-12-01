@@ -21,7 +21,7 @@
             :aria-expanded="showHamburger"
             aria-controls="hamburger-menu">
         <span class="sr-only">show main menu</span>
-        <div class="block w-5 absolute left-1/2 top-1/2  transform  -translate-x-1/2 -translate-y-1/2">
+        <div class="block w-6 h-0.5 absolute left-1/2 top-1/2  transform  -translate-x-1/2 -translate-y-1/2">
             <span class="block absolute h-0.5 w-6 bg-current transform transition duration-500" :class="{'rotate-45': showHamburger,' -translate-y-1.5': !showHamburger }"></span>
             <span class="block absolute  h-0.5 w-6 bg-current transform transition duration-500" :class="{'opacity-0': showHamburger } "></span>
             <span class="block absolute  h-0.5 w-6 bg-current transform  transition duration-500" :class="{'-rotate-45': showHamburger, ' translate-y-1.5': !showHamburger}"></span>

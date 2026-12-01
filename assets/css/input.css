@@ -267,6 +267,8 @@ form[aria-busy="true"] button {
 
 /* Search highlight */
 mark.search-highlight { background: #fde68a; padding: 0.1rem 0.2rem; border-radius: 0.15rem; }
+/* A rules search hit shown in the page (rules-book.js, _flash). */
+::highlight(rules-hit) { background-color: #fde68a; }
 
 /* TOC modal links (amber-50 surface): dark sienna text, kip-red hover,
    emerald active highlight, goldenrod connector rail for h3 sub-items. */

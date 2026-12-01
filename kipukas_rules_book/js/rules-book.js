@@ -27,10 +27,11 @@ document.addEventListener('alpine:init', () => {
     // ── Search ────────────────────────────────────────────────
     searchQuery: '',
     searchResults: [],
-    searchIndex: [],
     showSearchResults: false,
     showSearchBar: false,
+    searchSummary: '',
     _searchDebounce: null,
+    _flashTimer: null,
 
     // ── Chat (Kippa) ──────────────────────────────────────────
     chatOpen: false,
@@ -66,9 +67,6 @@ document.addEventListener('alpine:init', () => {
       // Start the toolbar idle-ghost timer (mobile only)
       this.pokeToolbar();
 
-      // Load search index (generated at build time)
-      this.loadSearchIndex();
-
       // Probe for pre-built PDF
       fetch('kipukas_rules.pdf', { method: 'HEAD' })
         .then((r) => {
@@ -78,10 +76,10 @@ document.addEventListener('alpine:init', () => {
           this.pdfAvailable = false;
         });
 
-      // Handle initial hash
+      // Handle initial hash (no fade: the page is only just shown)
       if (globalThis.location.hash) {
         const id = globalThis.location.hash.slice(1);
-        setTimeout(() => this.scrollTo(id), 150);
+        setTimeout(() => this.scrollTo(id, { fade: false }), 150);
       }
 
       // Prevent outer page scroll — only #content-scroll should scroll
@@ -184,14 +182,59 @@ document.addEventListener('alpine:init', () => {
       }, 4000);
     },
 
-    scrollTo(targetId) {
+    // Going to a place in the rules: the text fades out, the pane jumps there,
+    // and the text fades back in. The rules' pictures load lazily and carry no
+    // size, so the page grows as they arrive: a smooth scroll aimed where a
+    // heading was when it was tapped stopped short of it. After the jump the
+    // place is held while the page's height still changes (the pictures
+    // around it loading), until the reader scrolls or a few seconds pass.
+    // `top` gives the place's offset from the pane's top as the page now is.
+    _hold: null,
+
+    _jumpTo(top, { fade = true } = {}) {
+      const pane = document.getElementById('content-scroll');
+      const content = document.getElementById('rules-content');
+      if (!pane || !content) return;
+      if (this._hold) this._hold();
+      const still = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const place = () => {
+        pane.scrollTop = Math.max(0, top(pane) + pane.scrollTop);
+      };
+      const land = () => {
+        place();
+        content.style.opacity = '';
+        const watcher = new ResizeObserver(place);
+        watcher.observe(content);
+        const stop = () => {
+          watcher.disconnect();
+          clearTimeout(timer);
+          for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+            pane.removeEventListener(kind, stop);
+          }
+          if (this._hold === stop) this._hold = null;
+        };
+        const timer = setTimeout(stop, 4000);
+        for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+          pane.addEventListener(kind, stop, { passive: true });
+        }
+        this._hold = stop;
+      };
+      if (!fade || still) {
+        land();
+        return;
+      }
+      content.style.transition = 'opacity 150ms ease';
+      content.style.opacity = '0';
+      setTimeout(land, 160);
+    },
+
+    scrollTo(targetId, options = {}) {
       const target = document.getElementById(targetId);
       if (!target) return;
-      const scrollContainer = document.getElementById('content-scroll');
-      const containerRect = scrollContainer.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const offset = targetRect.top - containerRect.top + scrollContainer.scrollTop;
-      scrollContainer.scrollTo({ top: offset, behavior: 'smooth' });
+      this._jumpTo(
+        (pane) => target.getBoundingClientRect().top - pane.getBoundingClientRect().top,
+        options,
+      );
 
       // Brief highlight
       target.style.background = '#fef3c7';
@@ -212,40 +255,104 @@ document.addEventListener('alpine:init', () => {
     // Search
     // ══════════════════════════════════════════════════════════
 
-    loadSearchIndex() {
-      fetch('js/search-index.json')
-        .then((r) => r.json())
-        .then((data) => {
-          this.searchIndex = data;
-        })
-        .catch(() => {
-          // Fallback: build index from DOM (dev mode without build)
-          this.buildIndexFromDOM();
-        });
-    },
-
-    buildIndexFromDOM() {
-      const content = document.getElementById('rules-content');
-      if (!content) return;
-      const allHeaders = content.querySelectorAll('h2, h3');
-      this.searchIndex = [];
-      allHeaders.forEach((header) => {
-        const id = header.id || '';
-        const title = header.textContent.replace('#', '').trim();
-        if (!title) return;
-        let text = '';
-        let sibling = header.nextElementSibling;
-        while (sibling && !sibling.matches('h2, h3')) {
-          text += ' ' + sibling.textContent;
-          sibling = sibling.nextElementSibling;
-        }
-        this.searchIndex.push({ id, title, text: text.trim() });
-      });
-    },
-
     onSearchInput() {
       clearTimeout(this._searchDebounce);
       this._searchDebounce = setTimeout(() => this.performSearch(), 200);
+    },
+
+    // The search reads the page itself: the rules' text as one string, its
+    // runs of white space made one space, with the text node and offset each
+    // character came from, so a hit can be found again in the page and
+    // shown where it is. Built at the first search.
+    _text: null,
+
+    _buildText() {
+      const content = document.getElementById('rules-content');
+      const nodes = [];
+      const nodeOf = [];
+      const offsetOf = [];
+      const sections = []; // { at, id, title }: where each h2/h3 begins
+      let text = '';
+      let lastBlock = null;
+      const block = (el) => el.closest('p, li, h1, h2, h3, h4, td, th, blockquote, pre, div');
+      // Text, and the line breaks between it; never what is in a script or a
+      // drawing, nor a heading's "#" link.
+      const walker = document.createTreeWalker(
+        content,
+        NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+        {
+          acceptNode: (n) =>
+            n.nodeType === 1 &&
+              (n.matches('script, style, svg, template') || n.matches('a.header-anchor'))
+              ? NodeFilter.FILTER_REJECT
+              : NodeFilter.FILTER_ACCEPT,
+        },
+      );
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (node.nodeType === 1) {
+          if (node.tagName === 'BR' && text && text[text.length - 1] !== ' ') {
+            text += ' ';
+            nodeOf.push(nodeOf[nodeOf.length - 1]);
+            offsetOf.push(offsetOf[offsetOf.length - 1]);
+          }
+          continue;
+        }
+        const raw = node.nodeValue;
+        if (!raw) continue;
+        const here = block(node.parentElement);
+        const heading = node.parentElement.closest('h2[id], h3[id]');
+        if (heading && (sections.length === 0 || sections[sections.length - 1].id !== heading.id)) {
+          sections.push({
+            at: text.length,
+            id: heading.id,
+            title: heading.textContent.replace('#', '').trim(),
+          });
+        }
+        // A new block of text is a new word: no hit runs from one into the next.
+        if (here !== lastBlock && text && text[text.length - 1] !== ' ') {
+          text += ' ';
+          nodeOf.push(nodeOf[nodeOf.length - 1]);
+          offsetOf.push(offsetOf[offsetOf.length - 1]);
+        }
+        lastBlock = here;
+        const n = nodes.push(node) - 1;
+        for (let i = 0; i < raw.length; i++) {
+          const white = /\s/.test(raw[i]);
+          if (white && (text === '' || text[text.length - 1] === ' ')) continue;
+          text += white ? ' ' : raw[i];
+          nodeOf.push(n);
+          offsetOf.push(i);
+        }
+      }
+      return { text, lower: text.toLowerCase(), nodes, nodeOf, offsetOf, sections };
+    },
+
+    _sectionAt(at) {
+      const { sections } = this._text;
+      let found = sections[0] || { id: '', title: '' };
+      for (const s of sections) {
+        if (s.at > at) break;
+        found = s;
+      }
+      return found;
+    },
+
+    _snippet(start, end, marks) {
+      const { text } = this._text;
+      const from = Math.max(0, start - 50);
+      const to = Math.min(text.length, end + 90);
+      const escape = (s) =>
+        s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let out = '';
+      let at = from;
+      for (const [a, b] of marks.filter(([a, b]) => a >= from && b <= to)) {
+        if (a < at) continue;
+        out += escape(text.slice(at, a)) + '<mark class="search-highlight">' +
+          escape(text.slice(a, b)) + '</mark>';
+        at = b;
+      }
+      out += escape(text.slice(at, to));
+      return (from > 0 ? '…' : '') + out + (to < text.length ? '…' : '');
     },
 
     performSearch() {
@@ -255,49 +362,119 @@ document.addEventListener('alpine:init', () => {
         this.showSearchResults = false;
         return;
       }
-
-      const terms = q.toLowerCase().split(/\s+/).filter((t) => t.length > 1);
+      if (!this._text) this._text = this._buildText();
+      const { lower } = this._text;
+      const phrase = q.replace(/^"(.*)"$/, '$1').toLowerCase().replace(/\s+/g, ' ').trim();
+      const wordChar = (c) => c !== undefined && /[\p{L}\p{N}_]/u.test(c);
       const results = [];
 
-      this.searchIndex.forEach((section) => {
-        const haystack = (section.title + ' ' + section.text).toLowerCase();
-        const allMatch = terms.every((term) => haystack.includes(term));
-        if (!allMatch) return;
-
-        // Build snippet around first match
-        const fullText = section.title + ' ' + section.text;
-        const lowerFull = fullText.toLowerCase();
-        const firstIdx = lowerFull.indexOf(terms[0]);
-        const snippetStart = Math.max(0, firstIdx - 40);
-        const snippetEnd = Math.min(fullText.length, firstIdx + terms[0].length + 80);
-        let snippet = (snippetStart > 0 ? '...' : '') +
-          fullText.slice(snippetStart, snippetEnd) +
-          (snippetEnd < fullText.length ? '...' : '');
-
-        // Highlight terms
-        terms.forEach((term) => {
-          const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-          snippet = snippet.replace(regex, '<mark class="search-highlight">$1</mark>');
+      // 1. Every place the words appear as typed, in the order of the rules:
+      // as whole words if they appear so anywhere ("is" is not "this"), else
+      // as the start of a word (a word still being typed), else anywhere.
+      const found = { whole: [], start: [], any: [] };
+      for (let at = lower.indexOf(phrase); at !== -1; at = lower.indexOf(phrase, at + 1)) {
+        const end = at + phrase.length;
+        const startsWord = !wordChar(phrase[0]) || !wordChar(lower[at - 1]);
+        const endsWord = !wordChar(phrase[phrase.length - 1]) || !wordChar(lower[end]);
+        found[startsWord && endsWord ? 'whole' : startsWord ? 'start' : 'any'].push([at, end]);
+      }
+      const exact = found.whole.length ? found.whole : found.start.length ? found.start : found.any;
+      for (const [at, end] of exact) {
+        const section = this._sectionAt(at);
+        results.push({
+          key: `x${at}`,
+          id: section.id,
+          title: section.title,
+          snippet: this._snippet(at, end, [[at, end]]),
+          start: at,
+          end,
         });
+      }
+      this.searchSummary = exact.length
+        ? `${exact.length} ${exact.length === 1 ? 'place' : 'places'} with “${phrase}”`
+        : '';
 
-        results.push({ id: section.id, title: section.title, snippet });
-      });
+      // 2. For a query of several words, the sections with all of its words
+      // (small words such as "is" and "the" left out), whole words, where
+      // the words do not also stand together as typed.
+      const small = new Set(
+        ('a an and are as at be by can do does for from has have i if in into is it its my ' +
+          'no not of on or so that the their them then there they this to was what when where ' +
+          'which who will with you your').split(' '),
+      );
+      const words = phrase.split(' ').filter((w) => w.length > 1 && !small.has(w));
+      if (words.length > 1 || (words.length === 1 && phrase.includes(' '))) {
+        const { sections } = this._text;
+        const withPhrase = new Set(exact.map(([at]) => this._sectionAt(at).id));
+        sections.forEach((s, i) => {
+          if (withPhrase.has(s.id)) return;
+          const body = lower.slice(s.at, i + 1 < sections.length ? sections[i + 1].at : lower.length);
+          const marks = [];
+          for (const w of words) {
+            const hits = [];
+            for (let i = body.indexOf(w); i !== -1; i = body.indexOf(w, i + 1)) {
+              if (!wordChar(body[i - 1]) && !wordChar(body[i + w.length])) hits.push(i);
+            }
+            if (!hits.length) return;
+            for (const i of hits) marks.push([s.at + i, s.at + i + w.length]);
+          }
+          marks.sort((a, b) => a[0] - b[0]);
+          const [at, end] = marks[0];
+          results.push({
+            key: `w${s.at}`,
+            id: s.id,
+            title: s.title,
+            snippet: this._snippet(at, end, marks),
+            start: at,
+            end,
+            words: true,
+          });
+        });
+      }
 
-      this.searchResults = results.slice(0, 15);
+      this.searchResults = results;
       this.showSearchResults = true;
     },
 
-    selectSearchResult(id) {
-      this.scrollTo(id);
-      history.replaceState(null, '', `#${id}`);
+    selectSearchResult(r) {
+      const { nodes, nodeOf, offsetOf } = this._text;
+      const range = document.createRange();
+      range.setStart(nodes[nodeOf[r.start]], offsetOf[r.start]);
+      range.setEnd(nodes[nodeOf[r.end - 1]], offsetOf[r.end - 1] + 1);
+      // The hit a third of the way down the pane, held there as the page settles.
+      this._jumpTo((pane) =>
+        range.getBoundingClientRect().top - pane.getBoundingClientRect().top -
+        pane.clientHeight / 3
+      );
+      this._flash(range);
+      if (r.id) history.replaceState(null, '', `#${r.id}`);
       this.searchQuery = '';
       this.searchResults = [];
       this.showSearchResults = false;
     },
 
+    // Mark the hit in the page for a few seconds: a highlight of the range
+    // where the browser has them, else the paragraph it is in.
+    _flash(range) {
+      if (globalThis.CSS && CSS.highlights && globalThis.Highlight) {
+        CSS.highlights.set('rules-hit', new Highlight(range));
+        clearTimeout(this._flashTimer);
+        this._flashTimer = setTimeout(() => CSS.highlights.delete('rules-hit'), 4000);
+        return;
+      }
+      const el = range.startContainer.parentElement.closest('p, li, td, th, blockquote, h2, h3, h4') ||
+        range.startContainer.parentElement;
+      el.style.transition = 'background 0.3s';
+      el.style.background = '#fde68a';
+      setTimeout(() => {
+        el.style.background = '';
+      }, 3000);
+    },
+
     clearSearch() {
       this.searchQuery = '';
       this.searchResults = [];
+      this.searchSummary = '';
       this.showSearchResults = false;
     },
 

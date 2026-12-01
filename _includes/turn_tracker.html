@@ -6,9 +6,8 @@
      visual. Its view is drawn each time it opens.
      In a room the button and popover hide and multiplayer_turn_tool.html takes
      over; the list stays, and the engine fills it with the room's timers. -->
-<div x-data="{ showTurnTracker: false }">
+<div x-data="{ showTurnTracker: false }" x-show="!$store.room.inRoom" x-cloak>
     <button @click="showTurnTracker = !showTurnTracker"
-        x-show="!$store.room.inRoom" x-cloak
         x-ref="turnTracker" aria-label="Turn Timer" class="toolbar-tile">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
             class="toolbar-tile-icon stroke-kip-drk-goldenrod hover:stroke-kip-red">

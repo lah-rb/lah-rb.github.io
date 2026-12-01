@@ -68,7 +68,7 @@
                     class="toolbar-tile text-kip-drk-goldenrod hover:text-kip-red relative"
                     title="Site menu" aria-label="Site menu">
                 <span class="sr-only">Site menu</span>
-                <div class="block w-5 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <div class="block w-6 h-0.5 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
                     <span class="block absolute h-0.5 w-6 bg-current transform transition duration-500" :class="{'rotate-45': showHamburger,'-translate-y-1.5': !showHamburger }"></span>
                     <span class="block absolute h-0.5 w-6 bg-current transform transition duration-500" :class="{'opacity-0': showHamburger }"></span>
                     <span class="block absolute h-0.5 w-6 bg-current transform transition duration-500" :class="{'-rotate-45': showHamburger,'translate-y-1.5': !showHamburger}"></span>
@@ -128,10 +128,16 @@
                     <template x-if="searchResults.length === 0 && searchQuery.length >= 2">
                         <div class="p-4 text-center text-slate-500 text-sm">No results found</div>
                     </template>
-                    <template x-for="r in searchResults" :key="r.id">
-                        <button @click="selectSearchResult(r.id); showSearchBar = false"
+                    <template x-if="searchSummary">
+                        <div class="px-4 pt-3 pb-1 text-xs font-semibold text-kip-drk-goldenrod" x-text="searchSummary"></div>
+                    </template>
+                    <template x-for="r in searchResults" :key="r.key">
+                        <button @click="selectSearchResult(r); showSearchBar = false"
                                 class="block w-full text-left px-4 py-3 hover:bg-emerald-50 border-b border-emerald-100 last:border-0 transition-colors">
-                            <div class="font-semibold text-kip-drk-sienna text-sm" x-text="r.title"></div>
+                            <div class="font-semibold text-kip-drk-sienna text-sm">
+                                <span x-text="r.title"></span>
+                                <span x-show="r.words" class="font-normal text-slate-500"> · all the words</span>
+                            </div>
                             <div class="text-xs text-slate-600 mt-1 leading-relaxed" x-html="r.snippet"></div>
                         </button>
                     </template>

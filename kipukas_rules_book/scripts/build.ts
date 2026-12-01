@@ -11,7 +11,7 @@
  *   4. Copy app JS (rules-book.js) → dist/js/
  *   5. Copy print CSS → dist/css/
  *   6. Pre-render rules.md → HTML and inject into index.html
- *   7. Generate search index JSON → dist/js/search-index.json
+ *   7. (No search index since 2026-11-30: the search reads the page itself)
  *   8. Copy images/ → dist/images/ (if exists)
  *   9. Process index.html → dist/index.html (rewrite refs, inject content)
  *  10. Copy rules.html → dist/rules.html (the forward from the rules' old address)
@@ -243,40 +243,8 @@ console.log(
   } KB)`,
 );
 
-// ── 7. Generate search index JSON ────────────────────────────
-
-console.log('🔍  Generating search index...');
-
-interface SearchEntry {
-  id: string;
-  title: string;
-  text: string;
-}
-
-const searchIndex: SearchEntry[] = [];
-const allHeaders = contentEl.querySelectorAll('h2, h3');
-
-allHeaders.forEach((header) => {
-  const id = header.id || '';
-  const title = header.textContent?.replace('#', '').trim() || '';
-  if (!title) return;
-
-  // Gather text between this header and the next
-  let text = '';
-  let sibling = header.nextElementSibling;
-  while (sibling && !sibling.matches('h2, h3')) {
-    text += ' ' + (sibling.textContent || '');
-    sibling = sibling.nextElementSibling;
-  }
-
-  searchIndex.push({ id, title, text: text.trim() });
-});
-
-const searchIndexPath = join(DIST, 'js', 'search-index.json');
-ensureDirSync(dirname(searchIndexPath));
-Deno.writeTextFileSync(searchIndexPath, JSON.stringify(searchIndex));
-const indexSizeKB = (JSON.stringify(searchIndex).length / 1024).toFixed(1);
-console.log(`   → ${searchIndex.length} sections indexed (${indexSizeKB} KB)`);
+// ── 7. (No search index: the page's search reads the page itself,
+//        js/rules-book.js performSearch.)
 
 // ── 8. Copy images/ (if exists) ─────────────────────────────
 
