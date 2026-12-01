@@ -284,8 +284,8 @@
                     </svg>
                 </button>
                 <div class="w-2 h-2 rounded-full"
-                     :class="chatConnected ? 'bg-green-500' : 'bg-gray-400'"
-                     :title="chatConnected ? 'Connected' : 'Disconnected'"></div>
+                     :class="[chatOnline ? 'bg-green-500' : 'bg-gray-400', chatStreaming ? 'animate-pulse' : '']"
+                     :title="chatOnline ? (chatStreaming ? 'Kippa is answering' : 'Online') : 'Offline'"></div>
             </div>
 
             <div class="relative flex-1 flex flex-col min-h-0">
@@ -344,12 +344,12 @@
             <!-- Chat input -->
             <form @submit.prevent="sendMessage()" class="border-t border-emerald-200 p-3 flex gap-2 shrink-0">
                 <input type="text" x-model="chatInput" placeholder="Ask Kippa..."
-                    :placeholder="chatConnected ? 'Ask Kippa...' : 'Connecting...'"
-                    :disabled="!chatConnected"
+                    :placeholder="chatOnline ? 'Ask Kippa...' : 'Offline'"
+                    :disabled="!chatOnline"
                     class="flex-1 bg-white border border-emerald-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-emerald-600 disabled:opacity-50"
                     autocomplete="off">
                 <button type="submit"
-                    :disabled="!chatConnected || chatStreaming"
+                    :disabled="!chatOnline || chatStreaming"
                     class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     x-text="chatStreaming ? '...' : 'Send'">Send</button>
             </form>

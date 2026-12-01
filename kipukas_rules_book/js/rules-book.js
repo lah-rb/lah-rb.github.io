@@ -93,7 +93,9 @@ document.addEventListener('alpine:init', () => {
     chatOpen: false,
     messages: [],
     chatInput: '',
-    chatConnected: false,
+    // Whether the browser is online: a question opens its own connection to
+    // Kippa when it is sent (see _streamCompletion), so there is none to watch.
+    chatOnline: typeof navigator === 'undefined' ? true : navigator.onLine,
     chatStreaming: false,
     // What the server says beside an answer (it is taking longer). Never part
     // of the answer's text, and gone as soon as the answer starts or ends.
@@ -101,6 +103,7 @@ document.addEventListener('alpine:init', () => {
     // True once the server has refused the `notice` field: a server from
     // before it. The stream is then asked for as it always was.
     _noNotice: false,
+    // The connection of the question being answered (none between questions).
     _ws: null,
     _subscriptionId: 0,
     // The conversation shown, as kept in the history (null: not saved yet).
@@ -109,8 +112,6 @@ document.addEventListener('alpine:init', () => {
     showHistory: false,
     historyList: [],
     _clearArmed: false,
-    _wsReconnectAttempts: 0,
-    _maxReconnectAttempts: 5,
 
     // ── Print ─────────────────────────────────────────────────
     pdfAvailable: false,
@@ -143,6 +144,13 @@ document.addEventListener('alpine:init', () => {
         const id = globalThis.location.hash.slice(1);
         setTimeout(() => this.scrollTo(id, { fade: false }), 150);
       }
+
+      globalThis.addEventListener('online', () => {
+        this.chatOnline = true;
+      });
+      globalThis.addEventListener('offline', () => {
+        this.chatOnline = false;
+      });
 
       // Prevent outer page scroll — only #content-scroll should scroll
       globalThis.addEventListener(
@@ -610,9 +618,7 @@ document.addEventListener('alpine:init', () => {
     toggleChat() {
       this.chatOpen = !this.chatOpen;
       if (this.chatOpen && this.messages.length === 0) this._loadCurrentChat();
-      if (this.chatOpen && !this._ws) {
-        this.initWebSocket();
-      }
+      if (this.chatOpen && !navigator.onLine) this._offlineNote();
     },
 
     // ── Chat history ──────────────────────────────────────────
@@ -765,56 +771,17 @@ document.addEventListener('alpine:init', () => {
       return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     },
 
-    initWebSocket() {
-      if (!navigator.onLine) {
-        this.messages.push({
-          text:
-            'Kippa is unavailable offline. Search the rules or browse the table of contents instead!',
-          isUser: false,
-          streaming: false,
-          isNote: true,
-        });
-        return;
-      }
-
-      const wsUrl = 'wss://kippa.kipukas.us/graphql';
-      if (
-        this._ws?.readyState === WebSocket.OPEN || this._ws?.readyState === WebSocket.CONNECTING
-      ) {
-        return;
-      }
-
-      this._ws = new WebSocket(wsUrl, 'graphql-transport-ws');
-
-      this._ws.onopen = () => {
-        this._ws.send(JSON.stringify({ type: 'connection_init' }));
-      };
-
-      this._ws.onmessage = (event) => {
-        const msg = JSON.parse(event.data);
-        if (msg.type === 'connection_ack') {
-          this.chatConnected = true;
-          this._wsReconnectAttempts = 0;
-          // The conversation stays as it is across a reconnect (it is kept in
-          // the history); only an empty chat gets the greeting.
-          if (this.messages.length === 0) this._greet();
-        } else if (msg.type === 'connection_error') {
-          this.chatConnected = false;
-        }
-      };
-
-      this._ws.onerror = () => {
-        this.chatConnected = false;
-      };
-
-      this._ws.onclose = () => {
-        this.chatConnected = false;
-        if (this._wsReconnectAttempts < this._maxReconnectAttempts) {
-          this._wsReconnectAttempts++;
-          const delay = Math.min(1000 * Math.pow(2, this._wsReconnectAttempts - 1), 30000);
-          setTimeout(() => this.initWebSocket(), delay);
-        }
-      };
+    _offlineNote() {
+      const last = this.messages[this.messages.length - 1];
+      if (last && last.isNote && last.offline) return;
+      this.messages.push({
+        text:
+          'Kippa is unavailable offline. Search the rules or browse the table of contents instead!',
+        isUser: false,
+        streaming: false,
+        isNote: true,
+        offline: true,
+      });
     },
 
     async sendMessage() {
@@ -845,9 +812,11 @@ document.addEventListener('alpine:init', () => {
           streaming: false,
           isNote: true,
         });
-      } catch {
+      } catch (err) {
         this.messages.push({
-          text: 'Sorry, something went wrong. Please try again.',
+          text: err && err.dropped
+            ? 'The connection was lost before Kippa finished. Please ask again.'
+            : 'Sorry, something went wrong. Please try again.',
           isUser: false,
           streaming: false,
           isNote: true,
@@ -859,12 +828,35 @@ document.addEventListener('alpine:init', () => {
       }
     },
 
-    /** One try at an answer: the stream, or HTTP if the stream fails. Resolves
-     * to the answer's text ('' when none came). */
-    _ask(prompt) {
-      return this._streamCompletion(prompt)
-        .catch(() => this._sendHTTP(prompt))
-        .then((result) => result?.text ?? '');
+    /** One try at an answer. Streamed on a connection of its own; if that
+     * connection is lost before the answer is complete, the partial answer is
+     * taken away and the question asked once more on a fresh connection; if
+     * streaming fails again, it is asked over HTTP. Resolves to the answer's
+     * text ('' when none came); rejects (err.dropped) when every way failed
+     * after a lost connection. */
+    async _ask(prompt) {
+      let dropped = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          return (await this._streamCompletion(prompt)).text;
+        } catch (err) {
+          if (err && err.notice) {
+            attempt--; // a server from before the notice: asked again without it
+            continue;
+          }
+          if (err && err.dropped) {
+            dropped = err;
+            if (attempt === 0) this.chatNotice = 'The connection dropped. Asking again…';
+            continue;
+          }
+          break;
+        }
+      }
+      try {
+        return (await this._sendHTTP(prompt)).text ?? '';
+      } catch (err) {
+        throw dropped || err;
+      }
     },
 
     /**
@@ -892,61 +884,121 @@ document.addEventListener('alpine:init', () => {
       return context;
     },
 
+    /** Stream one answer on a connection opened for it and closed when it is
+     * done, so no connection is held between questions. While the answer is
+     * coming the connection is kept alive and watched: a ping every 15 s, and
+     * a connection that does not answer one within 10 s, or closes, is lost
+     * (err.dropped). Resolves to { text }. */
     _streamCompletion(prompt) {
       return new Promise((resolve, reject) => {
-        if (!this.chatConnected || this._ws?.readyState !== WebSocket.OPEN) {
-          reject(new Error('WebSocket not connected'));
+        let ws;
+        try {
+          ws = new WebSocket('wss://kippa.kipukas.us/graphql', 'graphql-transport-ws');
+        } catch (err) {
+          reject(err);
           return;
         }
-
-        const currentSubId = (++this._subscriptionId).toString();
-        let accumulatedText = '';
+        this._ws = ws;
+        const id = (++this._subscriptionId).toString();
+        let text = '';
         let msgIndex = -1;
         let settled = false;
-        let timer = null;
-        const originalOnMessage = this._ws.onmessage;
+        let subscribed = false;
+        let capTimer = null;
+        let pingTimer = null;
+        let pongTimer = null;
 
-        // Every way out goes through here: the timer stopped, the socket's
-        // own handler back in place, the notice gone.
-        const settle = (fn, value) => {
+        const lost = () => Object.assign(new Error('The connection was lost'), { dropped: true });
+
+        // Every way out goes through here: the timers stopped, the connection
+        // closed, the notice gone. A partial answer from a lost connection is
+        // taken away (the question is asked again, or the asker told).
+        const finish = (fn, value) => {
           if (settled) return;
           settled = true;
-          clearTimeout(timer);
-          this._ws.onmessage = originalOnMessage;
+          clearTimeout(capTimer);
+          clearInterval(pingTimer);
+          clearTimeout(pongTimer);
           this.chatNotice = '';
-          if (msgIndex >= 0) this.messages[msgIndex].streaming = false;
+          if (msgIndex >= 0) {
+            if (fn === reject) this.messages.splice(msgIndex, 1);
+            else this.messages[msgIndex].streaming = false;
+          }
+          try {
+            if (ws.readyState === WebSocket.OPEN && subscribed) {
+              ws.send(JSON.stringify({ id, type: 'complete' }));
+            }
+            if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
+              ws.close(1000);
+            }
+          } catch (_) { /* closing anyway */ }
+          if (this._ws === ws) this._ws = null;
           fn(value);
         };
 
-        // Stop listening two minutes after asking, with whatever has come.
-        const listen = () => {
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            if (settled) return;
-            this._ws.send(JSON.stringify({ id: currentSubId, type: 'complete' }));
-            settle(resolve, { text: accumulatedText });
-          }, 120000);
+        // The longest wait for an answer: the server gives one up after ten
+        // minutes. Started again when the server says it is asking again.
+        const cap = () => {
+          clearTimeout(capTimer);
+          capTimer = setTimeout(() => {
+            if (text.trim()) finish(resolve, { text });
+            else finish(reject, lost());
+          }, 660000);
         };
 
         const refused = (message) => {
           if (!this._noNotice && /notice/.test(message)) {
-            // A server from before the notice: ask as it always was asked.
-            this._noNotice = true;
-            settled = true;
-            clearTimeout(timer);
-            this._ws.onmessage = originalOnMessage;
-            this._streamCompletion(prompt).then(resolve, reject);
+            this._noNotice = true; // a server from before the notice
+            finish(reject, Object.assign(new Error(message), { notice: true }));
             return;
           }
-          settle(reject, new Error(message || 'Subscription error'));
+          finish(reject, new Error(message || 'Subscription error'));
         };
 
-        this._ws.onmessage = (event) => {
-          const msg = JSON.parse(event.data);
-          if (msg.id !== currentSubId) {
-            originalOnMessage(event);
+        ws.onopen = () => ws.send(JSON.stringify({ type: 'connection_init' }));
+
+        ws.onmessage = (event) => {
+          let msg;
+          try {
+            msg = JSON.parse(event.data);
+          } catch (_) {
             return;
           }
+          switch (msg.type) {
+            case 'connection_ack':
+              subscribed = true;
+              ws.send(JSON.stringify({
+                id,
+                type: 'subscribe',
+                payload: {
+                  query: `subscription { streamCompletion(request: { prompt: ${
+                    JSON.stringify(prompt)
+                  } }, useTools: true) { text isComplete${this._noNotice ? '' : ' notice'} } }`,
+                },
+              }));
+              cap();
+              pingTimer = setInterval(() => {
+                try {
+                  ws.send(JSON.stringify({ type: 'ping' }));
+                } catch (_) {
+                  finish(reject, lost());
+                  return;
+                }
+                clearTimeout(pongTimer);
+                pongTimer = setTimeout(() => finish(reject, lost()), 10000);
+              }, 15000);
+              return;
+            case 'pong':
+              clearTimeout(pongTimer);
+              return;
+            case 'ping':
+              ws.send(JSON.stringify({ type: 'pong' }));
+              return;
+            case 'connection_error':
+              finish(reject, new Error('Kippa refused the connection'));
+              return;
+          }
+          if (msg.id !== id) return;
           switch (msg.type) {
             case 'next': {
               if (msg.payload?.errors?.length) {
@@ -957,28 +1009,21 @@ document.addEventListener('alpine:init', () => {
               if (!chunk) break;
               if (chunk.notice) {
                 // The first try came back with nothing and the server is
-                // asking again: say so, and give that try its two minutes.
+                // asking again: say so, and give that try its time.
                 this.chatNotice = chunk.notice;
-                listen();
+                cap();
               }
-              accumulatedText += chunk.text ?? '';
+              text += chunk.text ?? '';
               // No bubble until there is text to show: an answer that
               // comes back empty is asked again, not shown empty.
-              if (msgIndex === -1 && accumulatedText.trim()) {
+              if (msgIndex === -1 && text.trim()) {
                 this.chatNotice = '';
-                this.messages.push({
-                  text: accumulatedText,
-                  isUser: false,
-                  streaming: true,
-                });
+                this.messages.push({ text, isUser: false, streaming: true });
                 msgIndex = this.messages.length - 1;
               } else if (msgIndex >= 0) {
-                this.messages[msgIndex].text = accumulatedText;
+                this.messages[msgIndex].text = text;
               }
-              if (chunk.isComplete) {
-                this._ws.send(JSON.stringify({ id: currentSubId, type: 'complete' }));
-                settle(resolve, { text: accumulatedText });
-              }
+              if (chunk.isComplete) finish(resolve, { text });
               break;
             }
             case 'error': {
@@ -988,21 +1033,13 @@ document.addEventListener('alpine:init', () => {
             }
             case 'complete':
               // The server ended the stream without a last chunk.
-              settle(resolve, { text: accumulatedText });
+              finish(resolve, { text });
               break;
           }
         };
 
-        this._ws.send(JSON.stringify({
-          id: currentSubId,
-          type: 'subscribe',
-          payload: {
-            query: `subscription { streamCompletion(request: { prompt: ${
-              JSON.stringify(prompt)
-            } }, useTools: true) { text isComplete${this._noNotice ? '' : ' notice'} } }`,
-          },
-        }));
-        listen();
+        ws.onerror = () => { /* onclose follows */ };
+        ws.onclose = () => finish(reject, lost());
       });
     },
 
