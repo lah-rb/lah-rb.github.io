@@ -51,8 +51,8 @@
       x-data="rulesBook()"
       x-init="init()"
       @hashchange.window="handleHash()"
-      @keydown.meta.k.window.prevent="showSearchBar = true; $nextTick(() => { $refs.searchInput.focus(); $refs.searchInput.select(); })"
-      @keydown.ctrl.k.window.prevent="showSearchBar = true; $nextTick(() => { $refs.searchInput.focus(); $refs.searchInput.select(); })">
+      @keydown.meta.k.window.prevent="openSearch()"
+      @keydown.ctrl.k.window.prevent="openSearch()">
 
     <!-- Floating toolbar (mirrors the binder's mobile toolbar). Below lg the tiles
          fade to translucent ghosts after inactivity; a tap re-colors them (the
@@ -100,7 +100,7 @@
              @click.outside="showSearchBar = false; showSearchResults = false">
             <button x-ref="searchBtn" class="toolbar-tile" :class="{ 'toolbar-tile-active': showSearchBar }"
                     title="Search rules" aria-label="Search rules"
-                    @click="showSearchBar = !showSearchBar; if (showSearchBar) { $nextTick(() => $refs.searchInput.focus()) } else { clearSearch() }">
+                    @click="showSearchBar ? (showSearchBar = false, clearSearch()) : openSearch()">
                 <svg class="toolbar-tile-icon fill-none stroke-kip-drk-goldenrod hover:stroke-kip-red" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
@@ -136,6 +136,7 @@
                                 class="block w-full text-left px-4 py-3 hover:bg-emerald-50 border-b border-emerald-100 last:border-0 transition-colors">
                             <div class="font-semibold text-kip-drk-sienna text-sm">
                                 <span x-text="r.title"></span>
+                                <span x-show="r.heading" class="font-normal text-slate-500"> · heading</span>
                                 <span x-show="r.words" class="font-normal text-slate-500"> · all the words</span>
                             </div>
                             <div class="text-xs text-slate-600 mt-1 leading-relaxed" x-html="r.snippet"></div>

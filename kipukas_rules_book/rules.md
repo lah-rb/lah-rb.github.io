@@ -142,7 +142,7 @@ The slot numbers reference the territory numbers on the board. When cards are pl
 
 ## Diel Cycle and Turn Advancement {#diel_cycle}
 
-If you followed along up to this point, you should now be ready to play the game! Let’s go! The first 3 turns are predetermined to always be day, then night, then day to jump start the game. After these, the first thing the players need to do before every turn is roll the diel die. It has faces that show a sun (day), a moon (night), and lighting/wind (storm). This roll dictates the actions you can take over the course of this turn, as is detailed further in this section. If present, the numbers indicate the order actions are taken.  
+If you followed along up to this point, you should now be ready to play the game! Let’s go! The first 3 turns are predetermined to always be day, then night, then day to jump start the game. After these, the first thing the players need to do before every turn is roll the diel die. It has faces that show a sun (day), a moon (night), and lighting/wind (storm). Diel dice can vary; the standard one is a D6 with three day faces, two night faces and one storm face. This roll dictates the actions you can take over the course of this turn, as is detailed further in this section. If present, the numbers indicate the order actions are taken.  
   
 While it may seem counter intuitive for night not to follow day, don't think of the diel cycle die a being directly attached to hours of a day. Rather think of the roll as dictating the productivity of that day.  
   

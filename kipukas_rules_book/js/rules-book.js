@@ -136,7 +136,8 @@ document.addEventListener('alpine:init', () => {
         },
         {
           root: scrollContainer,
-          rootMargin: '-10% 0px -80% 0px',
+          // The top fifth of the pane: a heading landed 40px down counts.
+          rootMargin: '0px 0px -80% 0px',
           threshold: 0,
         },
       );
@@ -228,11 +229,27 @@ document.addEventListener('alpine:init', () => {
       setTimeout(land, 160);
     },
 
+    // How far below the pane's top a heading lands: clear of a phone's
+    // rounded corners and, where the page runs under it, the notch.
+    _landing() {
+      if (this._landingPx === undefined) {
+        const probe = document.createElement('div');
+        probe.style.cssText =
+          'position:fixed;top:0;visibility:hidden;height:env(safe-area-inset-top, 0px)';
+        document.body.appendChild(probe);
+        const safe = probe.getBoundingClientRect().height || 0;
+        probe.remove();
+        this._landingPx = 40 + safe;
+      }
+      return this._landingPx;
+    },
+
     scrollTo(targetId, options = {}) {
       const target = document.getElementById(targetId);
       if (!target) return;
       this._jumpTo(
-        (pane) => target.getBoundingClientRect().top - pane.getBoundingClientRect().top,
+        (pane) =>
+          target.getBoundingClientRect().top - pane.getBoundingClientRect().top - this._landing(),
         options,
       );
 
@@ -301,7 +318,11 @@ document.addEventListener('alpine:init', () => {
         if (!raw) continue;
         const here = block(node.parentElement);
         const heading = node.parentElement.closest('h2[id], h3[id]');
-        if (heading && (sections.length === 0 || sections[sections.length - 1].id !== heading.id)) {
+        const last = sections[sections.length - 1];
+        if (last && last.end === undefined && (!heading || heading.id !== last.id)) {
+          last.end = text.length; // the heading's own text ends here
+        }
+        if (heading && (!last || last.id !== heading.id)) {
           sections.push({
             at: text.length,
             id: heading.id,
@@ -324,6 +345,8 @@ document.addEventListener('alpine:init', () => {
           offsetOf.push(i);
         }
       }
+      const last = sections[sections.length - 1];
+      if (last && last.end === undefined) last.end = text.length;
       return { text, lower: text.toLowerCase(), nodes, nodeOf, offsetOf, sections };
     },
 
@@ -379,7 +402,10 @@ document.addEventListener('alpine:init', () => {
         found[startsWord && endsWord ? 'whole' : startsWord ? 'start' : 'any'].push([at, end]);
       }
       const exact = found.whole.length ? found.whole : found.start.length ? found.start : found.any;
-      for (const [at, end] of exact) {
+      // A hit in a heading comes before the hits in the text.
+      const inHeading = (at) => this._text.sections.some((s) => at >= s.at && at < s.end);
+      const ordered = [...exact.filter(([at]) => inHeading(at)), ...exact.filter(([at]) => !inHeading(at))];
+      for (const [at, end] of ordered) {
         const section = this._sectionAt(at);
         results.push({
           key: `x${at}`,
@@ -388,6 +414,7 @@ document.addEventListener('alpine:init', () => {
           snippet: this._snippet(at, end, [[at, end]]),
           start: at,
           end,
+          heading: inHeading(at),
         });
       }
       this.searchSummary = exact.length
@@ -434,9 +461,45 @@ document.addEventListener('alpine:init', () => {
 
       this.searchResults = results;
       this.showSearchResults = true;
+      this._remember(q);
+    },
+
+    // The last search, offered again when the search is opened: filled in
+    // and selected, so typing replaces it and Enter or a tap keeps it. Kept
+    // in this browser only.
+    _remember(q) {
+      try {
+        localStorage.setItem('rulesLastSearch', q);
+      } catch (_) { /* storage blocked */ }
+    },
+
+    openSearch() {
+      this.showSearchBar = true;
+      if (!this.searchQuery) {
+        let last = '';
+        try {
+          last = localStorage.getItem('rulesLastSearch') || '';
+        } catch (_) { /* storage blocked */ }
+        if (last) {
+          this.searchQuery = last;
+          this.performSearch();
+        }
+      }
+      this.$nextTick(() => {
+        this.$refs.searchInput.focus();
+        this.$refs.searchInput.select();
+      });
     },
 
     selectSearchResult(r) {
+      if (r.heading) {
+        this.scrollTo(r.id);
+        history.replaceState(null, '', `#${r.id}`);
+        this.searchQuery = '';
+        this.searchResults = [];
+        this.showSearchResults = false;
+        return;
+      }
       const { nodes, nodeOf, offsetOf } = this._text;
       const range = document.createRange();
       range.setStart(nodes[nodeOf[r.start]], offsetOf[r.start]);

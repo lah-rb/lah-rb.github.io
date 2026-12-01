@@ -275,6 +275,25 @@ try {
   const pdfStat = Deno.statSync(OUTPUT_PDF);
   const sizeMB = (pdfStat.size / (1024 * 1024)).toFixed(1);
   console.log(`   → ${sizeMB} MB\n`);
+
+  // ── 6b. Give the page's link to the PDF the PDF's fingerprint ──
+  // The live site's edge tells browsers to keep a .pdf for a year, and the
+  // PDF is no part of the service worker's precache, so a phone kept the old
+  // rules (2026-11-30). A link that changes with the PDF's bytes is a new
+  // address whenever the PDF changes.
+  const pageHtml = join(outputDir, 'index.html');
+  if (existsSync(pageHtml)) {
+    const digest = await crypto.subtle.digest('SHA-256', Deno.readFileSync(OUTPUT_PDF));
+    const v = Array.from(new Uint8Array(digest).slice(0, 6))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    const page = Deno.readTextFileSync(pageHtml);
+    const linked = page.replaceAll('href="kipukas_rules.pdf"', `href="kipukas_rules.pdf?v=${v}"`);
+    if (linked !== page) {
+      Deno.writeTextFileSync(pageHtml, linked);
+      console.log(`   → link: kipukas_rules.pdf?v=${v}\n`);
+    }
+  }
 } catch (err) {
   console.error('❌  WeasyPrint failed:', (err as Error).message);
   Deno.exit(1);
