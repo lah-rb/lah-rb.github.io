@@ -97,8 +97,10 @@ document.addEventListener('alpine:init', () => {
     // Kippa when it is sent (see _streamCompletion), so there is none to watch.
     chatOnline: typeof navigator === 'undefined' ? true : navigator.onLine,
     chatStreaming: false,
-    // What the server says beside an answer (it is taking longer). Never part
-    // of the answer's text, and gone as soon as the answer starts or ends.
+    // Where the answer has got to while no text comes: connecting here, then
+    // what the server says (waiting for a seat, warming up, thinking, looking
+    // up a card, taking longer). Never part of the answer's text; gone when
+    // text comes, and when the answer ends.
     chatNotice: '',
     // True once the server has refused the `notice` field: a server from
     // before it. The stream is then asked for as it always was.
@@ -161,12 +163,16 @@ document.addEventListener('alpine:init', () => {
         { passive: false },
       );
 
-      // Watch chat messages for auto-scroll
-      this.$watch('messages', () => {
+      // Watch chat messages for auto-scroll, and the notice under them
+      const toEnd = () => {
         this.$nextTick(() => {
           const el = this.$refs.chatMessages;
           if (el) el.scrollTop = el.scrollHeight;
         });
+      };
+      this.$watch('messages', toEnd);
+      this.$watch('chatNotice', (notice) => {
+        if (notice) toEnd();
       });
     },
 
@@ -899,6 +905,10 @@ document.addEventListener('alpine:init', () => {
           return;
         }
         this._ws = ws;
+        // Until the server answers the connection. Not over a word already
+        // standing (the connection dropped and the question is asked again).
+        const CONNECTING = 'Connecting...';
+        if (!this.chatNotice) this.chatNotice = CONNECTING;
         const id = (++this._subscriptionId).toString();
         let text = '';
         let msgIndex = -1;
@@ -967,6 +977,8 @@ document.addEventListener('alpine:init', () => {
           switch (msg.type) {
             case 'connection_ack':
               subscribed = true;
+              // The server says where the answer has got to from here on.
+              if (this.chatNotice === CONNECTING) this.chatNotice = '';
               ws.send(JSON.stringify({
                 id,
                 type: 'subscribe',
@@ -1008,16 +1020,18 @@ document.addEventListener('alpine:init', () => {
               const chunk = msg.payload?.data?.streamCompletion;
               if (!chunk) break;
               if (chunk.notice) {
-                // The first try came back with nothing and the server is
-                // asking again: say so, and give that try its time.
+                // Where the answer has got to (a seat awaited, thinking, a
+                // card looked up), or the server is asking again. Shown until
+                // text comes; and the server is at work, so the wait starts
+                // over.
                 this.chatNotice = chunk.notice;
                 cap();
               }
               text += chunk.text ?? '';
+              if (chunk.text && chunk.text.trim()) this.chatNotice = '';
               // No bubble until there is text to show: an answer that
               // comes back empty is asked again, not shown empty.
               if (msgIndex === -1 && text.trim()) {
-                this.chatNotice = '';
                 this.messages.push({ text, isUser: false, streaming: true });
                 msgIndex = this.messages.length - 1;
               } else if (msgIndex >= 0) {
