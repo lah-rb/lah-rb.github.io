@@ -328,11 +328,10 @@
                         <div class="chat-bubble rounded-xl px-3 py-2"
                              :class="{
                                  'bg-emerald-700 text-white rounded-br-sm': msg.isUser,
-                                 'bg-emerald-50 text-slate-900 border border-emerald-200 rounded-bl-sm': !msg.isUser,
-                                 'streaming-cursor': msg.streaming
+                                 'bg-emerald-50 text-slate-900 border border-emerald-200 rounded-bl-sm': !msg.isUser
                              }">
-                            <div class="markdown-content"
-                                 x-html="msg.isUser ? escapeHtml(msg.text) : renderChatMarkdown(msg.text)"></div>
+                            <!-- Drawn by paintAnswer: an answer's new text fades in as it comes -->
+                            <div class="markdown-content" x-effect="paintAnswer($el, msg)"></div>
                         </div>
                         <!-- How fast the answer was written, while the settings page's "Kippa's speed" is on -->
                         <p x-show="paceShown && msg.pace" x-cloak x-text="paceText(msg.pace)"

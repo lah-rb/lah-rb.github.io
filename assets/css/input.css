@@ -313,8 +313,11 @@ mark.search-highlight { background: #fde68a; padding: 0.1rem 0.2rem; border-radi
 .chat-bubble .markdown-content pre { background: rgba(0,0,0,0.07); padding: 0.5rem; border-radius: 0.25rem; overflow-x: auto; margin-bottom: 0.5rem; }
 .chat-bubble .markdown-content pre code { background: none; padding: 0; }
 .chat-bubble .markdown-content > :last-child { margin-bottom: 0; }
-.streaming-cursor::after { content: '▋'; animation: blink 1s infinite; color: #047857; }
-@keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+/* Kippa's answer as it comes: each new piece of its text fades in
+   (rules-book.js, paintAnswer, which sets how far into the fade a piece is).
+   Keep the length in step with FADE_MS there. */
+.chat-fade { animation: chat-fade-in 350ms ease-out both; }
+@keyframes chat-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* Rules book layout — lock outer scroll, only #content-scroll scrolls */
 .rules-book-layout { overflow: hidden; }
@@ -328,7 +331,7 @@ mark.search-highlight { background: #fde68a; padding: 0.1rem 0.2rem; border-radi
 
 /* ── Respect prefers-reduced-motion: neutralize animations/transitions ──
    Covers CSS animations (card-fade-in, skeleton-pulse, ghost-toolbar idle,
-   blink) and CSS transitions, including Alpine x-transition (CSS-driven). */
+   chat-fade-in) and CSS transitions, including Alpine x-transition (CSS-driven). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

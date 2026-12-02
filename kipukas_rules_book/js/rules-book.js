@@ -12,6 +12,52 @@
  * on (kipukas-server/src/settings.rs, KIPPA_SPEED). */
 const PACE_KEY = 'kipukas-kippa-speed';
 
+/** How long a piece of an answer takes to fade in: the length of the
+ * .chat-fade animation (assets/css/input.css). */
+const FADE_MS = 350;
+
+/** What paintAnswer knows of each answer it has drawn, by the element drawn
+ * into: the message, how much text the drawing held, the stretches of it
+ * still fading in. */
+const fading = new WeakMap();
+
+/**
+ * Wrap the text of `el` that lies in `stretches` (ranges of its text, each
+ * with the time it came) in spans that fade it in, each started as far into
+ * its fade as it is by `now`. Text that is only white space is left alone:
+ * there is nothing to see, and a span between a table's rows is no place
+ * for one.
+ */
+function fadeIn(el, stretches, now) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
+  let offset = 0;
+  for (const node of nodes) {
+    const start = offset;
+    offset += node.data.length;
+    const cuts = [];
+    for (const s of stretches) {
+      const from = Math.max(s.from, start);
+      const to = Math.min(s.to, offset);
+      if (from < to) cuts.push({ from: from - start, to: to - start, at: s.at });
+    }
+    // From the end back: splitting a text node keeps its first part, so
+    // what is still to be cut stays where it was.
+    cuts.sort((a, b) => b.from - a.from);
+    for (const cut of cuts) {
+      if (!node.data.slice(cut.from, cut.to).trim()) continue;
+      if (cut.to < node.data.length) node.splitText(cut.to);
+      const piece = cut.from > 0 ? node.splitText(cut.from) : node;
+      const span = document.createElement('span');
+      span.className = 'chat-fade';
+      span.style.animationDelay = `-${Math.round(now - cut.at)}ms`;
+      piece.parentNode.insertBefore(span, piece);
+      span.appendChild(piece);
+    }
+  }
+}
+
 /**
  * Kippa's chat history: this browser's conversations, in IndexedDB (database
  * "kippa", store "chats"). A chat is { id, title, created, updated, messages:
@@ -1159,6 +1205,42 @@ document.addEventListener('alpine:init', () => {
       }
       // Fallback: escape HTML and convert newlines
       return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
+    },
+
+    /**
+     * Draw a message into `el`: a question as typed, an answer as Markdown.
+     * While an answer comes in, the text each piece of it adds fades in.
+     *
+     * The answer is drawn whole again for every piece (its Markdown may
+     * change what came before, a table taking shape), so the new text is
+     * found by its place in what is drawn: how much text the drawing held
+     * the last time, and when each stretch beyond that came. A stretch still
+     * fading is wrapped in a span that fades it in, started as far into the
+     * fade as it already is, so drawing again does not start it over.
+     * Replaced the blinking cursor, 2026-12-02 (the owner: "the cursor
+     * blinking at the bottom is fairly bothersome").
+     */
+    paintAnswer(el, msg) {
+      const text = msg.text;
+      const streaming = msg.streaming;
+      el.innerHTML = msg.isUser ? this.escapeHtml(text) : this.renderChatMarkdown(text);
+      if (msg.isUser) return;
+      const now = performance.now();
+      const raw = globalThis.Alpine?.raw ? globalThis.Alpine.raw(msg) : msg;
+      let seen = fading.get(el);
+      if (!seen || seen.msg !== raw) {
+        // An answer drawn here for the first time: all of it is new if it
+        // is still coming, none of it if it came before (a saved chat).
+        seen = { msg: raw, length: streaming ? 0 : el.textContent.length, stretches: [] };
+        fading.set(el, seen);
+      }
+      const length = el.textContent.length;
+      if (length > seen.length) {
+        seen.stretches.push({ from: seen.length, to: length, at: now });
+      }
+      seen.length = length;
+      seen.stretches = seen.stretches.filter((s) => now - s.at < FADE_MS && s.from < length);
+      if (seen.stretches.length) fadeIn(el, seen.stretches, now);
     },
 
     // Print / PDF: the toolbar's "Export to PDF" tile is a real <a> linking to the
