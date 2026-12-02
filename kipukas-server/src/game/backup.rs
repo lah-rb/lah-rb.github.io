@@ -303,7 +303,10 @@ mod tests {
         export(NOW, "correct horse", "correct horse");
         let (_, file) = page::take_download().unwrap();
         let signed: serde_json::Value = serde_json::from_str(&crypto::open("correct horse", &file).unwrap()).unwrap();
-        assert_eq!(signed["settings"], serde_json::json!({ "qr-privacy-accepted": false, "kipukas-scanner-status": true }));
+        assert_eq!(
+            signed["settings"],
+            serde_json::json!({ "qr-privacy-accepted": false, "kipukas-scanner-status": true, "kipukas-kippa-speed": false })
+        );
 
         // Another device, where the player has chosen otherwise.
         fresh();

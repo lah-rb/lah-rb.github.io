@@ -324,7 +324,7 @@
             <!-- Chat messages -->
             <div x-ref="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-3 text-sm">
                 <template x-for="(msg, i) in messages" :key="i">
-                    <div :class="msg.isUser ? 'flex justify-end' : 'flex justify-start'">
+                    <div :class="msg.isUser ? 'flex flex-col items-end' : 'flex flex-col items-start'">
                         <div class="chat-bubble rounded-xl px-3 py-2"
                              :class="{
                                  'bg-emerald-700 text-white rounded-br-sm': msg.isUser,
@@ -334,6 +334,9 @@
                             <div class="markdown-content"
                                  x-html="msg.isUser ? escapeHtml(msg.text) : renderChatMarkdown(msg.text)"></div>
                         </div>
+                        <!-- How fast the answer was written, while the settings page's "Kippa's speed" is on -->
+                        <p x-show="paceShown && msg.pace" x-cloak x-text="paceText(msg.pace)"
+                           class="mt-1 px-1 text-xs text-slate-500 tabular-nums"></p>
                     </div>
                 </template>
                 <!-- Where the answer has got to while no text comes (connecting, waiting for a seat, thinking, looking up a card): not a message, and gone when text comes -->

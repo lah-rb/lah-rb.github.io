@@ -8,6 +8,10 @@
  * This component handles: TOC modal, scroll-spy, search, chat (Kippa), print.
  */
 
+/** The storage key of the settings page's "Kippa's speed", `true` while it is
+ * on (kipukas-server/src/settings.rs, KIPPA_SPEED). */
+const PACE_KEY = 'kipukas-kippa-speed';
+
 /**
  * Kippa's chat history: this browser's conversations, in IndexedDB (database
  * "kippa", store "chats"). A chat is { id, title, created, updated, messages:
@@ -105,6 +109,14 @@ document.addEventListener('alpine:init', () => {
     // True once the server has refused the `notice` field: a server from
     // before it. The stream is then asked for as it always was.
     _noNotice: false,
+    // The settings page's "Kippa's speed" (kipukas-server/src/settings.rs):
+    // each answer's pace is asked for and shown under it. Read from storage,
+    // where the engine writes it, when the page loads, comes back into view
+    // or another tab turns it.
+    paceShown: false,
+    // True once the server has refused the pace fields: a server from before
+    // them. The pace is then not asked for.
+    _noPace: false,
     // The connection of the question being answered (none between questions).
     _ws: null,
     _subscriptionId: 0,
@@ -146,6 +158,23 @@ document.addEventListener('alpine:init', () => {
         const id = globalThis.location.hash.slice(1);
         setTimeout(() => this.scrollTo(id, { fade: false }), 150);
       }
+
+      // "Kippa's speed", as stored now (see paceShown)
+      const readPace = () => {
+        try {
+          this.paceShown = localStorage.getItem(PACE_KEY) === 'true';
+        } catch (_) {
+          this.paceShown = false; // storage unavailable
+        }
+      };
+      readPace();
+      globalThis.addEventListener('storage', (event) => {
+        if (event.key === PACE_KEY) readPace();
+      });
+      globalThis.addEventListener('pageshow', readPace);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') readPace();
+      });
 
       globalThis.addEventListener('online', () => {
         this.chatOnline = true;
@@ -773,6 +802,16 @@ document.addEventListener('alpine:init', () => {
         : d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
     },
 
+    /** An answer's pace, as the line under it says it: the tokens a second
+     * the server measured from the first token, and how many it wrote. */
+    paceText(pace) {
+      if (!pace || pace.perSecond == null) return '';
+      const rate = `${Number(pace.perSecond).toFixed(1)} tokens/s`;
+      return pace.tokens == null
+        ? rate
+        : `${rate} · ${Number(pace.tokens).toLocaleString()} tokens`;
+    },
+
     escapeHtml(text) {
       return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     },
@@ -846,8 +885,9 @@ document.addEventListener('alpine:init', () => {
         try {
           return (await this._streamCompletion(prompt)).text;
         } catch (err) {
-          if (err && err.notice) {
-            attempt--; // a server from before the notice: asked again without it
+          if (err && (err.notice || err.pace)) {
+            // a server from before the notice or the pace: asked again without
+            attempt--;
             continue;
           }
           if (err && err.dropped) {
@@ -909,6 +949,8 @@ document.addEventListener('alpine:init', () => {
         // standing (the connection dropped and the question is asked again).
         const CONNECTING = 'Connecting...';
         if (!this.chatNotice) this.chatNotice = CONNECTING;
+        // The answer's pace, asked for while "Kippa's speed" is on (paceShown).
+        const pace = this.paceShown && !this._noPace;
         const id = (++this._subscriptionId).toString();
         let text = '';
         let msgIndex = -1;
@@ -962,6 +1004,11 @@ document.addEventListener('alpine:init', () => {
             finish(reject, Object.assign(new Error(message), { notice: true }));
             return;
           }
+          if (pace && /tokens/.test(message)) {
+            this._noPace = true; // a server from before the pace
+            finish(reject, Object.assign(new Error(message), { pace: true }));
+            return;
+          }
           finish(reject, new Error(message || 'Subscription error'));
         };
 
@@ -985,7 +1032,9 @@ document.addEventListener('alpine:init', () => {
                 payload: {
                   query: `subscription { streamCompletion(request: { prompt: ${
                     JSON.stringify(prompt)
-                  } }, useTools: true) { text isComplete${this._noNotice ? '' : ' notice'} } }`,
+                  } }, useTools: true) { text isComplete${this._noNotice ? '' : ' notice'}${
+                    pace ? ' tokens tokensPerSecond' : ''
+                  } } }`,
                 },
               }));
               cap();
@@ -1036,6 +1085,13 @@ document.addEventListener('alpine:init', () => {
                 msgIndex = this.messages.length - 1;
               } else if (msgIndex >= 0) {
                 this.messages[msgIndex].text = text;
+              }
+              // The last chunk carries how the answer was written, when asked
+              if (chunk.isComplete && msgIndex >= 0 && chunk.tokensPerSecond != null) {
+                this.messages[msgIndex].pace = {
+                  tokens: chunk.tokens,
+                  perSecond: chunk.tokensPerSecond,
+                };
               }
               if (chunk.isComplete) finish(resolve, { text });
               break;

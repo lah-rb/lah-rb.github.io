@@ -20,9 +20,10 @@
 //!
 //! What a setting changes is the business of the module it is about, which
 //! asks [`is_on`], and may turn it by a control of its own ([`set`]: the
-//! scanner's privacy notice does). To add one: a [`Setting`] here, listed
-//! in [`ALL`]; its key in `CHOICES` in kipukas-api.js; and the
-//! asking.
+//! scanner's privacy notice does). A page script the engine does not draw
+//! reads the setting's key from storage instead (Kippa's chat:
+//! [`KIPPA_SPEED`]). To add one: a [`Setting`] here, listed in [`ALL`]; its
+//! key in `CHOICES` in kipukas-api.js; and the asking.
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
@@ -68,8 +69,22 @@ pub const SCANNER_STATUS: Setting = Setting {
            Above that are the size of the camera's picture and how many frames a second the scanner looks at.",
 };
 
+/// Kippa, the chat in the rules book, shows under each answer how fast it
+/// was written, as Kippa's server measures it. The chat is a page script the
+/// engine does not draw: it reads this key from storage when it asks a
+/// question (`kipukas_rules_book/js/rules-book.js`), so nothing here is told
+/// when it is turned.
+pub const KIPPA_SPEED: Setting = Setting {
+    key: "kipukas-kippa-speed",
+    title: "Kippa's speed",
+    says: "Show under each of Kippa's answers how fast it was written: \
+           how many tokens the model wrote for it, its thinking included, \
+           and how many it wrote a second, timed from its first token. \
+           Kippa is the chat in the rules book.",
+};
+
 /// Every setting, in the order the page lists them.
-const ALL: [&Setting; 2] = [&CAMERA_PRIVACY, &SCANNER_STATUS];
+const ALL: [&Setting; 3] = [&CAMERA_PRIVACY, &SCANNER_STATUS, &KIPPA_SPEED];
 
 thread_local! {
     /// The keys of the settings that are on.
@@ -319,6 +334,23 @@ mod tests {
     }
 
     #[test]
+    fn kippa_s_speed_is_listed_last_off_at_first_and_stored_under_the_key_the_chat_reads() {
+        fresh();
+        let html = handle_get("");
+        let (status, speed) = (html.find("Scanner status").unwrap(), html.find("Kippa's speed").unwrap());
+        assert!(status < speed, "it is listed after the scanner's");
+        assert!(html.contains(r#"aria-checked="false" aria-label="Kippa's speed""#));
+        // rules-book.js reads this key, and only `true` is on.
+        assert_eq!(KIPPA_SPEED.key, "kipukas-kippa-speed");
+        let html = tap("toggle=kipukas-kippa-speed");
+        assert!(is_on(&KIPPA_SPEED));
+        assert!(html.contains(r#"aria-checked="true" aria-label="Kippa's speed""#));
+        let handed: serde_json::Value = serde_json::from_str(&page::handle_handover_post("")).unwrap();
+        assert_eq!(handed["save"]["kipukas-kippa-speed"], "true");
+        fresh();
+    }
+
+    #[test]
     fn what_is_stored_is_what_the_next_page_starts_with() {
         fresh();
         restore(&stored(&[("kipukas-scanner-status", "true")]));
@@ -337,7 +369,10 @@ mod tests {
         fresh();
         tap("toggle=kipukas-scanner-status");
         let carried = for_backup();
-        assert_eq!(carried, serde_json::json!({ "qr-privacy-accepted": false, "kipukas-scanner-status": true }));
+        assert_eq!(
+            carried,
+            serde_json::json!({ "qr-privacy-accepted": false, "kipukas-scanner-status": true, "kipukas-kippa-speed": false })
+        );
 
         // On another device, with other choices made.
         fresh();

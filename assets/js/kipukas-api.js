@@ -40,8 +40,9 @@ const ENGINE_KEYS = ['kipukas_player_doc', 'kipukas_room', 'kipukas_room_doc', '
 // Single choices of the player's, each under a key of its own, handed to the
 // engine at load with the rest and written when they are made:
 //   - the settings page's switches (kipukas-server/src/settings.rs): that
-//     the camera privacy notice has been accepted, and whether the QR
-//     scanner shows what its frames take;
+//     the camera privacy notice has been accepted, whether the QR scanner
+//     shows what its frames take, and whether Kippa's chat shows how fast
+//     each answer was written (the chat reads that key itself);
 //   - what the QR scanner keeps as it was left: whether codes are found by
 //     computer vision, whether the screen light is on, and which camera
 //     the player chose (kipukas-server/src/routes/qr.rs).
@@ -51,6 +52,7 @@ const ENGINE_KEYS = ['kipukas_player_doc', 'kipukas_room', 'kipukas_room_doc', '
 const CHOICES = [
   'qr-privacy-accepted',
   'kipukas-scanner-status',
+  'kipukas-kippa-speed',
   'kipukas-cv-enabled',
   'kipukas-scanner-light',
   'kipukas-scanner-camera',
