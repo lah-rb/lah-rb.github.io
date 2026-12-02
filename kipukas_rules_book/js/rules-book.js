@@ -183,14 +183,28 @@ document.addEventListener('alpine:init', () => {
         this.chatOnline = false;
       });
 
-      // Prevent outer page scroll — only #content-scroll should scroll
+      // Prevent outer page scroll — only #content-scroll should scroll. Not
+      // while a text field has focus: iOS Safari scrolls the page to keep the
+      // field above the keyboard, and that scroll undone under it left the
+      // caret where the field had been (Kippa's input, 2026-12-02). The page
+      // is put back once no field has focus.
+      const typing = () => {
+        const el = document.activeElement;
+        return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+      };
       globalThis.addEventListener(
         'scroll',
         () => {
-          if (globalThis.scrollY !== 0) globalThis.scrollTo(0, 0);
+          if (globalThis.scrollY !== 0 && !typing()) globalThis.scrollTo(0, 0);
         },
         { passive: false },
       );
+      document.addEventListener('focusout', () => {
+        // A moment later: focus may be passing to another field.
+        setTimeout(() => {
+          if (globalThis.scrollY !== 0 && !typing()) globalThis.scrollTo(0, 0);
+        }, 100);
+      });
 
       // Watch chat messages for auto-scroll, and the notice under them
       const toEnd = () => {
