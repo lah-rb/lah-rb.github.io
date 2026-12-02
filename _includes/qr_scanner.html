@@ -7,8 +7,11 @@
      The camera is the page's: qr-camera.js runs it while the scanner's video
      is drawn. The engine's worker reads the codes (kipukas-worker.js). -->
 
-<!-- The scanner. Empty while it is closed. -->
-<div id="qr-container" data-engine-view="/api/qr/status" class="empty:hidden"></div>
+<!-- The scanner. Empty while it is closed, and then out of the toolbar's
+     column (positioned, so it takes no slot there). Never hidden: a tap
+     redraws only the views that are displayed (kipukas-view.js), and a
+     hidden one would never be drawn open. -->
+<div id="qr-container" data-engine-view="/api/qr/status" class="empty:absolute"></div>
 
 <!-- Button to open or close the scanner. The camera script is loaded on the
      first press. -->
