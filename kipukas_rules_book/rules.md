@@ -131,7 +131,6 @@ The slot numbers reference the territory numbers on the board. When cards are pl
 -   **Rescued:** a capable soul of the affected soul's controller enters its territory while the territory is uncontended, and removes the effect from it. Rescue is the general word; a card may give a thematic one, such as cutting the soul free.
 -   **Ranged attack:** an attack made from a separate stand. Only another equally ranged attack can counterattack it. See [Day Actions](#day).
 -   **Prolongs day:** the next diel cycle roll is turned to day, whatever it shows.
--   **Fixture:** an item that is constantly dropped and cannot be moved.
 -   **Blade wielder:** a soul whose card art shows a blade under its control.
 
 ## Game Setup {#game_setup}
@@ -647,6 +646,11 @@ Crafted items may enhance cards from other categories or produce cards from othe
 ### Equip Items to Souls {#equiping}
 
 Items are often able to equip to a soul to increase some aspect of the card's abilities. Items may be equipped or unequipped any time a soul is capable of normal movement during the day, or as a part of the night's item action. Equipped items may transfer between souls if they occupy the same territory/movement stand. An unequipped item (crafted or not) is dropped in the territory where it was unequipped. There is no limit to the number of dropped items in a territory. If a crafted item is dropped, the item remains in its crafted state and the cards remain together in a stack. A reasonable soul under the control of either player may pick up and equip these items provided they are in the same territory on an uncontested stand. When crafted or uncrafted items are equipped to a soul, move all cards together as a stack.
+
+
+### Item Combos {#item_combos}
+
+Some recipes name another item that they combine with, as the Hammock and the Field Cot name the Pillow. While the two are together as the recipe says (in the same territory, for these), they are an item combo. The named item drops its own identity: its own timing, healing conditions and rolls no longer apply, and it works on the timing and conditions of the item that names it, giving what that recipe says the combo gives. Once they are separated, each works on its own again.
 
 
 ### Equipment and Omens {#equipment_omens}

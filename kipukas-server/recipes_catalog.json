@@ -50,7 +50,7 @@
         "Honey"
       ],
       "makes": "Bee Bomb!",
-      "does": "Equipped to a soul once crafted. It goes off after 3 diel cycles: until then the soul can carry it and drop it where it likes. When it goes off, every soul in its territory takes 1 KEAL means damage, the soul carrying it too if it is still equipped. Then the items are wasted."
+      "does": "Equipped to a soul once crafted. It goes off after 3 days: until then the soul can carry it and drop it where it likes. When it goes off, every soul in its territory takes 1 KEAL means damage, the soul carrying it too if it is still equipped. Then the items are wasted."
     },
     {
       "items": [
@@ -132,7 +132,7 @@
         "Sticks"
       ],
       "makes": "Field Cot",
-      "does": "Constantly dropped, can be moved by souls. One soul per night can heal one KEAL means heart in this territory. With a Pillow in the same territory, the Pillow needs no roll and the two can heal up to 2 injuries on a single soul."
+      "does": "Constantly dropped, can be moved by souls. One soul per night can heal one KEAL means heart in this territory. With a Pillow in the same territory they are an item combo: the Pillow takes the Field Cot's timing and healing conditions, and the two can heal up to 2 injuries on a single soul."
     },
     {
       "items": [
@@ -150,7 +150,7 @@
         "Sticks"
       ],
       "makes": "Stick-y feather pit trap?",
-      "does": "Target takes 1 KEAL means damage. If target is not wasted, take 1 from target's rolls until they attempt to swim in or cross water (without a boat). Can be reset. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."
+      "does": "Target takes 1 KEAL means damage. If target is not wasted, take 3 from target's rolls until they attempt to swim in or cross water (without a boat). Can be reset. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."
     },
     {
       "items": [
@@ -186,7 +186,7 @@
         "String"
       ],
       "makes": "Hammock",
-      "does": "Constantly dropped, can be moved by souls. One soul per day can heal one KEAL means heart in this territory. With a Pillow in the same territory, the Pillow needs no roll and the two can heal up to 2 injuries on a single soul."
+      "does": "Constantly dropped, can be moved by souls. One soul per day can heal one KEAL means heart in this territory. With a Pillow in the same territory they are an item combo: the Pillow takes the Hammock's timing and healing conditions, and the two can heal up to 2 injuries on a single soul."
     },
     {
       "items": [
