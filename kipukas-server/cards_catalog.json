@@ -629,7 +629,7 @@
     "motivation": "Possessor",
     "habitat": "Water",
     "movement_range": "Move to any stand in water, cannot move on land.",
-    "die": "D6-(+6)",
+    "die": "Base 6-D6",
     "brawl_power": "YRkt",
     "keal_means": [
       {
@@ -1271,7 +1271,7 @@
     "scarcity": "Founder's Double Deck",
     "tags": "string thread cord rope needle Warhal",
     "history": "Oh, I'm sorry, did I tie you up?",
-    "game_effects": "If you beat your opponent in a KEAL means bout, you can play this card. Then instead of taking damage the soul is tied up. This item is now considered equipped to the soul. Until the tied up soul's controller moves another soul into the uncontended territory to cut and waste this string, this soul remains unable to move, attack, or defend a base camp while String is equipped.",
+    "game_effects": "If you win a KEAL means bout that would lower your opponent's soul to its Final Blow, you can play this card. Then instead of the injury the soul is tied up. This item is now considered equipped to the soul. Until the tied up soul's controller moves another soul into the uncontended territory to cut and waste this string, this soul remains unable to move, attack, or defend a base camp while String is equipped.",
     "url": "https://www.kipukas.cards/string/"
   },
   {
