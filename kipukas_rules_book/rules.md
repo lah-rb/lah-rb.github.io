@@ -6,6 +6,8 @@
 Kipukas uses many small game pieces to keep track of play. All pieces should be treated as **CHOKING HAZARDS and the game content is for people 13+ years of age.** Do not let children under or pets play with the pieces. At all times, it is the responsibility of the legal guardians to keep all pieces out of reach of children and pets.
 
 The included chat bot (Kippa) is an **alpha** feature to assist players in learning the rules. Kippa can hallucinate — the rules text is always the canonical source. Interactions may be anonymously logged for debugging and improvement; no personal or identifying data is ever collected. Your chats with Kippa are kept in your browser, on your device only: the history button in the chat lists them, to continue one or delete it. For the full list of limitations see [Using the Binder](/using_the_binder#kippa) in the About Kipukas articles page in the binder.
+
+**Playing offline:** Kipukas is a web app that you can install on your phone or computer. Once it is installed, it works fully without a connection: the binder, the cards, these rules and the play tools. Only Kippa, multiplayer rooms and syncing a device need the internet, since they go through our servers. See [Installing the Binder](/using_the_binder#installing) in the About Kipukas articles page in the binder.
   
 By continuing to play with our products, you acknowledge that Kipukas accepts no liability for damages incurred by the misuse of our products.
 
