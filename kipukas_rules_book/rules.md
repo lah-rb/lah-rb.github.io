@@ -127,6 +127,13 @@ The slot numbers reference the territory numbers on the board. When cards are pl
 -   Characters and Species are collectively called souls. While they have subtle play differences, when the term soul is used they play in the same manner for that context.
 -   A card's controller is the player who controls it now: the player who played it, until a rule or an effect hands control of it to the other player, as with a stolen card, a tamed rogue or the terrain features of a base camp that is taken. Trap and sabotage cards name their two players this way: "the card's controller", and "the other player", who is the controller's opponent.
 -   Kipuka (singular) refers to the 3D terrain that the game is played on.
+-   **Attack damage, defense damage:** a number added to the attack roll, the defense roll, or both. A soul that "gains 2 attack damage" adds 2 to its attack rolls. It is not an injury: an injury is KEAL means damage (see [KEAL Means Damage, Healing, and Tolerance](#keal_means_DHT)).
+-   **Immobilized, tied up:** the same in play. The soul cannot move, attack, or defend a base camp until it is rescued, or for as long as the effect says. Immobilized is the general word; tied up is a thematic one.
+-   **Rescued:** a capable soul of the affected soul's controller enters its territory while the territory is uncontended, and removes the effect from it. Rescue is the general word; a card may give a thematic one, such as cutting the soul free.
+-   **Ranged attack:** an attack made from a separate stand. Only another equally ranged attack can counterattack it. See [Day Actions](#day).
+-   **Prolongs day:** the next diel cycle roll is turned to day, whatever it shows.
+-   **Fixture:** an item that is constantly dropped and cannot be moved.
+-   **Blade wielder:** a soul whose card art shows a blade under its control.
 
 ## Game Setup {#game_setup}
 
@@ -164,7 +171,7 @@ A counterattack is not one of these reactions: a player who has taken initiative
 1.  The turn starts with the player holding initiative.
 2.  You may take initiative right off the bat, even with enemies in your territory. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you! See [Initiative](#initiative).
 3.  Otherwise, if enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
-4.  Once you have dealt with contention carried over from the previous day the active player has four options: 
+4.  Once you have dealt with contention carried over from the previous day the active player has five options: 
     The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
     **OR**
     The active player reveals anor moves 1 soul to adjacent stands within their movement range. See [Maps (The Kipukas): Movement](#movement)
@@ -173,10 +180,12 @@ A counterattack is not one of these reactions: a player who has taken initiative
     -   If the stand occupied is a territory stand, and it is not under contention, place or replace a base camp token on the territory. See [Maps (The Kipukas): Claiming Territories](#claiming_territories).
 
     **OR**
+    The active player makes a ranged attack with a soul that has one (from an item such as the Atlatl or the Basic bow). It starts a KEAL means bout with a soul on another stand within its range, without contention on either stand. Only an equally ranged attack can counterattack. See [Game Terminology](#terms).
+    **OR**
     The active player uses their personal effect. See [Personal Effect Cards](#personal_effects).
     **OR**
     The active player heals with one of their healers. See [Healing](#healing).
-5.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally take one of the options of step 4 (play a card, move a soul, use their personal effect or heal) and resolve any resulting contention.
+5.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally take one of the options of step 4 (play a card, move a soul, make a ranged attack, use their personal effect or heal) and resolve any resulting contention.
 6.  Steps 2-5 repeat until one player decides they have no moves left. That player can then take initiative, unless it has already been claimed. A player who has taken initiative takes no more actions this day, only reactions (see [Initiative](#initiative)). The other player may then repeat steps 3-5 as many times as they desire.
 7.  Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
 
@@ -187,7 +196,7 @@ Like during the day, the player holding initiative begins the turn. The active p
 
 -   If you so desire, you can move your hand to the bottom of the deck. (Do not refill your hand this action)
 -   You may draw cards to fill your hand back to 3 cards if your hand is diminished.
--   You may choose to craft any items, then play or hide them. See [Item Cards: Crafting](#crafting).
+-   You may take your item actions: craft one recipe, play or hide items, and equip, unequip or transfer them. Each can be taken on its own: equipping needs no craft. See [Item Cards: Crafting](#crafting) and [Equip Items to Souls](#equiping).
 -   You may play a sabotage card. See [Sabotage cards](#sabotage).
 -   You may activate your personal effect. See [Personal Effect Cards](#personal_effects).
 -   You may heal with one of your healers. See [Healing](#healing).
@@ -247,6 +256,7 @@ A card that modifies rolls without saying which rolls: see [Card Game Effects](#
 **Read from the card's Combat Die Rolls:**
 - **Base #** This replaces a roll with the number listed. A card with Base 3 gets a 3 added to whatever its modifiers end up being instead of adding a roll, and a Base 0 would add nothing and rely only on a favorable type match-up to score.
 - **Base # + D6** Add the die roll after the + to the base and the type adjustment.
+- **D6-D6** Dice joined by dashes are rolled together and added up: D6-D6 is two D6 summed, and D20-D6-D6 is a D20 and two D6 summed. A base joined the same way adds the roll to it: Base 5-D20 is 5 plus a D20, as Base # + D6 is.
 - **Option to Re-roll** The KEAL means choice is set, but the dice can be re-rolled once if the player needs a higher attack or defense roll than they achieved the first time. Once that attack or defense is complete, whatever the result, the KEAL means can be switched as after any other attack or defense.
 
 
@@ -412,7 +422,7 @@ Either player can attempt to tame a rogue soul and bring it under their control.
 
 ### Imprisoned Souls {#prison}
 
-In certain circumstances, i.e. loitering (more than 1 day) in your opponent's capital, being left unrevealed in a base camp that is taken (see [Unrevealed Souls in a Fight](#unrevealed_souls)), and under the effect of certain cards, souls can be taken prisoner. In this state the soul resides in the basecamp/capital in the territory where the prison is located and is unable to be played by the card's owner. Territories can support a max of 3 prisoners. This is in addition to the 3 souls per player normally supported. It will remain in the imprisoned state until it is liberated by meeting the conditions listed on the prison play effect or (if unspecified) the basecamp/capital is taken from the opponent. And yes, that means your loitering soul will likely be imprisoned in the capital for the entire game. However, some cards will have play mechanics that allow for imprisoned souls to be sprung. See also [Capitals and Base Camps](#capitals_base_camps).
+In certain circumstances, i.e. loitering (more than 1 day) in your opponent's capital, being left unrevealed in a base camp that is taken (see [Unrevealed Souls in a Fight](#unrevealed_souls)), and under the effect of certain cards, souls can be taken prisoner. In this state the soul resides in the base camp/capital in the territory where the prison is located and is unable to be played by the card's owner. Territories can support a max of 3 prisoners. This is in addition to the 3 souls per player normally supported. It will remain in the imprisoned state until it is liberated by meeting the conditions listed on the prison play effect or (if unspecified) the base camp/capital is taken from the opponent. And yes, that means your loitering soul will likely be imprisoned in the capital for the entire game. However, some cards will have play mechanics that allow for imprisoned souls to be sprung. See also [Capitals and Base Camps](#capitals_base_camps).
 
 
 ### Affinity and Loyalty {#affinity}
@@ -625,19 +635,19 @@ Play these cards under the cover of night and mess with your opponent's next tur
 
 ## Item Cards {#items}
 
-These cards are used in crafting. Crafting provides potions, equipment, and other boosters. A single item will have far less power (or no power) than a crafted item. The more items used in a craft, the more powerful the final crafted item will be. Unless otherwise stated, items can be moved unrevealed by souls. Generally, if an effect or attack with an equipped item fails, you may try that effect or attack again during the next diel cycle. If a crafted item emulates another card type (i.e. [trap card](#traps), [soul card](#character_species), etc.) please review the respective section on how to play the [recipe](#recipes). Items and crafted items are generally not destroyed, but rather dropped when a soul equipped with them is wasted. If a territory is under contention when this happens, each player selects a soul in the territory to grab for the item, and a [brawl](#brawl) for it ensues: the soul with the higher brawl sequence grabs the item and equips it immediately after the brawl. No damage comes of it. If only one player has a suitable soul(s), the opponent can only defend the dropped item, not equip it: a player may always grab to keep the item from the other, and an item won that way stays dropped. If neither player has a suitable soul in the territory, the dropped item is ignored until a suitable soul moves into the conflict. Dropped items more or less belong to the territory until a soul picks them up. Hidden items stay hidden even after your opponent takes the territory. Some items come precrafted: see [Equipment and Omens](#equipment_omens).
+These cards are used in crafting. Crafting provides potions, equipment, and other boosters. A single item will have far less power (or no power) than a crafted item. The more items used in a craft, the more powerful the final crafted item will be. Unless otherwise stated, items can be moved unrevealed by souls. An item has no duration: it stays in play until its card or recipe says it is wasted, and when the soul equipped with it is wasted it is dropped, as below. A soul can be equipped with any number of items, but only one copy of each: an item stands for as much of its kind as a recipe could need, so a second copy on the same soul adds nothing. Generally, if an effect or attack with an equipped item fails, you may try that effect or attack again during the next diel cycle. If a crafted item emulates another card type (i.e. [trap card](#traps), [soul card](#character_species), etc.) please review the respective section on how to play the [recipe](#recipes). Items and crafted items are generally not destroyed, but rather dropped when a soul equipped with them is wasted. If a territory is under contention when this happens, each player selects a soul in the territory to grab for the item, and a [brawl](#brawl) for it ensues: the soul with the higher brawl sequence grabs the item and equips it immediately after the brawl. No damage comes of it. If only one player has a suitable soul(s), the opponent can only defend the dropped item, not equip it: a player may always grab to keep the item from the other, and an item won that way stays dropped. If neither player has a suitable soul in the territory, the dropped item is ignored until a suitable soul moves into the conflict. Dropped items more or less belong to the territory until a soul picks them up. Hidden items stay hidden even after your opponent takes the territory. Some items come precrafted: see [Equipment and Omens](#equipment_omens).
 
 
 ### Crafting {#crafting}
 
-Crafting occurs at night, when a player combines two to three item cards according to a [recipe](#recipes). Once an item is crafted, keep the cards together to represent that item.  
+Crafting occurs at night, when a player combines two to three item cards according to a [recipe](#recipes). Once an item is crafted, keep the cards together to represent that item. A player crafts once a night: a hand holds 3 cards at most, so that is one craft of three items, or one of two with the third held or equipped on its own. The night's item action also covers every other item action, each on its own: equipping, unequipping and transferring items need no craft, and several items can be equipped in the same action.  
   
 Crafted items may enhance cards from other categories or produce cards from other categories. Once applied to a card, an enhancement can be moved or removed, unless otherwise specified. Crafting character cards is the only way to have more than a single copy of a character in your deck, but you can only have one natural character card and one crafted character card. There will be no exceptions to this rule. Once an item is crafted, it either needs to be used according to the recipe's description or dropped in a controlled territory. To use dropped or hidden items in a craft, you simply pull the item from the uncontended territory and craft as normal. If a territory is taken which contains unrevealed dropped items, the items must be revealed. Control of the revealed cards, while in play, is given to the new claim holder. The claim holder must then decide to use, ignore (leave dropped), or discard the items to the card owner's discard. Hidden items (from card effects) played under the mat remain hidden from the new owner.
 
 
 ### Equip Items to Souls {#equiping}
 
-Items are often able to equip to a soul to increase some aspect of the card's abilities. Items may be equipped or unequipped any time a soul is capable of normal movement during the day, or as a part of the crafting night action. Equipped items may transfer between souls if they occupy the same territory/movement stand. An unequipped item (crafted or not) is dropped in the territory where it was unequipped. There is no limit to the number of dropped items in a territory. If a crafted item is dropped, the item remains in its crafted state and the cards remain together in a stack. A reasonable soul under the control of either player may pick up and equip these items provided they are in the same territory on an uncontested stand. When crafted or uncrafted items are equipped to a soul, move all cards together as a stack.
+Items are often able to equip to a soul to increase some aspect of the card's abilities. Items may be equipped or unequipped any time a soul is capable of normal movement during the day, or as a part of the night's item action. Equipped items may transfer between souls if they occupy the same territory/movement stand. An unequipped item (crafted or not) is dropped in the territory where it was unequipped. There is no limit to the number of dropped items in a territory. If a crafted item is dropped, the item remains in its crafted state and the cards remain together in a stack. A reasonable soul under the control of either player may pick up and equip these items provided they are in the same territory on an uncontested stand. When crafted or uncrafted items are equipped to a soul, move all cards together as a stack.
 
 
 ### Equipment and Omens {#equipment_omens}

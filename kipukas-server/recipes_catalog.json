@@ -20,7 +20,7 @@
         "Honey"
       ],
       "makes": "Yum!",
-      "does": "Equip to a soul. It can use honey to heal 1 KEAL means injury under standard healing conditions."
+      "does": "Equip to a soul. It can use the honey once to heal 1 KEAL means injury under standard healing conditions. Then the honey is wasted, not the soul."
     },
     {
       "items": [
@@ -42,7 +42,7 @@
         "Feathers"
       ],
       "makes": "Pillow",
-      "does": "Recover 1 keal means at night in a basecamp. Fixture item, can be stolen if not moved after a basecamp is lost."
+      "does": "Recover 1 keal means at night in a base camp. Fixture item, can be stolen if not moved after a base camp is lost."
     },
     {
       "items": [
@@ -58,7 +58,7 @@
         "Honey"
       ],
       "makes": "Sticky feather trap!",
-      "does": "Take 1 damage from target's rolls until they attempt to swim in or cross water (without a boat). Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."
+      "does": "Take 3 from target's rolls until they attempt to swim in or cross water (without a boat). Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."
     },
     {
       "items": [
@@ -66,7 +66,7 @@
         "Sticks"
       ],
       "makes": "Bag on stick",
-      "does": "Wielder may move 3 reasonable items or 1 reasonable trap."
+      "does": "A foraging aid. Equip to a soul. Every other day it can heal 1 KEAL means injury under standard healing conditions."
     },
     {
       "items": [
@@ -82,7 +82,7 @@
         "Sticks"
       ],
       "makes": "Sticky stick fingers?",
-      "does": "Take 1 item card from your opponent's deck via random draw and place it in your deck."
+      "does": "Take 1 item card from your opponent's deck via random draw and place it in your hand."
     },
     {
       "items": [
@@ -97,8 +97,8 @@
         "Feathers",
         "String"
       ],
-      "makes": "Fire Starter?",
-      "does": "Chance to destroy a terrain feature. Win with a D6 vs D20."
+      "makes": "Fishing lure",
+      "does": "In a territory with water the equipped soul can fish. Roll 2+2 to fully heal this soul."
     },
     {
       "items": [
@@ -123,7 +123,7 @@
         "Honey"
       ],
       "makes": "Chicken \"Disguise\"",
-      "does": "Buckawk!!! An even better chance to retreat. Wielder rolls with a D20 to retreat."
+      "does": "Buckawk!!! Roll Base 5-D20 to retreat. Does not waste."
     },
     {
       "items": [
@@ -131,8 +131,8 @@
         "Feathers",
         "Sticks"
       ],
-      "makes": "Lite training bag",
-      "does": "Target is immobilized for 1 turn while training. Target gains 1 attack damage until wasted. After training, items are wasted."
+      "makes": "Field Cot",
+      "does": "Constantly dropped, can be moved by souls. One soul per night can heal one KEAL means heart in this territory."
     },
     {
       "items": [
@@ -176,8 +176,8 @@
         "Honey",
         "String"
       ],
-      "makes": "\"Advanced\" fire starter?",
-      "does": "Better chance to destroy a terrain feature. Win with D6 against D6-D6 with a retry."
+      "makes": "Baited fishing lure",
+      "does": "In a territory with water the equipped soul can fish. Roll doubles to fully heal this soul."
     },
     {
       "items": [
@@ -186,7 +186,7 @@
         "String"
       ],
       "makes": "Hammock",
-      "does": "Recover 1 keal means during day in a basecamp (3 total if Pillow is in the same basecamp). Fixture item, can be stolen if not moved after a basecamp is lost."
+      "does": "Recover 1 keal means during day in a base camp (3 total if Pillow is in the same base camp). Fixture item, can be stolen if not moved after a base camp is lost."
     },
     {
       "items": [
@@ -195,7 +195,7 @@
         "String"
       ],
       "makes": "Basic bow",
-      "does": "Wielder now has a ranged attack and can attack 1 movement stand (or basecamp) away with Cenozoic D6-D6 (or D6 against soul in basecamp) vs defender keal means. Wielder can also launch small things (i.e. Bee Bomb)."
+      "does": "Wielder now has a ranged attack and can attack 1 movement stand (or base camp) away with Cenozoic D6-D6 (or D6 against soul in base camp) vs defender keal means. Wielder can also launch small things (i.e. Bee Bomb)."
     },
     {
       "items": [
@@ -204,7 +204,7 @@
         "String"
       ],
       "makes": "Baited snare trap",
-      "does": "Immobilize target for 1 turn. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection. Insect/Bug appearing things become trapped as soon as they are in the same territory."
+      "does": "Immobilize target until it can be rescued. Trap activates on D20: 1 through 10, Std Detection."
     }
   ]
 }

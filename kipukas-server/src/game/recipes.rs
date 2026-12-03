@@ -46,26 +46,26 @@ const ALONE: &[(&str, &str)] = &[
 /// make, and what that does. There is one for every combination of two or
 /// three items.
 const RECIPES: &[(&[&str], &str, &str)] = &[
-    (&["cloth", "feathers"], "Pillow:", "Recover 1 keal means at night in a basecamp. Fixture item, can be stolen if not moved after a basecamp is lost."),
+    (&["cloth", "feathers"], "Pillow:", "Recover 1 keal means at night in a base camp. Fixture item, can be stolen if not moved after a base camp is lost."),
     (&["cloth", "honey"], "Bee Bomb!", "After 3 diel cycles, all souls in the territory lose a keal means."),
-    (&["feathers", "honey"], "Sticky feather trap!", "Take 1 damage from target's rolls until they attempt to swim in or cross water (without a boat). Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."),
-    (&["cloth", "sticks"], "Bag on stick:", "Wielder may move 3 reasonable items or 1 reasonable trap."),
+    (&["feathers", "honey"], "Sticky feather trap!", "Take 3 from target's rolls until they attempt to swim in or cross water (without a boat). Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."),
+    (&["cloth", "sticks"], "Bag on stick:", "A foraging aid. Equip to a soul. Every other day it can heal 1 KEAL means injury under standard healing conditions."),
     (&["feathers", "sticks"], "Atlatl:", "Wielder now has a ranged attack and can attack 1 movement stand away with Cenozoic D6 vs defender keal means."),
-    (&["honey", "sticks"], "Sticky stick fingers?", "Take 1 item card from your opponent's deck via random draw and place it in your deck."),
+    (&["honey", "sticks"], "Sticky stick fingers?", "Take 1 item card from your opponent's deck via random draw and place it in your hand."),
     (&["cloth", "string"], "Tunic:", "No damage is taken due to storm."),
-    (&["feathers", "string"], "Fire Starter?", "Chance to destroy a terrain feature. Win with a D6 vs D20."),
+    (&["feathers", "string"], "Fishing lure:", "In a territory with water the equipped soul can fish. Roll 2+2 to fully heal this soul."),
     (&["honey", "string"], "Sweet candle:", "Prolongs day, move 1 soul at night. If movement causes contention, you attack first and add 1 to attack roll. Items are wasted after use."),
     (&["sticks", "string"], "Snare Trap:", "Immobilize target until it can be rescued. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."),
-    (&["cloth", "feathers", "honey"], "Chicken \"Disguise\"", "Buckawk!!! An even better chance to retreat. Wielder rolls with a D20 to retreat."),
-    (&["cloth", "feathers", "sticks"], "Lite training bag:", "Target is immobilized for 1 turn while training. Target gains 1 attack damage until wasted. After training, items are wasted."),
+    (&["cloth", "feathers", "honey"], "Chicken \"Disguise\"", "Buckawk!!! Roll Base 5-D20 to retreat. Does not waste."),
+    (&["cloth", "feathers", "sticks"], "Field Cot:", "Constantly dropped, can be moved by souls. One soul per night can heal one KEAL means heart in this territory."),
     (&["cloth", "honey", "sticks"], "Torch:", "Prolongs day, move up to 3 souls at night (must start and end at the same spot as the wielder). If movement causes contention, you attack first and add 1 to attack roll. Items are wasted after use."),
     (&["feathers", "honey", "sticks"], "Stick-y feather pit trap?", "Target takes 1 damage. If target is not wasted, take 1 damage from target's rolls until they attempt to swim in or cross water (without a boat). Can be reset. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."),
     (&["cloth", "feathers", "string"], "Jacket:", "For the wielder, no damage is taken during storm. Absorbs 1 from attacking dice rolls while equipped."),
     (&["cloth", "honey", "string"], "Tough Bundles for blade training!", "The target blade wielder is immobilized for 1 turn while training. Target gains 2 attack damage until wasted. After training, items are wasted."),
-    (&["feathers", "honey", "string"], "\"Advanced\" fire starter?", "Better chance to destroy a terrain feature. Win with D6 against D6-D6 with a retry."),
-    (&["cloth", "sticks", "string"], "Hammock:", "Recover 1 keal means during day in a basecamp (3 total if Pillow is in the same basecamp). Fixture item, can be stolen if not moved after a basecamp is lost."),
-    (&["feathers", "sticks", "string"], "Basic bow:", "Wielder now has a ranged attack and can attack 1 movement stand (or basecamp) away with Cenozoic D6-D6 (or D6 against soul in basecamp) vs defender keal means. Wielder can also launch small things (i.e. Bee Bomb)."),
-    (&["honey", "sticks", "string"], "Baited snare trap:", "Immobilize target for 1 turn. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection. Insect/Bug appearing things become trapped as soon as they are in the same territory."),
+    (&["feathers", "honey", "string"], "Baited fishing lure:", "In a territory with water the equipped soul can fish. Roll doubles to fully heal this soul."),
+    (&["cloth", "sticks", "string"], "Hammock:", "Recover 1 keal means during day in a base camp (3 total if Pillow is in the same base camp). Fixture item, can be stolen if not moved after a base camp is lost."),
+    (&["feathers", "sticks", "string"], "Basic bow:", "Wielder now has a ranged attack and can attack 1 movement stand (or base camp) away with Cenozoic D6-D6 (or D6 against soul in base camp) vs defender keal means. Wielder can also launch small things (i.e. Bee Bomb)."),
+    (&["honey", "sticks", "string"], "Baited snare trap:", "Immobilize target until it can be rescued. Trap activates on D20: 1 through 10, Std Detection."),
 ];
 
 thread_local! {
