@@ -116,6 +116,21 @@ pub fn recipe(items: &[&str]) -> Option<(&'static str, &'static str)> {
         .map(|(_, makes, does)| (*makes, *does))
 }
 
+/// Every recipe the lookup can show: each item alone, then every combination
+/// of two or three, as the items (in the order of [`ITEMS`]), what they make
+/// and what that does. Kippa is given these (`kippa::recipes`).
+pub fn all() -> Vec<(Vec<&'static str>, &'static str, &'static str)> {
+    ITEMS
+        .iter()
+        .map(|item| vec![*item])
+        .chain(RECIPES.iter().map(|(combined, _, _)| combined.to_vec()))
+        .map(|items| {
+            let (makes, does) = recipe(&items).expect("every item and combination listed has a recipe");
+            (items, makes, does)
+        })
+        .collect()
+}
+
 /// An item's name as the lookup shows it: its card's title.
 fn title(item: &str) -> &str {
     CARDS.iter().find(|card| card.slug == item).map_or(item, |card| card.title)

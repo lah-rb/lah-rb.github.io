@@ -1,0 +1,210 @@
+{
+  "page": "https://www.kipukas.cards/recipes",
+  "recipes": [
+    {
+      "items": [
+        "Cloth"
+      ],
+      "makes": "A \"Disguise\"",
+      "does": "Add 1 to retreat roll"
+    },
+    {
+      "items": [
+        "Feathers"
+      ],
+      "makes": "Was something killed?",
+      "does": "Drop in a territory you control. Traps there keep their activation numbers and gain one more: the largest number nearest to the trap's set of activation numbers (a standard trap activates on 1 to 5; a trap that activates on 3, 4, 5, 6 activates on 3 to 7)."
+    },
+    {
+      "items": [
+        "Honey"
+      ],
+      "makes": "Yum!",
+      "does": "Equip to a soul. It can use honey to heal 1 KEAL means injury under standard healing conditions."
+    },
+    {
+      "items": [
+        "Sticks"
+      ],
+      "makes": "Hit with it...",
+      "does": "Add one to attack roll."
+    },
+    {
+      "items": [
+        "String"
+      ],
+      "makes": "Tangle up the situation!",
+      "does": "If you beat your opponent in a KEAL means bout, you can play this card. Then instead of taking damage the soul is tied up. This item is now considered equipped to the soul. Until the tied up soul's controller moves another soul into the uncontended territory to cut and waste this string, this soul remains unable to move, attack, or defend a base camp while String is equipped."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Feathers"
+      ],
+      "makes": "Pillow",
+      "does": "Recover 1 keal means at night in a basecamp. Fixture item, can be stolen if not moved after a basecamp is lost."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Honey"
+      ],
+      "makes": "Bee Bomb!",
+      "does": "After 3 diel cycles, all souls in the territory lose a keal means."
+    },
+    {
+      "items": [
+        "Feathers",
+        "Honey"
+      ],
+      "makes": "Sticky feather trap!",
+      "does": "Take 1 damage from target's rolls until they attempt to swim in or cross water (without a boat). Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Sticks"
+      ],
+      "makes": "Bag on stick",
+      "does": "Wielder may move 3 reasonable items or 1 reasonable trap."
+    },
+    {
+      "items": [
+        "Feathers",
+        "Sticks"
+      ],
+      "makes": "Atlatl",
+      "does": "Wielder now has a ranged attack and can attack 1 movement stand away with Cenozoic D6 vs defender keal means."
+    },
+    {
+      "items": [
+        "Honey",
+        "Sticks"
+      ],
+      "makes": "Sticky stick fingers?",
+      "does": "Take 1 item card from your opponent's deck via random draw and place it in your deck."
+    },
+    {
+      "items": [
+        "Cloth",
+        "String"
+      ],
+      "makes": "Tunic",
+      "does": "No damage is taken due to storm."
+    },
+    {
+      "items": [
+        "Feathers",
+        "String"
+      ],
+      "makes": "Fire Starter?",
+      "does": "Chance to destroy a terrain feature. Win with a D6 vs D20."
+    },
+    {
+      "items": [
+        "Honey",
+        "String"
+      ],
+      "makes": "Sweet candle",
+      "does": "Prolongs day, move 1 soul at night. If movement causes contention, you attack first and add 1 to attack roll. Items are wasted after use."
+    },
+    {
+      "items": [
+        "Sticks",
+        "String"
+      ],
+      "makes": "Snare Trap",
+      "does": "Immobilize target until it can be rescued. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Feathers",
+        "Honey"
+      ],
+      "makes": "Chicken \"Disguise\"",
+      "does": "Buckawk!!! An even better chance to retreat. Wielder rolls with a D20 to retreat."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Feathers",
+        "Sticks"
+      ],
+      "makes": "Lite training bag",
+      "does": "Target is immobilized for 1 turn while training. Target gains 1 attack damage until wasted. After training, items are wasted."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Honey",
+        "Sticks"
+      ],
+      "makes": "Torch",
+      "does": "Prolongs day, move up to 3 souls at night (must start and end at the same spot as the wielder). If movement causes contention, you attack first and add 1 to attack roll. Items are wasted after use."
+    },
+    {
+      "items": [
+        "Feathers",
+        "Honey",
+        "Sticks"
+      ],
+      "makes": "Stick-y feather pit trap?",
+      "does": "Target takes 1 damage. If target is not wasted, take 1 damage from target's rolls until they attempt to swim in or cross water (without a boat). Can be reset. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Feathers",
+        "String"
+      ],
+      "makes": "Jacket",
+      "does": "For the wielder, no damage is taken during storm. Absorbs 1 from attacking dice rolls while equipped."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Honey",
+        "String"
+      ],
+      "makes": "Tough Bundles for blade training!",
+      "does": "The target blade wielder is immobilized for 1 turn while training. Target gains 2 attack damage until wasted. After training, items are wasted."
+    },
+    {
+      "items": [
+        "Feathers",
+        "Honey",
+        "String"
+      ],
+      "makes": "\"Advanced\" fire starter?",
+      "does": "Better chance to destroy a terrain feature. Win with D6 against D6-D6 with a retry."
+    },
+    {
+      "items": [
+        "Cloth",
+        "Sticks",
+        "String"
+      ],
+      "makes": "Hammock",
+      "does": "Recover 1 keal means during day in a basecamp (3 total if Pillow is in the same basecamp). Fixture item, can be stolen if not moved after a basecamp is lost."
+    },
+    {
+      "items": [
+        "Feathers",
+        "Sticks",
+        "String"
+      ],
+      "makes": "Basic bow",
+      "does": "Wielder now has a ranged attack and can attack 1 movement stand (or basecamp) away with Cenozoic D6-D6 (or D6 against soul in basecamp) vs defender keal means. Wielder can also launch small things (i.e. Bee Bomb)."
+    },
+    {
+      "items": [
+        "Honey",
+        "Sticks",
+        "String"
+      ],
+      "makes": "Baited snare trap",
+      "does": "Immobilize target for 1 turn. Trap activates on Std Activation (D20: 1, 2, 3, 4), Std Detection. Insect/Bug appearing things become trapped as soon as they are in the same territory."
+    }
+  ]
+}

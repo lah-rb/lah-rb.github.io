@@ -20,7 +20,8 @@
 //! deleted at any time; the next run fills it again.
 //!
 //! With `--kippa`, it also keeps Kippa's copy of the catalog (`src/kippa.rs`)
-//! up to date at that path, which is outside the site.
+//! up to date at that path, which is outside the site, and Kippa's copy of
+//! the item recipes beside it, as `recipes_catalog.json`.
 //!
 //! It never replaces someone else's file: if a file with different contents
 //! already exists where a card's page, short address, preview or data file
@@ -135,12 +136,17 @@ fn write(site_dir: &Path, cache_dir: &Path, kippa_file: Option<&Path>, shell: &s
 
     // Kippa's copy of the catalog, kept in the source tree: written only
     // when it differs, so an unchanged catalog leaves the file untouched.
-    let mut kippa_note = "";
+    let mut kippa_note = String::new();
     if let Some(file) = kippa_file {
-        let catalog = kippa::catalog(&CARDS);
-        if fs::read(file).ok().as_deref() != Some(catalog.as_bytes()) {
-            write_whole(file, catalog.as_bytes())?;
-            kippa_note = "; Kippa's catalog updated";
+        let recipes_file = file.with_file_name(KIPPA_RECIPES);
+        for (target, contents, what) in [
+            (file.to_path_buf(), kippa::catalog(&CARDS), "catalog"),
+            (recipes_file, kippa::recipes(&CARDS), "recipes"),
+        ] {
+            if fs::read(&target).ok().as_deref() != Some(contents.as_bytes()) {
+                write_whole(&target, contents.as_bytes())?;
+                kippa_note.push_str(&format!("; Kippa's {} updated", what));
+            }
         }
     }
 
@@ -163,6 +169,9 @@ fn write(site_dir: &Path, cache_dir: &Path, kippa_file: Option<&Path>, shell: &s
 fn is_redirect(html: &str) -> bool {
     html.contains("<title>Redirecting&hellip;</title>")
 }
+
+/// Kippa's copy of the item recipes, written beside its copy of the catalog.
+const KIPPA_RECIPES: &str = "recipes_catalog.json";
 
 const USAGE: &str =
     "usage: card-pages write --site <built site folder> --cache <cache folder> [--kippa <file>]  < card shell";

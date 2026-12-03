@@ -137,6 +137,48 @@ pub fn catalog(cards: &[Card]) -> String {
     serde_json::to_string_pretty(&entries).expect("the catalog is plain data")
 }
 
+/// One recipe of the lookup: the item cards it takes, by title, what they
+/// make and what that does. One item is what that item does alone.
+#[derive(Serialize)]
+struct Recipe<'a> {
+    items: Vec<&'a str>,
+    makes: &'a str,
+    does: &'a str,
+}
+
+/// The recipes and the page where players look them up.
+#[derive(Serialize)]
+struct Recipes<'a> {
+    page: String,
+    recipes: Vec<Recipe<'a>>,
+}
+
+/// The address of the recipe lookup (`sections/recipes.html`).
+const RECIPES_PAGE: &str = "/recipes";
+
+/// The recipes as JSON, written beside the card catalog as
+/// `recipes_catalog.json`. They are the lookup's own (`game::recipes`), the
+/// items named by their cards' titles. Until 2026-12-02 Kippa had no recipes:
+/// it knew how crafting works but not what any combination makes.
+///
+/// The lookup shows some names with a colon after them ("Pillow:"), set
+/// before the effect. Kippa is given the name without it.
+pub fn recipes(cards: &[Card]) -> String {
+    let title = |item: &'static str| cards.iter().find(|card| card.slug == item).map_or(item, |card| card.title);
+    let recipes = Recipes {
+        page: format!("{}{}", site::SITE_URL, RECIPES_PAGE),
+        recipes: crate::game::recipes::all()
+            .into_iter()
+            .map(|(items, makes, does)| Recipe {
+                items: items.into_iter().map(title).collect(),
+                makes: makes.trim().trim_end_matches(':').trim_end(),
+                does,
+            })
+            .collect(),
+    };
+    serde_json::to_string_pretty(&recipes).expect("the recipes are plain data")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -145,6 +187,42 @@ mod tests {
 
     fn entries() -> Vec<Value> {
         serde_json::from_str(&catalog(&CARDS)).expect("valid JSON")
+    }
+
+    #[test]
+    fn the_recipes_are_the_lookups_every_one_by_its_items_titles() {
+        let given: Value = serde_json::from_str(&recipes(&CARDS)).expect("valid JSON");
+        assert_eq!(given["page"], "https://www.kipukas.cards/recipes");
+        let list = given["recipes"].as_array().unwrap();
+        // Five items alone, ten pairs and ten threes.
+        assert_eq!(list.len(), 25);
+        let sizes: Vec<usize> = list.iter().map(|r| r["items"].as_array().unwrap().len()).collect();
+        assert_eq!(sizes.iter().filter(|n| **n == 1).count(), 5);
+        assert_eq!(sizes.iter().filter(|n| **n == 2).count(), 10);
+        assert_eq!(sizes.iter().filter(|n| **n == 3).count(), 10);
+        let find = |items: &[&str]| {
+            list.iter()
+                .find(|r| r["items"].as_array().unwrap().iter().map(|i| i.as_str().unwrap()).eq(items.iter().copied()))
+                .unwrap_or_else(|| panic!("{:?}", items))
+                .clone()
+        };
+        // Named by the card titles, with no colon after the name.
+        let atlatl = find(&["Feathers", "Sticks"]);
+        assert_eq!(atlatl["makes"], "Atlatl");
+        assert!(atlatl["does"].as_str().unwrap().starts_with("Wielder now has a ranged attack"));
+        assert_eq!(find(&["Cloth", "Feathers"])["makes"], "Pillow");
+        assert_eq!(find(&["Cloth", "Honey"])["makes"], "Bee Bomb!");
+        assert_eq!(find(&["Feathers", "Sticks", "String"])["makes"], "Basic bow");
+        // An item alone does what its card says.
+        let sticks = CARDS.iter().find(|c| c.slug == "sticks").unwrap();
+        assert_eq!(find(&["Sticks"])["makes"], "Hit with it...");
+        assert_eq!(find(&["Sticks"])["does"], sticks.game_effects.unwrap());
+        // Every recipe says what it makes and what that does.
+        for r in list {
+            let makes = r["makes"].as_str().unwrap();
+            assert!(!makes.is_empty() && !makes.ends_with(':'), "{}", r);
+            assert!(!r["does"].as_str().unwrap().is_empty(), "{}", r);
+        }
     }
 
     #[test]
