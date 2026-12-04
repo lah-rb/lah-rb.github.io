@@ -3,7 +3,9 @@
  * asking it anything.
  *
  * One browser, a phone's size. On the binder home, a card page and the rules
- * book, Kippa's button is at the bottom right, inside the toolbar. Left
+ * book, Kippa's button is at the bottom right, inside the toolbar but fixed on
+ * its own, not inside the tiles' fixed column (nor is a card's copies
+ * control), so that it moves with a phone's address bar. Left
  * alone, it fades with the toolbar's tiles, and a first tap then only wakes
  * the toolbar; the next opens the chat, on Kippa's greeting, and fetches the
  * Markdown scripts it draws answers with (not before). While the chat is open
@@ -25,9 +27,22 @@ function kippa(page: Page) {
     const button = document.querySelector('.kippa-button') as HTMLElement | null;
     const panel = document.getElementById('chat-panel');
     const rect = button?.getBoundingClientRect();
+    // A fixed element at the bottom with a fixed element around it snaps into
+    // place after a phone's address bar slides away, instead of moving with
+    // it: Kippa and the copies' control must be fixed on their own.
+    const fixedAround = (el: Element | null) => {
+      for (let up = el?.parentElement; up; up = up.parentElement) {
+        if (getComputedStyle(up).position === 'fixed') return true;
+      }
+      return false;
+    };
+    const holder = document.querySelector('[x-data="kippaChat"]');
+    const copies = document.querySelector('[data-engine-view^="/api/card/copies"]');
     return {
       there: !!button,
       inToolbar: !!button?.closest('.ghost-toolbar'),
+      alone: !!holder && getComputedStyle(holder).position === 'fixed' && !fixedAround(holder) &&
+        (!copies || !fixedAround(copies)),
       corner: !!rect && innerWidth - rect.right < 32 && innerHeight - rect.bottom < 32,
       opacity: button ? Number(getComputedStyle(button).opacity) : -1,
       open: !!panel && getComputedStyle(panel).display !== 'none',
@@ -88,8 +103,9 @@ export async function run(site: string, checks: Checks) {
       else await goKippa(page, address);
       const first = await kippa(page);
       checks.check(
-        `kippa: on ${name} its button is at the bottom right, in the toolbar, the chat closed and no Markdown scripts yet`,
-        first.there && first.inToolbar && first.corner && !first.open && !first.markdown,
+        `kippa: on ${name} its button is at the bottom right, in the toolbar but fixed on its own (as the copies' control is), the chat closed and no Markdown scripts yet`,
+        first.there && first.inToolbar && first.alone && first.corner && !first.open &&
+          !first.markdown,
         JSON.stringify(first),
       );
 

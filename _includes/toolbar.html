@@ -30,7 +30,17 @@ background_color
   @click.capture="if (toolbarIdle && $event.target.closest('.toolbar-tile, .toolbar-tile-pill, .kippa-button:not([aria-expanded=true])')) { $event.stopPropagation(); $event.preventDefault(); } pokeToolbar()"
   @keydown.capture="pokeToolbar()"
   :class="{ 'toolbar-idle': toolbarIdle }"
-  class="ghost-toolbar z-40 flex flex-col items-center gap-2 fixed top-0 right-0 w-fit mx-2 my-6 md:m-8">
+  class="ghost-toolbar contents">
+
+  {% comment %}
+    The wrapper above holds the fading and the waking tap, and takes no place
+    on the page. The tiles are in the column below, fixed at the top right.
+    What sits at the bottom of the screen (the copies of a card, Kippa) is
+    fixed beside the column, not inside it: some phone browsers do not carry
+    a fixed element inside another fixed one along as the address bar slides
+    away, and it snaps into place afterwards (seen 2026-12-04).
+  {% endcomment %}
+  <div class="toolbar-column z-40 flex flex-col items-center gap-2 fixed top-0 right-0 w-fit mx-2 my-6 md:m-8">
 
   {% comment %}
     The toolbar holds navigation (the applet drawer, home, QR), what belongs
@@ -130,15 +140,6 @@ background_color
       </button>
     {% endif %}
   </div>
-  {% if include.card_slug %}
-  <!-- The copies of this card in play (kipukas-server/src/routes/copies.rs):
-       an engine-owned view at the lower left of the page, above the room's
-       status pill when that is shown. It is the toolbar's so that its tiles
-       fade with the others when the toolbar idles, and a first tap wakes
-       them as it wakes the rest. Fixed, so it takes no place among them. -->
-  <div data-engine-view="/api/card/copies?card={{ include.card_slug }}&copy={hash}"
-       class="fixed bottom-0 left-0 z-40 m-3 [body:has(#room-status-pill)_&]:bottom-10"></div>
-  {% endif %}
 
   <!-- The dialogs the applet drawer opens, each answering its name in a
        "kipukas-applet" event. Each takes no place among the tiles (display:
@@ -176,6 +177,17 @@ background_color
           denyClick='showKealModal = !showKealModal'
         %}
     </div>
+  {% endif %}
+  </div>
+
+  {% if include.card_slug %}
+  <!-- The copies of this card in play (kipukas-server/src/routes/copies.rs):
+       an engine-owned view at the lower left of the page, above the room's
+       status pill when that is shown. It is the toolbar's so that its tiles
+       fade with the others when the toolbar idles, and a first tap wakes
+       them as it wakes the rest. Fixed beside the column, not in it. -->
+  <div data-engine-view="/api/card/copies?card={{ include.card_slug }}&copy={hash}"
+       class="fixed bottom-0 left-0 z-40 m-3 [body:has(#room-status-pill)_&]:bottom-10"></div>
   {% endif %}
 
   {% if include.kippa %}{% include kippa_chat.html %}{% endif %}

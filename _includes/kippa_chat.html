@@ -1,7 +1,9 @@
 <!-- Kippa, the rules assistant (owner, 2026-12-04: at the bottom right of
      the binder home, every card page and the rules book, fading with the
-     toolbar). Put inside the toolbar's element, so that its button fades and
-     wakes with the tiles; fixed, so it takes no place among them. The
+     toolbar). Put inside the toolbar's wrapper, so that its button fades and
+     wakes with the tiles, but beside the tiles' fixed column, not in it: a
+     fixed element inside another fixed one is not carried along by some
+     phone browsers as the address bar slides away. The
      component is assets/js/kippa-chat.js, loaded here, before Alpine starts.
      The rules book's build puts this file into its page as well, so it holds
      no Liquid. Nothing is sent to Kippa's server until a question is. -->

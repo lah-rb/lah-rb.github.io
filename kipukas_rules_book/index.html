@@ -57,10 +57,14 @@
     <!-- Floating toolbar (mirrors the binder's mobile toolbar). Below lg the tiles
          fade to translucent ghosts after inactivity; a tap re-colors them (the
          capture handler swallows that first wake-tap so it doesn't fire an action). -->
-    <div class="ghost-toolbar z-40 flex flex-col items-center gap-2 fixed top-0 right-0 w-fit mx-2 my-6 md:m-8"
+    <!-- The wrapper holds the fading and the waking tap and takes no place;
+         the tiles are in the fixed column inside it, and Kippa is fixed beside
+         the column, not in it (as in _includes/toolbar.html, which says why). -->
+    <div class="ghost-toolbar contents"
          :class="{ 'toolbar-idle': toolbarIdle }"
          @click.capture="if (toolbarIdle && $event.target.closest('.toolbar-tile, .toolbar-tile-pill, .kippa-button:not([aria-expanded=true])')) { $event.stopPropagation(); $event.preventDefault(); } pokeToolbar()"
          @keydown.capture="pokeToolbar()">
+    <div class="toolbar-column z-40 flex flex-col items-center gap-2 fixed top-0 right-0 w-fit mx-2 my-6 md:m-8">
 
         <!-- The applet drawer, at the top as on the binder's pages. The build
              (scripts/build.ts) puts the binder's own drawer and the dialogs it
@@ -167,9 +171,11 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
             </svg>
         </button>
+    </div>
 
         <!-- Kippa, at the bottom right: the build puts _includes/kippa_chat.html
-             here, inside the toolbar, so its button fades with the tiles. -->
+             here, inside the toolbar's wrapper, so its button fades with the
+             tiles. -->
         <!-- kippa-chat -->
     </div>
 
