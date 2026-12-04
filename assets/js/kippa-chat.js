@@ -262,7 +262,12 @@ document.addEventListener('alpine:init', () => {
     _show(chat) {
       this.chatId = chat.id;
       this._chatCreated = chat.created;
-      this.messages = chat.messages.map((m) => ({ text: m.text, isUser: m.isUser, streaming: false }));
+      this.messages = chat.messages.map((m) => ({
+        text: m.text,
+        isUser: m.isUser,
+        streaming: false,
+        ...(m.page ? { page: m.page } : {}),
+      }));
       this.$nextTick(() => {
         const el = this.$refs.chatMessages;
         if (el) el.scrollTop = el.scrollHeight;
@@ -288,7 +293,7 @@ document.addEventListener('alpine:init', () => {
     async _saveChat() {
       const kept = this.messages
         .filter((m) => !m.isGreeting && !m.isNote && !m.streaming && m.text.trim())
-        .map((m) => ({ text: m.text, isUser: m.isUser }));
+        .map((m) => ({ text: m.text, isUser: m.isUser, ...(m.page ? { page: m.page } : {}) }));
       if (!kept.length) return;
       const now = Date.now();
       if (!this.chatId) {
@@ -414,7 +419,7 @@ document.addEventListener('alpine:init', () => {
       const prompt = this.chatInput.trim();
       if (!prompt || this.chatStreaming) return;
 
-      this.messages.push({ text: prompt, isUser: true, streaming: false });
+      this.messages.push({ text: prompt, isUser: true, streaming: false, page: this._pageNow() });
       this.chatInput = '';
       this.chatStreaming = true;
       this._saveChat();
@@ -487,10 +492,46 @@ document.addEventListener('alpine:init', () => {
     },
 
     /**
+     * The page the player has open, as the line before a question says it
+     * (the owner, 2026-12-04: "tag each message with the page the user is
+     * on"). Kippa's instructions read it (llmvp knowledge/kippa/tools.md,
+     * "The Page a Question Is Asked From"), and the gold runs send it in the
+     * same words (llmvp dev/kippa/gold/expanded_runs.py, page_line), so
+     * change the three together.
+     */
+    _pageNow() {
+      const site = 'https://www.kipukas.cards';
+      const path = location.pathname;
+      if (path === '/' || path === '/index.html') return `the binder's home page, ${site}/`;
+      // A card's page: its copies are a view of the card it shows.
+      const copies = document.querySelector('[data-engine-view^="/api/card/copies?card="]');
+      const slug = copies
+        ? new URLSearchParams(copies.getAttribute('data-engine-view').split('?')[1]).get('card')
+        : null;
+      if (slug) {
+        const name = document.querySelector('main h1')?.textContent.replace(/\s+/g, ' ').trim() || slug;
+        return `the page of the card ${name}, ${site}/${slug}/`;
+      }
+      if (path.startsWith('/game_rules/')) {
+        // The section in view: the table of contents marks it.
+        const active = document.querySelector('a.toc-link.active');
+        const id = active?.getAttribute('href')?.slice(1);
+        const heading = active?.textContent.replace(/\s+/g, ' ').trim();
+        return heading && id
+          ? `the rules book, at the section "${heading}", ${site}/game_rules/index.html#${id}`
+          : `the rules book, ${site}/game_rules/index.html`;
+      }
+      const title = document.title.replace(/\s*\|\s*Kipukas\s*$/, '').trim();
+      return `${title || 'a page of the site'}, ${site}${path}`;
+    },
+
+    /**
      * Build a prompt that includes recent conversation history.
      * Packs the last N exchanges into a single text block so the
      * stateless server gets enough context for follow-up questions
-     * and accurate tool calls.
+     * and accurate tool calls. The question comes after a line saying the
+     * page it is asked from, and each earlier question says where it was
+     * asked (_pageNow).
      */
     _buildContextPrompt(currentPrompt) {
       const MAX_HISTORY = 3; // last 3 exchanges ≈ 6 messages
@@ -499,15 +540,16 @@ document.addEventListener('alpine:init', () => {
       // Take the last N*2 messages (pairs of user+assistant), excluding
       // the current user message we just appended
       const history = finished.slice(0, -1).slice(-(MAX_HISTORY * 2));
+      const page = `Page: ${this._pageNow()}`;
 
-      if (history.length === 0) return currentPrompt;
+      if (history.length === 0) return `${page}\n\n${currentPrompt}`;
 
       let context = 'Previous conversation:\n';
       for (const m of history) {
-        const role = m.isUser ? 'User' : 'Kippa';
+        const role = m.isUser ? (m.page ? `User (page: ${m.page})` : 'User') : 'Kippa';
         context += `${role}: ${m.text}\n`;
       }
-      context += `\nCurrent question: ${currentPrompt}`;
+      context += `\n${page}\nCurrent question: ${currentPrompt}`;
       return context;
     },
 

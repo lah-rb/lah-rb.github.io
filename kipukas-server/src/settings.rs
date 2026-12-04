@@ -72,7 +72,7 @@ pub const SCANNER_STATUS: Setting = Setting {
 /// Kippa, the chat in the rules book, shows under each answer how fast it
 /// was written, as Kippa's server measures it. The chat is a page script the
 /// engine does not draw: it reads this key from storage when it asks a
-/// question (`kipukas_rules_book/js/rules-book.js`), so nothing here is told
+/// question (`assets/js/kippa-chat.js`), so nothing here is told
 /// when it is turned.
 pub const KIPPA_SPEED: Setting = Setting {
     key: "kipukas-kippa-speed",
@@ -80,7 +80,8 @@ pub const KIPPA_SPEED: Setting = Setting {
     says: "Show under each of Kippa's answers how fast it was written: \
            how many tokens the model wrote for it, its thinking included, \
            and how many it wrote a second, timed from its first token. \
-           Kippa is the chat in the rules book.",
+           Kippa is the chat at the bottom right of the binder home, every \
+           card page and the rules book.",
 };
 
 /// Every setting, in the order the page lists them.

@@ -35,6 +35,43 @@ bg-terra: "bg-hero-pattern "
       </p>
       <div class="bg-kip-red w-3/4 h-0.5 place-self-center"></div>
 
+      <!-- ─── The Toolbar ─── -->
+      <h2 id="toolbar" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">The Toolbar and the Applet Drawer</h2>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        The toolbar runs down the right side of the page. At its top, the four squares open the
+        <b>applet drawer</b>. Below them are the home tile (the <b>k</b>, on every page but the binder home), the
+        <b>QR</b> button, and the tools of the page you are on: <b>search</b> and <b>filter</b> on the binder home,
+        the <b>fists</b> tool and the <b>eye</b> on a card's page. On the binder home the <b>install</b> button
+        shows while your browser can install the binder.
+      </p>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        The applet drawer holds the rest, each with a one-word label:
+      </p>
+
+      <ul class="z-20 w-5/6 md:w-4/6 place-self-center pb-2 list-disc list-inside space-y-1">
+        <li>On the binder home and on card pages, the game tools come first: <b>Fists</b> (on the binder home; a
+          card's page has a fists tile of its own), <b>Affinity</b>, <b>Timers</b>, <b>Rogues</b>, <b>Multiplayer</b>
+          and <b>Reset</b>.</li>
+        <li>Then the site's pages: <b>Rules</b>, <b>Recipes</b>, <b>Data</b> (Player Data), <b>Settings</b>,
+          <b>About</b> and <b>Privacy</b>. The rules book has the drawer too, with these.</li>
+      </ul>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        A tool opens over the page, and the page behind it holds still until you close it with its
+        <b>Close</b> button (<b>Cancel</b>, for Reset's question) or the Escape key; a tap beside most tools closes
+        them too. Left alone for a few seconds, the toolbar's tiles
+        fade so that they cover less of the page; the first tap on a faded tile only wakes them, and the next
+        one uses it. Kippa's button and the card copy buttons fade with them.
+      </p>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        Elsewhere on the page: your turn timers at the top left, the connection dot at the bottom left while you
+        are in a multiplayer room, and Kippa's button at the bottom right of the binder home, every card page
+        and the rules book.
+      </p>
+
       <!-- ─── Finding Cards ─── -->
       <h2 id="finding-cards" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">Finding Cards</h2>
 
@@ -176,7 +213,8 @@ bg-terra: "bg-hero-pattern "
         without losing it, including a card opened in a new tab. A round in progress is kept too: closing the
         fists tool only hides it, and <em>Cancel round</em> calls the round off for both players. A small dot
         in the bottom-left corner shows the connection: green when your opponent is connected, with a short
-        note when either of you is reconnecting.
+        note when either of you is reconnecting. To leave the room, open <b>Multiplayer</b> and press
+        <b>Disconnect</b>.
       </p>
 
       <div class="z-20 w-5/6 md:w-4/6 place-self-center pb-4 flex flex-wrap gap-4 justify-center">
@@ -241,9 +279,10 @@ bg-terra: "bg-hero-pattern "
       </div>
 
       <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
-        After your game is complete, use <b>New Game</b> (<b>Reset</b> in the applet drawer) to mend
-        every card, clear your affinity, and remove your turn timers. Extra copies of a card go too. In a
-        multiplayer room the shared timers stay.
+        After your game is complete, use <b>New Game</b> (<b>Reset</b> in the applet drawer, which asks first)
+        to mend every card, take extra copies out of play, clear your affinity and the card effects you added to
+        species, take your rogues off the list and remove your turn timers. In a multiplayer room the shared
+        timers stay. Your loyalty stays too: it carries from game to game.
       </p>
 
       <div class="z-20 w-5/6 md:w-4/6 place-self-center pb-4 flex justify-center">
@@ -256,10 +295,13 @@ bg-terra: "bg-hero-pattern "
 
       <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
         The turn timer tool helps players keep track of anything that lasts a number of diel cycles. Open it
-        from <b>Timers</b> in the applet drawer, give the timer a name, a number of diel cycles, and a color, and it
-        joins the list at the top left of the page. Each time the diel die is rolled, press
-        <b>Advance on Diel Roll</b> and every timer counts down by one. In a multiplayer room the timers are
-        shared, so both players see the same list and neither side can run the clock without the other knowing.
+        from <b>Timers</b> in the applet drawer, give the timer a name if you like (it is optional), a number of
+        diel cycles and a color, and press <b>New Timer</b>: it joins the list at the top left of the page. Each
+        time the diel die is rolled, press <b>Advance on Diel Roll</b> and every timer counts down by one. A
+        timer that runs out says <b>Complete!</b> for a few seconds, then fades away. The <b>&#x2715;</b> beside a
+        timer removes it, and the arrow under the list hides the list or shows it again. In a multiplayer room the
+        timers are shared, so both players see the same list and neither side can run the clock without the
+        other knowing.
       </p>
 
       <!-- ─── Affinity Tool ─── -->
@@ -282,10 +324,11 @@ bg-terra: "bg-hero-pattern "
 
       <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
         Each time you lock in a Character or Species card for a round of fists in a room, your loyalty with
-        that card grows, once per day per card. It is displayed as a <b>"♥ N plays"</b> badge on the card's
-        page. Loyalty is the one thing that carries from game to game: as a species comes to know you, your
-        loyalty counts for up to 4 towards its being under your control, a point at a time as your days with
-        that card add up. How many days that takes differs from card to card, and the card does not say.
+        that card grows, once per day per card. Loyalty is the one thing that carries from game to game: as a
+        species comes to know you, your loyalty counts for up to 4 towards its being under your control, a
+        point at a time as your days with that card add up. How many days that takes differs from card to card,
+        and the card does not say. A species' page shows it as <b>Loyalty</b>, so many of 4, among what decides
+        whether the species is under your control.
       </p>
 
       <!-- ─── Tameability Progress ─── -->
@@ -305,7 +348,8 @@ bg-terra: "bg-hero-pattern "
 
       <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
         When the bar reaches the mark the species is under your control. Short of it, the species is rogue.
-        A species with a tameability of 0 needs no taming, and neither does any character. For a rogue on the
+        A species with a tameability of 0 needs no taming, and its page says so; neither does any character. A
+        species whose tameability is beyond what the bar can reach says <b>Cannot be tamed: always rogue</b>. For a rogue on the
         map, see <a href="#rogue-souls" class="underline">Rogue Souls</a>. Incubation bonuses are not in the
         binder yet.
       </p>
@@ -347,8 +391,11 @@ bg-terra: "bg-hero-pattern "
       <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
         During our founders period all recipe combinations possible with the founder's double deck items have been
         published. You can find the recipe lookup tool under <b>Recipes</b> in the applet drawer, on every page of the
-        binder and in the rules book. The online lookup will always reside on the binder. For what we plan for recipes, see
-        <a href="/plans_and_ideas#recipes" class="underline">Plans and Ideas</a>.
+        binder and in the rules book. Tick the item cards you want to combine: tick one to see what that item does
+        alone, or two or three to see what they craft. The recipe's name and effect appear, with pictures of the
+        items it takes; untick an item to try another combination. What you ticked stays while you are on the
+        page, if you close the lookup and open it again. The online lookup will always reside on the binder. For
+        what we plan for recipes, see <a href="/plans_and_ideas#recipes" class="underline">Plans and Ideas</a>.
       </p>
 
       <div class="z-20 w-5/6 md:w-4/6 place-self-center pb-4 flex justify-center">
@@ -372,10 +419,11 @@ bg-terra: "bg-hero-pattern "
       </p>
 
       <ul class="z-20 w-5/6 md:w-4/6 place-self-center pb-2 list-disc list-inside space-y-1">
+        <li><b>It knows where you are</b> — each question is sent with the page you ask it from: the binder home, a card's page (with the card's name), or the section of the rules you are reading. So "What can you tell me about this page?" or "How do I use this card?" works.</li>
         <li><b>Short conversation memory</b> — only your last three exchanges are sent along with a new question; anything older is not remembered.</li>
         <li><b>Online only</b> — Kippa runs on our server, so it is not available offline.</li>
         <li><b>Chat history</b> — your chats are kept in this browser, on this device only, up to your 50 most recent. The clock button in the chat's header lists them to continue or delete; the pencil starts a new chat.</li>
-        <li><b>Expect delays</b> — Kippa thinks briefly before it answers, and limited hardware capacity means requests may queue when busy.</li>
+        <li><b>Expect delays</b> — Kippa thinks briefly before it answers, and limited hardware capacity means requests may queue when busy. A short note in the chat says what it is doing while you wait. <a href="#settings" class="underline">Kippa's speed</a>, in Settings, shows under each answer how fast it was written.</li>
         <li><b>Check facts</b> — Kippa can hallucinate and produce inaccurate results. The rules text is the canonical source.</li>
         <li><b>Offensive information</b> — while unlikely, Kippa may produce offensive or biased content. This does not reflect the views of Kipukas as a company.</li>
         <li><b>Context limits</b> — text input amount is limited, as is Kippa's output length.</li>
@@ -429,7 +477,31 @@ bg-terra: "bg-hero-pattern "
       <ul class="z-20 w-5/6 md:w-4/6 place-self-center pb-2 list-disc list-inside space-y-1">
         <li><b>Camera privacy notice</b> — on once you have accepted the QR scanner's privacy notice. Turn it off to take that back; the scanner will show its notice again before it next uses the camera.</li>
         <li><b>Scanner status</b> — shows a small readout on the scanner of the camera's picture size and how long each frame takes to read. Off unless you turn it on.</li>
+        <li><b>Kippa's speed</b> — shows under each of Kippa's answers how many tokens the model wrote for it, its thinking included, and how many it wrote a second. Off unless you turn it on.</li>
       </ul>
+
+      <!-- ─── The Rules Book ─── -->
+      <h2 id="rules-book" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">The Rules Book</h2>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        The <a href="/game_rules/" class="underline">Rules</a> are a page of their own, with a toolbar of their own
+        below the applet drawer and the home tile:
+      </p>
+
+      <ul class="z-20 w-5/6 md:w-4/6 place-self-center pb-2 list-disc list-inside space-y-1">
+        <li><b>Search</b> (magnifying glass, or Ctrl-K / Cmd-K) — type a word or a phrase and pick a result to
+          jump to it in the rules.</li>
+        <li><b>QR</b> — the same scanner as on the binder.</li>
+        <li><b>Export to PDF</b> (printer) — downloads the rules as a PDF to print or keep.</li>
+        <li><b>Table of contents</b> (list) — every section, with the one you are reading marked; tap one to go
+          there.</li>
+        <li>The arrow under the toolbar folds the tools away and brings them back.</li>
+      </ul>
+
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        Kippa's button is at the bottom right, as on the binder's pages. On a phone or a tablet the toolbar fades
+        when left alone, like the binder's.
+      </p>
 
       <!-- ─── General Tips ─── -->
       <h2 id="tips" class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">General Tips</h2>
