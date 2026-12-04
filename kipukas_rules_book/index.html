@@ -59,7 +59,7 @@
          capture handler swallows that first wake-tap so it doesn't fire an action). -->
     <div class="ghost-toolbar z-40 flex flex-col items-center gap-2 fixed top-0 right-0 w-fit mx-2 my-6 md:m-8"
          :class="{ 'toolbar-idle': toolbarIdle }"
-         @click.capture="if (toolbarIdle && $event.target.closest('.toolbar-tile, .toolbar-tile-pill')) { $event.stopPropagation(); $event.preventDefault(); } pokeToolbar()"
+         @click.capture="if (toolbarIdle && $event.target.closest('.toolbar-tile, .toolbar-tile-pill, .kippa-button:not([aria-expanded=true])')) { $event.stopPropagation(); $event.preventDefault(); } pokeToolbar()"
          @keydown.capture="pokeToolbar()">
 
         <!-- The applet drawer, at the top as on the binder's pages. The build
@@ -167,6 +167,10 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
             </svg>
         </button>
+
+        <!-- Kippa, at the bottom right: the build puts _includes/kippa_chat.html
+             here, inside the toolbar, so its button fades with the tiles. -->
+        <!-- kippa-chat -->
     </div>
 
     <!-- Table of Contents modal -->
@@ -228,127 +232,9 @@
     <!-- The QR scanner: an engine-owned view, empty while it is closed -->
     <div id="qr-container" data-engine-view="/api/qr/status"></div>
 
-    <!-- Chat Widget (Kippa) -->
-    <div class="fixed bottom-5 right-5 z-50">
-        <!-- Chat toggle button -->
-        <!-- Kippa itself is the button: its shape in emerald-700, no disc behind it -->
-        <button @click="toggleChat()" :aria-label="chatOpen ? 'Close chat' : 'Open Kippa chat'"
-            class="w-14 h-14 text-emerald-700 hover:text-emerald-800 drop-shadow-lg flex items-center justify-center transition-all hover:scale-105">
-            <img x-show="!chatOpen" src="/assets/utility_images/kippa.svg" alt="" aria-hidden="true"
-                width="250" height="225" class="w-14 h-auto">
-            <svg x-show="chatOpen" x-cloak class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"/>
-            </svg>
-        </button>
-
-        <!-- Chat panel -->
-        <div x-show="chatOpen" x-cloak
-             x-transition.duration.300ms
-             class="absolute bottom-16 right-0 w-80 sm:w-96 h-112 bg-white rounded-2xl shadow-2xl border border-emerald-200 flex flex-col overflow-hidden"
-             id="chat-panel">
-            <!-- Chat header: light, like the site's other panels, with Kippa as the button shows it -->
-            <div class="bg-emerald-50 px-4 py-3 flex items-center gap-2 border-b border-emerald-200 shrink-0">
-                <img src="/assets/utility_images/kippa.svg" alt="" aria-hidden="true"
-                    width="250" height="225" class="w-7 h-auto shrink-0">
-                <span class="font-semibold text-emerald-900 text-sm">Kippa — Rules Assistant</span>
-                <div class="flex-1"></div>
-                <!-- Chat history (this browser's past chats) and a new chat -->
-                <button type="button" @click="showHistory ? (showHistory = false) : openHistory()"
-                        :aria-label="showHistory ? 'Back to the chat' : 'Chat history'" title="Chat history"
-                        class="p-1 rounded text-emerald-800 hover:bg-emerald-100" :class="{ 'bg-emerald-100': showHistory }">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-                    </svg>
-                </button>
-                <button type="button" @click="newChat()" :disabled="chatStreaming" aria-label="New chat" title="New chat"
-                        class="p-1 rounded text-emerald-800 hover:bg-emerald-100 disabled:opacity-40">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/>
-                    </svg>
-                </button>
-                <div class="w-2 h-2 rounded-full"
-                     :class="[chatOnline ? 'bg-green-500' : 'bg-gray-400', chatStreaming ? 'animate-pulse' : '']"
-                     :title="chatOnline ? (chatStreaming ? 'Kippa is answering' : 'Online') : 'Offline'"></div>
-            </div>
-
-            <div class="relative flex-1 flex flex-col min-h-0">
-            <!-- Chat history: this browser's past chats with Kippa, kept in IndexedDB
-                 (rules-book.js, kippaChats). Over the chat while it is open. -->
-            <div x-show="showHistory" x-cloak class="absolute inset-0 z-10 bg-white flex flex-col">
-                <div class="flex-1 overflow-y-auto">
-                    <template x-if="historyList.length === 0">
-                        <p class="p-4 text-sm text-slate-500">No saved chats yet. Your chats with Kippa are kept here, in this browser only.</p>
-                    </template>
-                    <template x-for="c in historyList" :key="c.id">
-                        <div class="flex items-start gap-2 px-3 py-2 border-b border-emerald-100"
-                             :class="c.id === chatId ? 'bg-emerald-50' : 'hover:bg-emerald-50'">
-                            <button type="button" @click="openChat(c.id)" class="flex-1 min-w-0 text-left">
-                                <div class="text-sm text-slate-900 truncate" x-text="c.title"></div>
-                                <div class="text-xs text-slate-500" x-text="chatWhen(c.updated) + ' · ' + c.count + (c.count === 1 ? ' message' : ' messages')"></div>
-                            </button>
-                            <button type="button" @click="deleteChat(c.id)" aria-label="Delete this chat" title="Delete"
-                                    class="p-1 text-slate-400 hover:text-kip-red shrink-0">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </template>
-                </div>
-                <div class="border-t border-emerald-200 p-3 flex items-center justify-between gap-2 shrink-0">
-                    <button type="button" @click="newChat()" :disabled="chatStreaming"
-                            class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-sm disabled:opacity-50">New chat</button>
-                    <button type="button" x-show="historyList.length" @click="clearHistory()"
-                            class="text-xs text-slate-500 hover:text-kip-red"
-                            x-text="_clearArmed ? 'Tap again to delete all' : 'Delete all'"></button>
-                </div>
-            </div>
-
-            <!-- Chat messages -->
-            <div x-ref="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-3 text-sm">
-                <template x-for="(msg, i) in messages" :key="i">
-                    <div :class="msg.isUser ? 'flex flex-col items-end' : 'flex flex-col items-start'">
-                        <div class="chat-bubble rounded-xl px-3 py-2"
-                             :class="{
-                                 'bg-emerald-700 text-white rounded-br-sm': msg.isUser,
-                                 'bg-emerald-50 text-slate-900 border border-emerald-200 rounded-bl-sm': !msg.isUser
-                             }">
-                            <!-- Drawn by paintAnswer: an answer's new text fades in as it comes -->
-                            <div class="markdown-content" x-effect="paintAnswer($el, msg)"></div>
-                        </div>
-                        <!-- How fast the answer was written, while the settings page's "Kippa's speed" is on -->
-                        <p x-show="paceShown && msg.pace" x-cloak x-text="paceText(msg.pace)"
-                           class="mt-1 px-1 text-xs text-slate-500 tabular-nums"></p>
-                    </div>
-                </template>
-                <!-- Where the answer has got to while no text comes (connecting, waiting for a seat, thinking, looking up a card): not a message, and gone when text comes -->
-                <p x-show="chatNotice" x-cloak x-text="chatNotice" role="status"
-                   class="text-xs italic text-slate-500 px-1 motion-safe:animate-pulse"></p>
-            </div>
-
-            <!-- Chat input -->
-            <form @submit.prevent="sendMessage()" class="border-t border-emerald-200 p-3 flex gap-2 shrink-0">
-                <input type="text" x-model="chatInput" placeholder="Ask Kippa..."
-                    :placeholder="chatOnline ? 'Ask Kippa...' : 'Offline'"
-                    :disabled="!chatOnline"
-                    class="flex-1 bg-white border border-emerald-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-emerald-600 disabled:opacity-50"
-                    autocomplete="off">
-                <button type="submit"
-                    :disabled="!chatOnline || chatStreaming"
-                    class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    x-text="chatStreaming ? '...' : 'Send'">Send</button>
-            </form>
-            </div>
-        </div>
-    </div>
-
     <!-- Room status pill: the same engine-owned view as _includes/room_status.html
          (this page is not built by Jekyll, so it cannot use the include). -->
     <div data-engine-view="/api/room/pill" role="status" aria-live="polite"></div>
-
-    <!-- Vendor dependencies (for chat markdown rendering in dev/runtime) -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
 
     <!-- Rules book Alpine component -->
     <script src="js/rules-book.js"></script>

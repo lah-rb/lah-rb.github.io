@@ -277,15 +277,8 @@ html = html.replace(
   `$1\n${preRenderedContent}\n            $2`,
 );
 
-// 9b. Replace CDN vendor scripts with local paths
-html = html.replace(
-  /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/marked\/marked\.min\.js"><\/script>/,
-  '<script src="js/vendor/marked.umd.js"></script>',
-);
-html = html.replace(
-  /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/dompurify@[\d.]+\/dist\/purify\.min\.js"><\/script>/,
-  '<script src="js/vendor/purify.min.js"></script>',
-);
+// The page loads no Markdown scripts of its own: Kippa's chat fetches the
+// copies in js/vendor/ the first time it is opened (assets/js/kippa-chat.js).
 
 // 9c. The applet drawer: the binder's own markup for it, and the dialogs it
 // opens, in place of the marker in the toolbar, so the two cannot drift
@@ -300,6 +293,14 @@ const drawer = ['applet_drawer.html', 'recipe_tool.html']
   .replace('{{ include.play }}', '');
 if (/\{[%{]/.test(drawer)) throw new Error('the applet drawer files hold Liquid');
 html = html.replace(DRAWER_MARKER, () => drawer);
+
+// 9d. Kippa's chat: the binder's own markup for it (it loads its script
+// itself), at the bottom right inside the toolbar, in place of its marker.
+const KIPPA_MARKER = '<!-- kippa-chat -->';
+if (!html.includes(KIPPA_MARKER)) throw new Error(`index.html has no ${KIPPA_MARKER} marker`);
+const kippa = Deno.readTextFileSync(join(ROOT, '..', '_includes', 'kippa_chat.html'));
+if (/\{[%{]/.test(kippa)) throw new Error('kippa_chat.html holds Liquid');
+html = html.replace(KIPPA_MARKER, () => kippa);
 
 Deno.writeTextFileSync(join(DIST, 'index.html'), html);
 console.log('   → dist/index.html (with the applet drawer)');

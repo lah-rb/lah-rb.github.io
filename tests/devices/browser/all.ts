@@ -11,6 +11,7 @@ import { run as control } from './control.ts';
 import { run as copies } from './copies.ts';
 import { run as finalblows } from './finalblows.ts';
 import { run as handover } from './handover.ts';
+import { run as kippa } from './kippa.ts';
 import { run as drawer } from './drawer.ts';
 import { run as rogues } from './rogues.ts';
 import { run as seat } from './seat.ts';
@@ -36,6 +37,7 @@ const all = [
   ['handover', handover],
   ['rogues', rogues],
   ['drawer', drawer],
+  ['kippa', kippa],
 ] as const;
 for (const [name, run] of all) {
   try {

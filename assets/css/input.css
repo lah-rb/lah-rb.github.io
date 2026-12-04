@@ -206,11 +206,16 @@ form[aria-busy="true"] button {
    fade them too. Tiles stay pointer-interactive while ghosted (tap to wake). Which
    breakpoints ghost is gated in JS (binder: all sizes; rules book: mobile/tablet). */
 .ghost-toolbar .toolbar-tile,
-.ghost-toolbar .toolbar-tile-pill {
+.ghost-toolbar .toolbar-tile-pill,
+.ghost-toolbar .kippa-button {
   transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.5s ease, filter 0.5s ease;
 }
 .ghost-toolbar.toolbar-idle .toolbar-tile,
 .ghost-toolbar.toolbar-idle .toolbar-tile-pill { opacity: 0.4; filter: grayscale(0.85); }
+/* Kippa's button (_includes/kippa_chat.html) fades with the tiles, but not
+   while its chat is open: it is then the button that closes the chat. Its
+   gray goes in through Tailwind's filter variable, so its drop shadow stays. */
+.ghost-toolbar.toolbar-idle .kippa-button:not([aria-expanded=true]) { opacity: 0.4; --tw-grayscale: grayscale(85%); }
 
 /* Staggered "drop & stack" reveal for the collapsible tool tiles (binder + rules
    book): each tile falls into its slot top-to-bottom with a slight settle, so the
