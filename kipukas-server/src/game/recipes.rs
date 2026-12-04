@@ -1,13 +1,16 @@
 //! The recipe lookup: pick up to three base items and read what they make.
 //!
-//! The lookup is one engine-owned view (Pattern 13) of `/api/recipes`: the
+//! The lookup is shown in a dialog behind the book in the toolbar
+//! (`_includes/recipe_tool.html`; it was a page of its own until
+//! 2026-12-04). It is one engine-owned view (Pattern 13) of `/api/recipes`: the
 //! items to pick from, the recipe for what is picked, and the picked items'
 //! pictures. What is picked is held here. A box is a post that picks or
 //! unpicks one item; the engine answers by drawing the view again, with the
 //! picked boxes checked and the rest disabled once [`MOST`] are picked. The
 //! page keeps no count, no copy of the choices and no recipes.
 //!
-//! The picks last as long as the engine does: until the page is left. They
+//! The picks last as long as the engine does: until the page is left, so
+//! closing the dialog and opening it again finds them as they were. They
 //! are a scratch pad, not game state, and are not saved with the player's
 //! data.
 //!
@@ -172,16 +175,16 @@ pub fn render() -> String {
 
     // The picked items' pictures, with a plus between them on a wide screen.
     // The row is as tall as its pictures (they are taller than they are
-    // wide), and no shorter on a wide screen than the lookup's page keeps
-    // for it before it is drawn.
-    html.push_str(r#"<div class="flex flex-wrap m-4 justify-center md:min-h-40 gap-4">"#);
+    // wide). Three of them and their pluses fit on one line of the dialog
+    // the lookup is shown in (`_includes/recipe_tool.html`), on a phone too.
+    html.push_str(r#"<div class="flex flex-wrap my-4 justify-center gap-4">"#);
     for item in ITEMS {
         let is_picked = picked.contains(&item);
         let follows_another = is_picked && picked.first() != Some(&item);
         html.push_str(&format!(
             concat!(
-                r#"<p class="appear text-7xl content-center mx-2 hidden lg:block" aria-hidden="true"{plus}>+</p>"#,
-                r#"<img class="appear rounded outline outline-1 outline-kip-drk-goldenrod" width="160" height="160" "#,
+                r#"<p class="appear text-4xl content-center hidden lg:block" aria-hidden="true"{plus}>+</p>"#,
+                r#"<img class="appear w-20 sm:w-24 rounded outline outline-1 outline-kip-drk-goldenrod" width="160" height="160" "#,
                 r#"src="/assets/images/{item}.jxl?d=400" alt="{title}"{picture}>"#,
             ),
             plus = if follows_another { "" } else { " hidden" },

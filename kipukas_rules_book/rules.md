@@ -664,7 +664,7 @@ What one of these cards gives to taming counts among the card effects of your st
 
 ### Recipes {#recipes}
 
-During our founders period, we have released all recipe combinations that are possible to make with the founder's double deck items, and any player may use any of them. To look one up, open the menu in the toolbar on kipukas.cards and choose View Item Recipes. Tick the item cards you want to combine: tick one to see what that item does alone, or two or three to see what they craft. The recipe's name and effect appear with pictures of the items it takes. Untick an item to try another combination. When a recipe is crafted, either player can check it there. See [Using the Binder](/using_the_binder#recipes-lookup) in the About Kipukas articles page in the binder for a screenshot and details.
+During our founders period, we have released all recipe combinations that are possible to make with the founder's double deck items, and any player may use any of them. To look one up, tap the book (Item Recipes) in the toolbar on kipukas.cards. Tick the item cards you want to combine: tick one to see what that item does alone, or two or three to see what they craft. The recipe's name and effect appear with pictures of the items it takes. Untick an item to try another combination. When a recipe is crafted, either player can check it there. See [Using the Binder](/using_the_binder#recipes-lookup) in the About Kipukas articles page in the binder for a screenshot and details.
 
 
 ## Personal Effect Cards {#personal_effects}

@@ -1,0 +1,58 @@
+<!-- Item recipes (Pattern 11): the recipe lookup in a dialog, opened from the
+     book in the toolbar. The lookup is an engine-owned view (Pattern 13,
+     assets/js/kipukas-view.js) of /api/recipes: the engine holds what is
+     picked, the recipes and the rule that a recipe combines at most three
+     items (kipukas-server/src/game/recipes.rs), and draws it each time the
+     dialog opens. This file holds no copy of them. The dialog's opening and
+     closing stays Alpine.
+
+     The lookup was a page of its own at /recipes until 2026-12-04. That
+     address now forwards to the binder with #recipes, which opens the
+     dialog here (sections/recipes.html); the mark is then taken off the
+     address, so a reload does not open it again. Only on the binder home:
+     elsewhere #recipes is a section's anchor (Plans and Ideas, the rules).
+
+     The rules book has a copy of this dialog in its own toolbar
+     (kipukas_rules_book/index.html): change the two together. -->
+<div x-data="{ showRecipes: false }"
+     x-init="if (location.pathname === '/' && location.hash === '#recipes') { showRecipes = true; history.replaceState(null, '', location.pathname + location.search); }"
+     class="relative place-content-center">
+
+    <button @click="showRecipes = !showRecipes" class="toolbar-tile" aria-label="Item recipes" title="Item recipes">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            class="toolbar-tile-icon stroke-kip-drk-goldenrod hover:stroke-kip-red">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+        </svg>
+    </button>
+
+    <!-- Held near the top of the screen rather than in its middle: picking an
+         item adds pictures below, and the boxes above them then stay where
+         they were tapped. Focus is not moved into it when it opens: the
+         engine draws the boxes a moment later, so the first thing to take it
+         would be the link at the bottom. Tab still goes in and stays in. -->
+    <div x-show="showRecipes" x-cloak
+        role="dialog" aria-modal="true" aria-labelledby="recipes-title"
+        x-trap.noautofocus="showRecipes" @keydown.escape.window="showRecipes = false"
+        class="fixed inset-0 flex items-start justify-center z-50 p-4 pt-[8vh]"
+        x-transition.duration.350ms>
+
+        <div class="absolute inset-0 bg-slate-300 opacity-75" @click="showRecipes = false"></div>
+
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-lg max-h-[84vh] overflow-y-auto relative">
+            <div class="p-4 text-kip-drk-goldenrod">
+                <h2 id="recipes-title" class="text-xl font-bold mb-3">Item Recipes</h2>
+                <div data-engine-view="/api/recipes" class="min-h-48"></div>
+                <p class="text-sm">
+                    Tick one item to see what it does alone, or two or three to see what they craft. These are
+                    all the recipes for the items in the founder's double deck. For what we plan for recipes, see
+                    <a href="/plans_and_ideas#recipes" class="underline">Plans and Ideas</a>.
+                </p>
+            </div>
+
+            <button @click="showRecipes = false"
+              class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded-b text-sm">
+              Close
+            </button>
+        </div>
+    </div>
+</div>

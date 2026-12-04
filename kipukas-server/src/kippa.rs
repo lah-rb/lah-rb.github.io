@@ -153,7 +153,9 @@ struct Recipes<'a> {
     recipes: Vec<Recipe<'a>>,
 }
 
-/// The address of the recipe lookup (`sections/recipes.html`).
+/// The address of the recipe lookup. Since 2026-12-04 the lookup is a dialog
+/// in the toolbar, and this address forwards to the binder with the dialog
+/// open (`sections/recipes.html`), so the links Kippa gives still land on it.
 const RECIPES_PAGE: &str = "/recipes";
 
 /// The recipes as JSON, written beside the card catalog as
