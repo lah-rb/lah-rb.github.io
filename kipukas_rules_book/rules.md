@@ -322,7 +322,7 @@ Whether by God or by man, this is where the soul was created to live. Habitat sh
 
 **Forest**
 - *Primary Effect:* Foresters skillfully read the terrain, navigate the canopy, and track wildlife to cross safely.
-- *Secondary Effect:* Other souls get lost. While in a forest territory they move as a [rogue](#rogue) does: number the paths from their stand 1-6 and roll a D6 for each step.
+- *Secondary Effect:* Other souls get lost. While in a forest territory they move as a [rogue](#rogue) does: number the paths from their stand, one number each, starting from 1, and roll a D6 for each step, rolling again on a number with no path.
 
 **Plains**
 - *Primary Effect:* Plains dwellers know the only safe shelter is a sturdy one and take no storm damage in the plains.
@@ -404,11 +404,13 @@ Two things follow from the numbers. A player with no history with a card can bri
 
 ### Rogue Species {#rogue}
 
-Each day, before either player's turn, you must roll for the rogue species' movement. Assign the paths connected to its current movement/territory stand, numbers 1-6. Roll a D6, then move the species along the appropriate path. Repeat until it has moved its entire Movement Range. Movement is the responsibility of the person who originally played the rogue. If the territory it moves into is occupied by souls you or your opponent controls, it must attack all souls (for both players) in the territory until it loses once. Rogues can move into and attack souls within either player's capital.  
+Each day, before either player's turn, you must roll for the rogue species' movement. Number the paths connected to its current movement/territory stand, one number each, starting from 1. Roll a D6 and move the species along the path with that number; on a number with no path, roll again. Repeat until it has moved its entire Movement Range. Movement is the responsibility of the person who originally played the rogue. If the territory it moves into is occupied by souls you or your opponent controls, it must attack all souls (for both players) in the territory until it loses once. Rogues can move into and attack souls within either player's capital.  
   
 Players engage in [contention actions](#ADRH) (attack, retreat, or reinforce) against rogues like they do against their opponent. You can also enter an agreement with your opponent to attack rogues in a certain order anor abstain from attacking each other until the rogue is defeated. Trading or gifting cards in hand is acceptable for these negotiations (Your hand cannot have more than 3 cards, no exceptions!) Dishonesty in these agreements is entirely possible, so be careful. Souls on the top of the card stack will be attacked first.  
   
 If a rogue defeats all soul cards in a territory's base camp, remove the claim token on the territory. Rogue species must roll against trap and terrain feature cards when applicable, then reap consequences as well as benefits. Rogues must be revealed. Failure to do so will result in an immediate victory for the opposite player. If a rogue manages to defeat a player by defeating all souls in their capital while they control no base camps, the other player must defeat or tame the rogue soul. Failure to do so will result in a dual defeat.
+
+> The rogue tool on kipukas.cards keeps track of where each rogue you put on the map stands and picks its path for each stand it moves, so no die is needed. See [Using the Binder](/using_the_binder#rogue-souls) in the About Kipukas articles page in the binder for details on the web app feature.
 
 
 ### Taming Rogue Species {#taming}
