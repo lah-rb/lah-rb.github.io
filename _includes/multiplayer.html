@@ -15,15 +15,15 @@
   <!-- Full-screen modal overlay -->
   <div x-show="showMultiplayer" x-cloak
     role="dialog" aria-modal="true" aria-label="Multiplayer room"
-    x-trap="showMultiplayer" @keydown.escape.window="showMultiplayer = false"
+    x-trap.inert.noscroll="showMultiplayer" @keydown.escape.window="showMultiplayer = false"
     class="fixed inset-0 flex items-center justify-center z-50"
     x-transition.duration.350ms>
 
     <!-- Backdrop -->
-    <div class="absolute inset-0 bg-slate-300 opacity-75" @click="showMultiplayer = false"></div>
+    <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showMultiplayer = false"></div>
 
     <!-- Modal content -->
-    <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto relative">
+    <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
       <div id="room-status" data-engine-view="/api/room/status"></div>
 
       <!-- Close button -->

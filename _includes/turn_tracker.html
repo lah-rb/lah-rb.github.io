@@ -9,16 +9,17 @@
      In a room the dialog hides and multiplayer_turn_tool.html takes over;
      the list stays, and the engine fills it with the room's timers. -->
 <div x-data="{ showTurnTracker: false }" x-show="!$store.room.inRoom" x-cloak class="contents"
+     x-init="$watch('$store.room.inRoom', value => { if (value) showTurnTracker = false })"
      @kipukas-applet.window="if ($event.detail === 'timers' && !$store.room.inRoom) showTurnTracker = true">
     <div x-show="showTurnTracker && !$store.room.inRoom" x-cloak
         role="dialog" aria-modal="true" aria-label="Turn timer"
-        x-trap="showTurnTracker" @keydown.escape.window="showTurnTracker = false"
+        x-trap.inert.noscroll="showTurnTracker" @keydown.escape.window="showTurnTracker = false"
         class="fixed inset-0 flex items-center justify-center z-50"
         x-transition.duration.350ms>
 
-        <div class="absolute inset-0 bg-slate-300 opacity-75" @click="showTurnTracker = false"></div>
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showTurnTracker = false"></div>
 
-        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto relative">
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
             <div class="p-3 border-b border-slate-300">
                 <p class="text-lg font-bold text-kip-drk-sienna">Turn Timer</p>
             </div>

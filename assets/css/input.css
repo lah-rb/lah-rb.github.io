@@ -131,6 +131,13 @@
   .drawer-item-icon.drawer-item-fill { fill: currentColor; stroke: none; }
 }
 
+/* ── A dialog holds the rules book still ──
+   A dialog's trap (x-trap.noscroll) stops the page scrolling by putting
+   overflow: hidden on <html>. The rules book scrolls in a pane of its own
+   (main#content-scroll), not the page, so while that is on the pane holds
+   still too. Outside any layer, so it outweighs the pane's overflow-y-auto. */
+html[style*="overflow: hidden"] #content-scroll { overflow: hidden; }
+
 /* ── Damage hearts ──
    A damage slot is a button holding a heart (the engine draws it:
    kipukas-server/src/game/damage.rs). Every slot carries both drawings, the

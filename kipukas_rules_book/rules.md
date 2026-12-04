@@ -456,7 +456,7 @@ As souls accrue injuries (lose KEAL means), their tolerance for new injuries bec
   
 Healing has a section of its own: see [Healing](#healing).
 
-Track injuries in the **Combat section** of each card's page on kipukas.cards. After your game, use Reset in the applet drawer on a card's page to clear all KEAL state. For screenshots and details see [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
+Track injuries in the **Combat section** of each card's page on kipukas.cards. After your game, use Reset in the applet drawer to clear all KEAL state. For screenshots and details see [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
 
 
 ### Healing {#healing}

@@ -435,20 +435,21 @@ Firefox does not keep a page that is left while its art is still loading, nor th
 ```html
 <!-- 1. Alpine: the tool's own visual state, and telling the engine of a closing
         where the engine cares (here: what the dialog said is not said again) -->
-<div x-data="{ showMultiplayer: false }" class="relative place-content-center"
+<div x-data="{ showMultiplayer: false }" class="contents"
+     @kipukas-applet.window="if ($event.detail === 'multiplayer') showMultiplayer = true"
      x-init="$watch('showMultiplayer', value => { if (!value) kipukasViews.post('/api/room/status', 'action=close'); })">
 
-    <!-- 2. The button toggles visibility -->
-    <button aria-label="Toggle Multiplayer" @click="showMultiplayer = !showMultiplayer" class="toolbar-tile">...</button>
+    <!-- 2. Opened from Multiplayer in the applet drawer, which asks for it by name -->
 
-    <!-- 3. The dialog: Tailwind for layout, Alpine for show/hide, focus and Escape -->
+    <!-- 3. The dialog: Tailwind for layout, Alpine for show/hide, focus, Escape,
+            and the page behind it held still -->
     <div x-show="showMultiplayer" x-cloak role="dialog" aria-modal="true" aria-label="Multiplayer room"
-        x-trap="showMultiplayer" @keydown.escape.window="showMultiplayer = false"
+        x-trap.inert.noscroll="showMultiplayer" @keydown.escape.window="showMultiplayer = false"
         class="fixed inset-0 flex items-center justify-center z-50" x-transition.duration.350ms>
 
-        <div class="absolute inset-0 bg-slate-300 opacity-75" @click="showMultiplayer = false"></div>
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showMultiplayer = false"></div>
 
-        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto relative">
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
             <!-- 4. What it holds: an engine-owned view, drawn each time the dialog opens -->
             <div id="room-status" data-engine-view="/api/room/status"></div>
 
@@ -465,7 +466,9 @@ Firefox does not keep a page that is left while its art is still loading, nor th
 | **Contents** | Engine-owned view | Drawn by the engine each time the tool opens; its controls post to the engine |
 | **Styling** | Tailwind utilities | Inline classes, in the include and in what the engine renders (Tailwind scans `kipukas-server/src/**/*.rs`) |
 
-**Opened from the applet drawer.** The drawer (`_includes/applet_drawer.html`) is the toolbar's top tile, in the place the site menu had until 2026-12-04. It holds each applet as an icon over a one-word label: the site's pages as links, and tools. A tool opened from it does not live in it: the drawer closes and dispatches `kipukas-applet` with the tool's name, and the tool's dialog answers on the window (`@kipukas-applet.window="if ($event.detail === 'recipes') ..."`). So a dialog does not depend on where its tile sits. Since 2026-12-04 every game tool opens this way: the drawer's Play group (`_includes/applet_play.html`, on the binder home and card pages) holds Fists (the binder home only: a card page keeps its fists tile, since it fights with the card shown), Affinity, Timers, Rogues, Multiplayer and Reset (New Game). `toolbar.html` decides which items show from the page's flags and puts the dialogs after the tiles; a dialog's wrapper is `display: contents`, so it takes no place among them (a zero-height flex item would still add a gap). A tool with a solo and a room version (fists, the turn timer) has both answer the same name, each only while its version is the one in use. The toolbar keeps navigation (the drawer, home, QR), what belongs to the page (search and the filter; fists and the view toggle) and the install button; with so few tiles the show/hide pill went too. The drawer's items are `.drawer-item`, not `.toolbar-tile`, so a tap on one is never swallowed by the toolbar waking. The rules book has the same drawer: its build (`kipukas_rules_book/scripts/build.ts`) puts the drawer and the dialogs it opens into its page in place of `<!-- applet-drawer -->`, so those files hold no Liquid and their links are absolute.
+**The page behind a dialog holds still.** Every dialog's trap is `x-trap.inert.noscroll`: `noscroll` stops the page scrolling while it is open, and `inert` hides the rest of the page from a screen reader. Two more for Safari on older iPhones, which can scroll the page under a touch anyway: the dialog's scrolling panel is `overscroll-contain`, so reaching its end does not carry on into the page, and its backdrop is `touch-none`, so a drag on it moves nothing (a tap still closes it). A tool with a solo and a room version closes the solo dialog when a room starts, so a hidden dialog never holds the page still. Added 2026-12-04, when the dialogs grew long enough to scroll.
+
+**Opened from the applet drawer.** The drawer (`_includes/applet_drawer.html`) is the toolbar's top tile, in the place the site menu had until 2026-12-04. It holds each applet as an icon over a one-word label: the site's pages as links, and tools. A tool opened from it does not live in it: the drawer closes and dispatches `kipukas-applet` with the tool's name, and the tool's dialog answers on the window (`@kipukas-applet.window="if ($event.detail === 'recipes') ..."`). So a dialog does not depend on where its tile sits. Since 2026-12-04 every game tool opens this way: the drawer's Play group (`_includes/applet_play.html`, on the binder home and card pages) holds Fists (the binder home only: a card page keeps its fists tile, since it fights with the card shown), Affinity, Timers, Rogues, Multiplayer and Reset (New Game, on both: it was kept off the binder's toolbar only to save room). `toolbar.html` decides which items show from the page's flags and puts the dialogs after the tiles; a dialog's wrapper is `display: contents`, so it takes no place among them (a zero-height flex item would still add a gap). A tool with a solo and a room version (fists, the turn timer) has both answer the same name, each only while its version is the one in use. The toolbar keeps navigation (the drawer, home, QR), what belongs to the page (search and the filter; fists and the view toggle) and the install button; with so few tiles the show/hide pill went too. The drawer's items are `.drawer-item`, not `.toolbar-tile`, so a tap on one is never swallowed by the toolbar waking. The rules book has the same drawer: its build (`kipukas_rules_book/scripts/build.ts`) puts the drawer and the dialogs it opens into its page in place of `<!-- applet-drawer -->`, so those files hold no Liquid and their links are absolute.
 
 **Why it works:**
 

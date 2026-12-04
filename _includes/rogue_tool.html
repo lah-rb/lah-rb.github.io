@@ -12,13 +12,13 @@
      @kipukas-applet.window="if ($event.detail === 'rogues') showRogues = true">
     <div x-show="showRogues" x-cloak
         role="dialog" aria-modal="true" aria-label="Rogue souls"
-        x-trap="showRogues" @keydown.escape.window="showRogues = false"
+        x-trap.inert.noscroll="showRogues" @keydown.escape.window="showRogues = false"
         class="fixed inset-0 flex items-center justify-center z-50"
         x-transition.duration.350ms>
 
-        <div class="absolute inset-0 bg-slate-300 opacity-75" @click="showRogues = false"></div>
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showRogues = false"></div>
 
-        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto relative">
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
             <div class="p-3 border-b border-slate-300">
                 <p class="text-lg font-bold text-kip-drk-sienna">Rogue Souls</p>
             </div>

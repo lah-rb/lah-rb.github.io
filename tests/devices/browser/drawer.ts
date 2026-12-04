@@ -24,7 +24,7 @@ import { device } from './sync.ts';
 
 const VIEW = '[data-engine-view="/api/recipes"]';
 const SITE = 'Rules, Recipes, Data, Settings, About, Privacy';
-const BINDER = `Fists, Affinity, Timers, Rogues, Multiplayer, ${SITE}`;
+const BINDER = `Fists, Affinity, Timers, Rogues, Multiplayer, Reset, ${SITE}`;
 const CARD = `Affinity, Timers, Rogues, Multiplayer, Reset, ${SITE}`;
 
 /** The toolbar's tiles that show, top to bottom, and how far down they reach. */
@@ -209,16 +209,58 @@ export async function run(site: string, checks: Checks) {
       ['Timers', '#turn-tracker-panel'],
       ['Rogues', '[data-engine-view="/api/game/rogues"]'],
       ['Multiplayer', '[data-engine-view="/api/room/status"]'],
+      ['Reset', '#modal-title-new-game'],
     ];
     const notOpened: string[] = [];
     for (const [label, selector] of binderTools) {
       if (!(await opens(page, label, selector))) notOpened.push(label);
     }
     checks.check(
-      'drawer: on the binder Fists, Affinity, Timers, Rogues and Multiplayer each open their dialog and close the drawer',
+      'drawer: on the binder Fists, Affinity, Timers, Rogues, Multiplayer and Reset each open their dialog and close the drawer (Reset is closed, not taken)',
       notOpened.length === 0,
       notOpened.join(', '),
     );
+    // ── The page behind a dialog holds still ──
+
+    await page.evaluate(() => scrollTo(0, 300));
+    await sleep(300);
+    await openDrawer(page);
+    await applet(page, 'Affinity');
+    await until(
+      'the affinity dialog',
+      () => shows(page, '[data-engine-view="/api/player/affinity"]'),
+    );
+    await sleep(400);
+    const before = await page.evaluate(() => scrollY);
+    await page.mouse.move(20, 740); // over the backdrop, below the dialog
+    await page.mouse.wheel({ deltaY: 600 });
+    await sleep(500);
+    const held = await page.evaluate(() => ({
+      y: scrollY,
+      overflow: document.documentElement.style.overflow,
+      hidden: document.getElementById('card-grid')?.getAttribute('aria-hidden'),
+    }));
+    await page.keyboard.press('Escape');
+    await until(
+      'closed',
+      async () => !(await shows(page, '[data-engine-view="/api/player/affinity"]')),
+    );
+    await sleep(400);
+    await page.mouse.wheel({ deltaY: 600 });
+    await sleep(500);
+    const after = await page.evaluate(() => ({
+      y: scrollY,
+      overflow: document.documentElement.style.overflow,
+      hidden: document.getElementById('card-grid')?.getAttribute('aria-hidden'),
+    }));
+    checks.check(
+      'drawer: an open dialog holds the page behind it still and hides it from a screen reader; closed, the page scrolls again',
+      before >= 300 && held.y === before && held.overflow === 'hidden' && held.hidden === 'true' &&
+        after.y > before && after.overflow === '' && after.hidden !== 'true',
+      JSON.stringify({ before, held, after }),
+    );
+    await page.evaluate(() => scrollTo(0, 0));
+
     await page.setViewport({ width: 375, height: 553 });
     await sleep(300);
     const binderBar = await tiles(page);
@@ -353,11 +395,29 @@ export async function run(site: string, checks: Checks) {
       (await drawer(page)).labels === SITE && (await drawer(page)).fits,
       JSON.stringify(await drawer(page)),
     );
+    const pane = () => page.evaluate(() => document.getElementById('content-scroll')!.scrollTop);
+    const paneBefore = await pane();
     await applet(page, 'Recipes');
     await until('the lookup in the rules', async () => (await dialog(page)).boxes === 5);
+    await sleep(400);
+    await page.mouse.move(20, 740);
+    await page.mouse.wheel({ deltaY: 600 });
+    await sleep(500);
+    const paneHeld = await pane();
     checks.check(
       'drawer: Recipes in the rules book opens the lookup',
       (await dialog(page)).open,
+    );
+    await page.keyboard.press('Escape');
+    await until('closed in the rules', async () => !(await dialog(page)).open);
+    await sleep(400);
+    await page.mouse.wheel({ deltaY: 600 });
+    await sleep(500);
+    const paneAfter = await pane();
+    checks.check(
+      "drawer: in the rules book an open dialog holds the rules' pane still; closed, it scrolls again",
+      paneHeld === paneBefore && paneAfter > paneBefore,
+      JSON.stringify({ paneBefore, paneHeld, paneAfter }),
     );
 
     checks.check(

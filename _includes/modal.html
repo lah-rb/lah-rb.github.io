@@ -1,11 +1,11 @@
 <div x-show="{{ include.showCriteria }}"
      role="dialog" aria-modal="true" aria-labelledby="modal-title-{{ include.modalTitle | slugify }}"
-     x-trap="{{ include.showCriteria }}"
+     x-trap.inert.noscroll="{{ include.showCriteria }}"
      @keydown.escape.window="{{ include.showCriteria }} = false"
      class="fixed top-0 left-0 right-0 h-screen w-screen inset-0 flex items-center justify-center z-50" x-cloak>
 
     <template x-if="true"> <!--This template makes sure the modal does not display when unneeded-->
-      <div class="z-50 absolute inset-0 bg-slate-300 opacity-75"></div>
+      <div class="z-50 absolute inset-0 bg-slate-300 opacity-75 touch-none"></div>
     </template>
   
     <template x-if="true"> <!--This template makes sure the modal does not display when unneeded-->

@@ -12,6 +12,7 @@
      in the toolbar (display: contents). -->
 <div x-data="{ showTypeMenu: false, showKeal: true, showMot: true }"
      x-show="!$store.room.inRoom" x-cloak
+     x-init="$watch('$store.room.inRoom', value => { if (value) showTypeMenu = false })"
      class="{% if include.tile %}relative place-content-center{% else %}contents{% endif %}"
      @kipukas-applet.window="if ($event.detail === 'fists' && !$store.room.inRoom) showTypeMenu = true">
     {% if include.tile %}
@@ -22,15 +23,15 @@
     <!-- Full-screen modal overlay -->
     <div x-show="showTypeMenu" x-cloak
         role="dialog" aria-modal="true" aria-label="Type matchup"
-        x-trap="showTypeMenu" @keydown.escape.window="showTypeMenu = false"
+        x-trap.inert.noscroll="showTypeMenu" @keydown.escape.window="showTypeMenu = false"
         class="fixed inset-0 flex items-center justify-center z-50"
         x-transition.duration.350ms>
 
         <!-- Backdrop -->
-        <div class="absolute inset-0 bg-slate-300 opacity-75" @click="showTypeMenu = false"></div>
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showTypeMenu = false"></div>
 
         <!-- Modal content -->
-        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto relative p-4 text-kip-drk-sienna">
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative p-4 text-kip-drk-sienna">
         <div class="flex place-content-center">
           <svg xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Toggle adaptations" :aria-expanded="showKeal"
             @click="showKeal = !showKeal" @keydown.enter.space.prevent="showKeal = !showKeal" :class="{ 'rotate-180': !showKeal }" x-transition
