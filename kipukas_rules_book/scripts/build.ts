@@ -289,13 +289,15 @@ html = html.replace(
 
 // 9c. The applet drawer: the binder's own markup for it, and the dialogs it
 // opens, in place of the marker in the toolbar, so the two cannot drift
-// apart. They hold no Liquid (they say so), and the build stops if the
-// marker or a file is missing.
+// apart. The drawer's one piece of Liquid is where the binder's pages put
+// their game tools (the Play group); the rules book has none, so it goes.
+// Any other Liquid, a missing marker or a missing file stops the build.
 const DRAWER_MARKER = '<!-- applet-drawer -->';
 if (!html.includes(DRAWER_MARKER)) throw new Error(`index.html has no ${DRAWER_MARKER} marker`);
 const drawer = ['applet_drawer.html', 'recipe_tool.html']
   .map((name) => Deno.readTextFileSync(join(ROOT, '..', '_includes', name)))
-  .join('\n');
+  .join('\n')
+  .replace('{{ include.play }}', '');
 if (/\{[%{]/.test(drawer)) throw new Error('the applet drawer files hold Liquid');
 html = html.replace(DRAWER_MARKER, () => drawer);
 

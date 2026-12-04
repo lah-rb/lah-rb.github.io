@@ -4,19 +4,15 @@
      the same one the solo timer's popover holds: in a room the engine adds
      the timer to the room's shared timers and has the change sent to the
      other player (kipukas-server/src/game/turns.rs). The dialog's opening and
-     closing stays Alpine. The view is drawn each time the dialog opens. -->
+     closing stays Alpine. The view is drawn each time the dialog opens.
+     It opens from Timers in the applet drawer (a "kipukas-applet" event
+     named "timers"); outside a room turn_tracker.html answers instead. -->
 <div x-data="{ showTurnMenu: false }"
-     x-show="$store.room.inRoom" x-cloak
-     class="relative place-content-center"
+     x-show="$store.room.inRoom" x-cloak class="contents"
+     @kipukas-applet.window="if ($event.detail === 'timers' && $store.room.inRoom) showTurnMenu = true"
      x-init="
        $watch('$store.room.inRoom', value => { if (!value) showTurnMenu = false });
      ">
-    <button @click="showTurnMenu = !showTurnMenu" aria-label="Toggle Shared Turn Timer" class="toolbar-tile">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-            class="toolbar-tile-icon stroke-kip-drk-goldenrod hover:stroke-kip-red">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-        </svg>
-    </button>
 
     <!-- Full-screen modal overlay -->
     <div x-show="showTurnMenu" x-cloak

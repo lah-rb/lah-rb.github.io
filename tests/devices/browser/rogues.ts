@@ -1,5 +1,5 @@
 /**
- * Rogue souls: the toolbar's rogue box, used as a player would.
+ * Rogue souls: the rogue box (Rogues in the applet drawer), used as a player would.
  *
  * One browser. "(+) Add Rogue" opens the form; a name and a starting base
  * camp put a rogue down; "Move 1 stand" takes it along one path of the map
@@ -46,14 +46,22 @@ function box(page: Page) {
   }, VIEW);
 }
 
-/** Open the box from its toolbar tile. The toolbar is woken first, or it swallows the press. */
+/**
+ * Open the box from Rogues in the applet drawer. The toolbar is woken first,
+ * or it swallows the press on the drawer's tile.
+ */
 async function openBox(page: Page) {
   await page.evaluate(() => {
     const bar = document.querySelector('.ghost-toolbar');
     if (bar) bar.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Shift' }));
-    const button = document.querySelector('button[aria-label="Rogue souls"]');
-    if (!(button instanceof HTMLElement)) throw new Error('no rogue tile on this page');
-    button.click();
+    const drawer = document.querySelector('button[aria-label="Applets"]');
+    if (!(drawer instanceof HTMLElement)) throw new Error('no applet drawer on this page');
+    drawer.click();
+    const item = [...document.querySelectorAll('#applet-drawer .drawer-item')].find((i) =>
+      i.textContent!.trim() === 'Rogues'
+    );
+    if (!(item instanceof HTMLElement)) throw new Error('no Rogues in the drawer');
+    item.click();
   });
   await until('the rogue box', async () => (await box(page)).drawn);
 }

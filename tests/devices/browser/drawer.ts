@@ -1,10 +1,14 @@
 /**
  * The applet drawer, and the recipe lookup it opens, used as a player would.
  *
- * One browser. The toolbar's top tile opens the drawer; it holds the rules,
- * the recipes and the site's pages, each with a one-word label, and fits a
- * phone. The old site menu, the separate rules and recipes tiles and the
- * back button are gone. Recipes opens the lookup in a dialog and closes the
+ * One browser. The toolbar's top tile opens the drawer; it holds the game
+ * tools on the binder home and card pages (fists on the binder home only: a
+ * card page keeps its fists tile), then the rules, the recipes and the
+ * site's pages, each with a one-word label, and fits a phone. Each game
+ * tool opens its dialog from it. The toolbar keeps only navigation, what
+ * belongs to the page and the install button, and fits an iPhone 6s. The
+ * old site menu, the separate tiles, the show/hide pill and the back button
+ * are gone. Recipes opens the lookup in a dialog and closes the
  * drawer; ticking items shows what they make, three pictures fit one line of
  * a phone, and the picks are still there when the dialog is opened again.
  * The old address /recipes lands on the binder with the dialog open, and
@@ -19,7 +23,53 @@ import { alone, go, launch, sleep, until } from './site.ts';
 import { device } from './sync.ts';
 
 const VIEW = '[data-engine-view="/api/recipes"]';
-const LABELS = 'Rules, Recipes, Data, Settings, About, Privacy';
+const SITE = 'Rules, Recipes, Data, Settings, About, Privacy';
+const BINDER = `Fists, Affinity, Timers, Rogues, Multiplayer, ${SITE}`;
+const CARD = `Affinity, Timers, Rogues, Multiplayer, Reset, ${SITE}`;
+
+/** The toolbar's tiles that show, top to bottom, and how far down they reach. */
+function tiles(page: Page) {
+  return page.evaluate(() => {
+    const shown = [
+      ...document.querySelectorAll(
+        '.ghost-toolbar .toolbar-tile, .ghost-toolbar .toolbar-tile-pill',
+      ),
+    ]
+      .filter((t) => (t as HTMLElement).offsetParent !== null && !t.closest('[data-engine-view]'));
+    return {
+      labels: shown.map((t) => t.getAttribute('aria-label')).join(', '),
+      lowest: Math.round(Math.max(...shown.map((t) => t.getBoundingClientRect().bottom))),
+      height: innerHeight,
+    };
+  });
+}
+
+/** Whether the dialog holding `selector` shows. */
+function shows(page: Page, selector: string) {
+  return page.evaluate((selector) => {
+    const box = document.querySelector(selector)?.closest('[role="dialog"]') as HTMLElement | null;
+    return !!box && getComputedStyle(box).display !== 'none' &&
+      box.getBoundingClientRect().width > 0;
+  }, selector);
+}
+
+/**
+ * Open a game tool from the drawer and close it again with Escape. Says
+ * whether its dialog showed and the drawer closed.
+ */
+async function opens(page: Page, label: string, selector: string) {
+  await openDrawer(page);
+  await applet(page, label);
+  const showed = await until(label, () => shows(page, selector), 5000).then(
+    () => true,
+    () => false,
+  );
+  await until('the drawer closed', async () => !(await drawer(page)).open, 3000).catch(() => {});
+  const drawerClosed = !(await drawer(page)).open;
+  await page.keyboard.press('Escape');
+  await until(`${label} closed`, async () => !(await shows(page, selector)), 3000).catch(() => {});
+  return showed && drawerClosed;
+}
 
 /** What the recipe dialog shows, and whether it is open. */
 function dialog(page: Page) {
@@ -140,13 +190,47 @@ export async function run(site: string, checks: Checks) {
     await openDrawer(page);
     const opened = await drawer(page);
     checks.check(
-      'drawer: it holds the rules, the recipes and the pages, one word each, and fits a phone 375 wide',
-      opened.labels === LABELS && opened.fits &&
+      'drawer: on the binder it holds the game tools, then the rules, the recipes and the pages, one word each, and fits a phone 375 wide',
+      opened.labels === BINDER && opened.fits &&
         opened.links.join(', ') ===
           'Rules=/game_rules/index.html, Data=/player_data, Settings=/settings, ' +
             'About=/about_articles, Privacy=/privacy_policy',
       JSON.stringify(opened),
     );
+
+    await page.keyboard.press('Escape');
+    await until('the drawer closed', async () => !(await drawer(page)).open, 3000);
+
+    // ── The game tools, on the binder ──
+
+    const binderTools: [string, string][] = [
+      ['Fists', '[data-engine-view="/api/type-matchup?part=result"]'],
+      ['Affinity', '[data-engine-view="/api/player/affinity"]'],
+      ['Timers', '#turn-tracker-panel'],
+      ['Rogues', '[data-engine-view="/api/game/rogues"]'],
+      ['Multiplayer', '[data-engine-view="/api/room/status"]'],
+    ];
+    const notOpened: string[] = [];
+    for (const [label, selector] of binderTools) {
+      if (!(await opens(page, label, selector))) notOpened.push(label);
+    }
+    checks.check(
+      'drawer: on the binder Fists, Affinity, Timers, Rogues and Multiplayer each open their dialog and close the drawer',
+      notOpened.length === 0,
+      notOpened.join(', '),
+    );
+    await page.setViewport({ width: 375, height: 553 });
+    await sleep(300);
+    const binderBar = await tiles(page);
+    checks.check(
+      "drawer: the binder's toolbar is the drawer, QR, search and the filter, and fits an iPhone 6s (553 high)",
+      // The install tile shows where the browser offers to install.
+      binderBar.labels.replace('Install app, ', '') ===
+          'Applets, Toggle QR Scanner, Search cards, show filter options' &&
+        binderBar.lowest <= binderBar.height,
+      JSON.stringify(binderBar),
+    );
+    await page.setViewport({ width: 375, height: 760 });
 
     // ── Recipes ──
 
@@ -216,6 +300,33 @@ export async function run(site: string, checks: Checks) {
     // ── The rules ──
 
     await go(page, `${site}/brox_the_defiant/`);
+    await page.setViewport({ width: 375, height: 553 });
+    await sleep(300);
+    const cardBar = await tiles(page);
+    checks.check(
+      "drawer: a card page's toolbar is the drawer, home, QR, fists and the view toggle, and fits an iPhone 6s",
+      cardBar.labels ===
+          'Applets, Go to home page, Toggle QR Scanner, Toggle Type Comparison, Show Background Image' &&
+        cardBar.lowest <= cardBar.height,
+      JSON.stringify(cardBar),
+    );
+    await page.setViewport({ width: 375, height: 760 });
+    const cardTools: [string, string][] = [
+      ['Affinity', '[data-engine-view="/api/player/affinity"]'],
+      ['Timers', '#turn-tracker-panel'],
+      ['Rogues', '[data-engine-view="/api/game/rogues"]'],
+      ['Multiplayer', '[data-engine-view="/api/room/status"]'],
+      ['Reset', '#modal-title-new-game'],
+    ];
+    const cardNotOpened: string[] = [];
+    for (const [label, selector] of cardTools) {
+      if (!(await opens(page, label, selector))) cardNotOpened.push(label);
+    }
+    checks.check(
+      'drawer: on a card page Affinity, Timers, Rogues, Multiplayer and Reset each open their dialog (Reset is closed, not taken)',
+      cardNotOpened.length === 0,
+      cardNotOpened.join(', '),
+    );
     await openDrawer(page);
     const card = await drawer(page);
     await applet(page, 'Rules');
@@ -224,8 +335,8 @@ export async function run(site: string, checks: Checks) {
       () => page.evaluate(() => location.pathname.startsWith('/game_rules/')),
     );
     checks.check(
-      'drawer: on a card page it is the same, and Rules goes to the rules book',
-      card.labels === LABELS && card.leftovers.length === 0,
+      'drawer: on a card page it holds the game tools but Fists, and Reset; Rules goes to the rules book',
+      card.labels === CARD && card.leftovers.length === 0,
       JSON.stringify(card),
     );
 
@@ -238,8 +349,8 @@ export async function run(site: string, checks: Checks) {
     );
     await openDrawer(page);
     checks.check(
-      'drawer: in the rules book it holds the same',
-      (await drawer(page)).labels === LABELS && (await drawer(page)).fits,
+      'drawer: in the rules book it holds the rules, the recipes and the pages, no game tools',
+      (await drawer(page)).labels === SITE && (await drawer(page)).fits,
       JSON.stringify(await drawer(page)),
     );
     await applet(page, 'Recipes');

@@ -6,7 +6,6 @@ damage_tracker
 showCardInfo
 logo
 goHome
-hideTools
 card_slug    (the card a card page shows; the fists tool fights with it)
 base_fill
 base_stroke
@@ -25,39 +24,55 @@ background_color
 {% endif %}
 
 <div x-cloak
-  x-data="{ showSearchBar: false, showTools: $persist(true), toolbarIdle: false, _idleTimer: null, pokeToolbar() { this.toolbarIdle = false; clearTimeout(this._idleTimer); this._idleTimer = setTimeout(() => { this.toolbarIdle = true; }, 4000); } }"
+  x-data="{ showSearchBar: false, toolbarIdle: false, _idleTimer: null, pokeToolbar() { this.toolbarIdle = false; clearTimeout(this._idleTimer); this._idleTimer = setTimeout(() => { this.toolbarIdle = true; }, 4000); } }"
   x-init="pokeToolbar()"
   @click.capture="if (toolbarIdle && $event.target.closest('.toolbar-tile, .toolbar-tile-pill')) { $event.stopPropagation(); $event.preventDefault(); } pokeToolbar()"
   @keydown.capture="pokeToolbar()"
   :class="{ 'toolbar-idle': toolbarIdle }"
   class="ghost-toolbar z-40 flex flex-col items-center gap-2 fixed top-0 right-0 w-fit mx-2 my-6 md:m-8">
-  
 
-  {% capture anchor-menu %}
-    {{ site.data.templates.anchor-menu }}
-  {% endcapture %}
-
-  {% capture base_stroke %}
-    {{ include.base_stroke }}
-  {% endcapture %}
-  {% capture base_fill %}
-    {{ include.base_fill }}
-  {% endcapture %}
-
+  {% comment %}
+    The toolbar holds navigation (the applet drawer, home, QR), what belongs
+    to the page (search and the filter on the binder; fists and the view
+    toggle on a card page) and the install button. The game tools are in the
+    applet drawer's Play group (owner, 2026-12-04): fists is there on the
+    binder home, and keeps its tile on a card page, where it fights with the
+    card shown. Their dialogs are at the end of the toolbar, where they take
+    no place among the tiles.
+  {% endcomment %}
+  {% comment %} Prefixed: Jekyll's assigns outlive the include. {% endcomment %}
+  {% assign tb_fists = false %}
+  {% unless include.card_slug %}
+    {% if include.local_fists_tool or include.multiplayer_fists_tool_home %}{% assign tb_fists = true %}{% endif %}
+  {% endunless %}
+  {% assign tb_timers = false %}
+  {% if include.turn_tracker or include.multiplayer_turn_tool %}{% assign tb_timers = true %}{% endif %}
+  {% assign tb_multiplayer = false %}
+  {% if include.multiplayer or include.multiplayer_home %}{% assign tb_multiplayer = true %}{% endif %}
+  {% assign tb_play = '' %}
   {% if include.drawer %}
-    {% include applet_drawer.html %}
-    {% include recipe_tool.html %}
+    {% if tb_fists or include.affinity_tool or tb_timers or include.rogue_tool or tb_multiplayer or include.damage_tracker %}
+      {% capture tb_play %}{% include applet_play.html
+        fists=tb_fists
+        affinity=include.affinity_tool
+        timers=tb_timers
+        rogues=include.rogue_tool
+        multiplayer=tb_multiplayer
+        newgame=include.damage_tracker
+      %}{% endcapture %}
+    {% endif %}
+    {% include applet_drawer.html play=tb_play %}
   {% endif %}
 
   {% if include.goHome %}
-  <!-- Branded Home tile — sits just below the applet drawer, always visible (outside
-       the collapsible tools group). The "k" mark carries its own brand colors. -->
+  <!-- Branded Home tile — sits just below the applet drawer. The "k" mark
+       carries its own brand colors. -->
   <a href="/" aria-label="Go to home page" class="toolbar-tile">
     <img src="/assets/utility_images/k_plain.svg" alt="Home" class="h-9 w-auto">
   </a>
   {% endif %}
 
-  <div {% if include.hideTools %}x-show="showTools" {% endif %} class="toolbar-tools flex flex-col items-center gap-2">
+  <div class="toolbar-tools flex flex-col items-center gap-2">
     {% if include.install_pwa %}
       {% include install_pwa.html  %}
     {% endif %}
@@ -86,111 +101,13 @@ background_color
       </form>
     {% endif %}
 
-    {% if include.local_fists_tool %}
-      {% include local_fists_tool.html
-          svgClass='h-12 w-12 z-auto hover:fill-kip-red active:fill-kip-drk-sienna'
-          menuClass=anchor-menu
-          base_fill=base_fill
-      %}
-    {% endif %}
-
-    {% if include.multiplayer_fists_tool %}
-      {% include multiplayer_fists_tool.html
-          svgClass='h-12 w-12 z-auto hover:fill-kip-red active:fill-kip-drk-sienna'
-          menuClass=anchor-menu
-          base_fill=base_fill
-          card_slug=include.card_slug
-      %}
-    {% endif %}
-
-    {% if include.multiplayer_fists_tool_home %}
-      {% include multiplayer_fists_tool.html
-          svgClass='h-12 w-12 z-auto hover:fill-kip-red active:fill-kip-drk-sienna'
-          menuClass=anchor-menu
-          base_fill=base_fill
-      %}
-    {% endif %}
-
-    {% if include.affinity_tool %}
-      {% include affinity_tool.html
-          svgClass='h-12 w-12 z-auto fill-transparent stroke stroke-2 hover:stroke-kip-red active:stroke-kip-drk-sienna'
-          base_stroke=base_stroke
-      %}
-    {% endif %}
-
-    {% if include.turn_tracker %}
-        {% include turn_tracker.html
-          svgClass='h-12 w-12 z-auto fill-transparent stroke stroke-2 hover:stroke-kip-red active:stroke-kip-drk-sienna'
-          menuClass=anchor-menu
-          base_stroke=base_stroke
-          base_fill=base_fill
-        %}
-    {% endif %}
-
-    {% if include.multiplayer_turn_tool %}
-        {% include multiplayer_turn_tool.html
-          svgClass='h-12 w-12 z-auto fill-transparent stroke stroke-2 hover:stroke-kip-red active:stroke-kip-drk-sienna'
-          menuClass=anchor-menu
-          base_stroke=base_stroke
-          base_fill=base_fill
-        %}
-    {% endif %}
-
-    {% if include.rogue_tool %}
-        {% include rogue_tool.html
-          menuClass=anchor-menu
-        %}
-    {% endif %}
-
-    {% if include.multiplayer %}
-      {% include multiplayer.html
-        svgClass='h-12 w-12 z-auto hover:fill-kip-red active:fill-kip-drk-sienna'
-        menuClass=anchor-menu
-        base_fill=base_fill
-      %}
-    {% endif %}
-
-    {% if include.multiplayer_home %}
-      {% include multiplayer.html
-        svgClass='h-12 w-12 z-auto hover:fill-kip-red active:fill-kip-drk-sienna'
-        menuClass=anchor-menu
-        base_fill=base_fill
-      %}
+    {% if include.card_slug %}
+      {% if include.local_fists_tool %}{% include local_fists_tool.html tile=true %}{% endif %}
+      {% if include.multiplayer_fists_tool %}{% include multiplayer_fists_tool.html tile=true card_slug=include.card_slug %}{% endif %}
     {% endif %}
 
     {% if include.filter %}
       {% include filter.html %}
-    {% endif %}
-
-    {% if include.damage_tracker %}
-      <div x-data="{ showKealModal: false }">
-        <button @click="showKealModal = !showKealModal" class="toolbar-tile">
-          <svg xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            class="toolbar-tile-icon fill-kip-drk-goldenrod hover:fill-kip-red active:fill-kip-drk-sienna">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" />
-          </svg>    
-        </button>
-
-        <!-- New Game — the engine resets its state, then every engine-owned
-             view on the page redraws from it.
-             Named function required because Jekyll include params can't contain {} -->
-        <script>
-          function kipukasNewGame() {
-            kipukasViews.post('/api/game/damage', 'action=new_game')
-              .then(function () { return kipukasViews.refresh(); });
-          }
-        </script>
-        {% include modal.html
-          showCriteria='showKealModal'
-          modalTitle='New Game'
-          modalMessage='This will reset ALL game state — card damage, affinity, and turn timers. This is intended for starting a new game. Are you sure?'
-          acceptButtonText='New Game'
-          acceptClick='kipukasNewGame(); showKealModal = false'
-          denyButtonText='Cancel'
-          denyClick='showKealModal = !showKealModal'
-        %}
-      </div>
     {% endif %}
 
     {% if include.showCardInfo %}
@@ -221,15 +138,42 @@ background_color
   <div data-engine-view="/api/card/copies?card={{ include.card_slug }}&copy={hash}"
        class="fixed bottom-0 left-0 z-40 m-3 [body:has(#room-status-pill)_&]:bottom-10"></div>
   {% endif %}
-  {% if include.hideTools %}
-  <button type="button" aria-label="Toggle tools" :aria-expanded="showTools"
-    @click="showTools = !showTools" @keydown.enter.space.prevent="showTools = !showTools"
-    class="toolbar-tile-pill mb-2 place-self-center">
-    <svg xmlns="http://www.w3.org/2000/svg" :class="{ 'rotate-180': !showTools }"
-      class="fill-none stroke-2 stroke-kip-drk-goldenrod w-6 h-6 transition-transform">
-      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-    </svg>
-  </button>
-  {% endif %}
 
+  <!-- The dialogs the applet drawer opens, each answering its name in a
+       "kipukas-applet" event. Each takes no place among the tiles (display:
+       contents, its dialog fixed). -->
+  {% if include.drawer %}{% include recipe_tool.html %}{% endif %}
+  {% unless include.card_slug %}
+    {% if include.local_fists_tool %}{% include local_fists_tool.html %}{% endif %}
+    {% if include.multiplayer_fists_tool_home %}{% include multiplayer_fists_tool.html %}{% endif %}
+  {% endunless %}
+  {% if include.affinity_tool %}{% include affinity_tool.html %}{% endif %}
+  {% if include.turn_tracker %}{% include turn_tracker.html %}{% endif %}
+  {% if include.multiplayer_turn_tool %}{% include multiplayer_turn_tool.html %}{% endif %}
+  {% if include.rogue_tool %}{% include rogue_tool.html %}{% endif %}
+  {% if tb_multiplayer %}{% include multiplayer.html %}{% endif %}
+  {% if include.damage_tracker %}
+    <!-- New Game (Reset in the applet drawer) -->
+    <div x-data="{ showKealModal: false }" class="contents"
+         @kipukas-applet.window="if ($event.detail === 'newgame') showKealModal = true">
+        <!-- New Game — the engine resets its state, then every engine-owned
+             view on the page redraws from it.
+             Named function required because Jekyll include params can't contain {} -->
+        <script>
+          function kipukasNewGame() {
+            kipukasViews.post('/api/game/damage', 'action=new_game')
+              .then(function () { return kipukasViews.refresh(); });
+          }
+        </script>
+        {% include modal.html
+          showCriteria='showKealModal'
+          modalTitle='New Game'
+          modalMessage='This will reset ALL game state — card damage, affinity, and turn timers. This is intended for starting a new game. Are you sure?'
+          acceptButtonText='New Game'
+          acceptClick='kipukasNewGame(); showKealModal = false'
+          denyButtonText='Cancel'
+          denyClick='showKealModal = !showKealModal'
+        %}
+    </div>
+  {% endif %}
 </div>

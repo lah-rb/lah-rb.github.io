@@ -6,11 +6,16 @@
      the drawer and asks for the dialog by name, with a "kipukas-applet"
      event (recipe_tool.html answers to "recipes").
 
+     On the binder home and on card pages the game tools come first, as the
+     Play group (applet_play.html), handed in by toolbar.html as the play
+     parameter; then a line, then the Site group below.
+
      The rules book has this drawer too: its build (kipukas_rules_book/
      scripts/build.ts) puts this file and recipe_tool.html into its page in
-     place of a marker. So this file holds no Liquid, and its links are
-     absolute. Its items are not .toolbar-tile: a tap on one is never
-     swallowed by the toolbar waking. -->
+     place of a marker, with no Play group. So this file holds no Liquid but
+     the one place for the Play group, and its links are absolute. Its items
+     are not .toolbar-tile: a tap on one is never swallowed by the toolbar
+     waking. -->
 <div x-data="{ showDrawer: false }" class="relative w-fit"
      @click.outside="showDrawer = false" @keydown.escape.window="showDrawer = false">
     <button type="button" x-ref="drawerTile" class="toolbar-tile" title="Applets" aria-label="Applets"
@@ -24,6 +29,7 @@
     <nav x-show="showDrawer" x-cloak id="applet-drawer" aria-label="Applets"
          x-anchor.right-end.offset.10="$refs.drawerTile" x-transition.duration.350ms
          class="bg-amber-50 p-2 rounded-md shadow-lg ring-1 ring-black/5 z-50 w-max grid grid-cols-3 gap-1">
+        {{ include.play }}
         <a href="/game_rules/index.html" class="drawer-item">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />

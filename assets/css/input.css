@@ -121,12 +121,14 @@
      one-word label, in a grid. Not a .toolbar-tile, so the toolbar waking
      never swallows a tap on one, and it does not fade with the tiles. */
   .drawer-item {
-    @apply flex flex-col items-center gap-1 w-20 py-2 rounded-lg text-sm
+    @apply flex flex-col items-center gap-1 w-22 py-2 rounded-lg text-sm
            text-kip-drk-goldenrod transition;
   }
   .drawer-item:hover { @apply bg-amber-100 text-kip-red; }
   .drawer-item:active { @apply scale-95; }
   .drawer-item-icon { @apply w-8 h-8 stroke-current; stroke-width: 1.5; }
+  /* A filled icon (fists, multiplayer, reset): the text colour fills it. */
+  .drawer-item-icon.drawer-item-fill { fill: currentColor; stroke: none; }
 }
 
 /* ── Damage hearts ──

@@ -380,7 +380,7 @@ This shows the effects on the previous page overlaid on the additional attack bo
 
 ### Fists Tool {#fists_tool}
 
-Use the **fists tool** on kipukas.cards to determine the typing match-ups for KEAL means and core adaptations. Click the fists icon in the toolbar to open it. It works in both **local (single-player)** and **multiplayer** modes — in multiplayer, both players submit their choices simultaneously and the tool reveals the result with all applicable modifiers. For detailed instructions on both modes see [Using the Binder](/using_the_binder#fists-tool) in the About Kipukas articles page in the binder.
+Use the **fists tool** on kipukas.cards to determine the typing match-ups for KEAL means and core adaptations. Click the fists icon in the toolbar of a card's page to open it, or Fists in the applet drawer on the binder's home page. It works in both **local (single-player)** and **multiplayer** modes — in multiplayer, both players submit their choices simultaneously and the tool reveals the result with all applicable modifiers. For detailed instructions on both modes see [Using the Binder](/using_the_binder#fists-tool) in the About Kipukas articles page in the binder.
 
 
 ## Tameability {#tameability}
@@ -456,7 +456,7 @@ As souls accrue injuries (lose KEAL means), their tolerance for new injuries bec
   
 Healing has a section of its own: see [Healing](#healing).
 
-Track injuries in the **Combat section** of each card's page on kipukas.cards. After your game, use the reset option in the toolbar to clear all KEAL state. For screenshots and details see [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
+Track injuries in the **Combat section** of each card's page on kipukas.cards. After your game, use Reset in the applet drawer on a card's page to clear all KEAL state. For screenshots and details see [Using the Binder](/using_the_binder#damage-tracker) in the About Kipukas articles page in the binder.
 
 
 ### Healing {#healing}
