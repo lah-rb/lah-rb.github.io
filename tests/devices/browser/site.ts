@@ -14,10 +14,13 @@ const REPO = new URL('../../../', import.meta.url).pathname;
 /** Where Chrome is, unless CHROME says otherwise. */
 const CHROME = Deno.env.get('CHROME') ||
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const FIREFOX = Deno.env.get('FIREFOX') || '/Applications/Firefox.app/Contents/MacOS/firefox';
 
-/** BROWSER=firefox drives Firefox; anything else, Chrome. */
-export const BROWSER = Deno.env.get('BROWSER') === 'firefox' ? 'firefox' : 'chrome';
+/**
+ * The browser the checks drive: Chrome only. They could drive Firefox until
+ * 2026-12-04, when Firefox 151 stopped starting headless on the owner's Mac
+ * and its failed launches were only noise beside real failures.
+ */
+export const BROWSER = 'chrome';
 
 export const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -88,17 +91,6 @@ export function serveBuiltSite(port = 4317) {
  * named ones in a page instead.
  */
 export function launch(): Promise<Browser> {
-  if (BROWSER === 'firefox') {
-    return puppeteer.launch({
-      browser: 'firefox',
-      executablePath: FIREFOX,
-      headless: true,
-      extraPrefsFirefox: {
-        'media.navigator.streams.fake': true,
-        'media.navigator.permission.disabled': true,
-      },
-    });
-  }
   return puppeteer.launch({
     executablePath: CHROME,
     headless: true,
@@ -143,12 +135,9 @@ export function watch(page: Page) {
     if (/favicon|Failed to load resource/.test(message.text())) return;
     problems.push('[console] ' + message.text().slice(0, 200));
   });
-  // Firefox under automation reports these of the automation's own frames.
-  const ours = () =>
-    problems.filter((p) => !/Permission denied to access property "(length|__bidi_args)"/.test(p));
   return {
     get problems() {
-      return ours();
+      return problems;
     },
   };
 }

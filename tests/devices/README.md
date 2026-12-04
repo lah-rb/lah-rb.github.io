@@ -44,8 +44,10 @@ checking the built one: it is `_site` that is served.
 
 Things to know:
 
-- `CHROME` names another Chrome than the one in `/Applications`.
-  `BROWSER=firefox` drives Firefox instead (`FIREFOX` names it).
+- `CHROME` names another Chrome than the one in `/Applications`. The checks
+  drive Chrome only: they could drive Firefox until 2026-12-04, when Firefox
+  151 stopped starting headless on this Mac, and they were dropped so that
+  its failed launches would not bury real failures.
 - Chrome brings a page back from its back/forward cache on the live site, and
   loads it anew when the site is served locally. `back.ts` says which
   happened. Only the first is the case it was written for, so run it against

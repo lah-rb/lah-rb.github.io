@@ -3,7 +3,7 @@
  * on the command line (the live one, say), or else the built site, served
  * here.
  *
- *   deno task browser [site]          (BROWSER=firefox for Firefox)
+ *   deno task browser [site]
  */
 import { run as affinity } from './affinity.ts';
 import { run as back } from './back.ts';

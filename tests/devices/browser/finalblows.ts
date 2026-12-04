@@ -49,7 +49,7 @@ async function result(page: Page, card: string) {
     genes: html.match(/\((\w+ vs \w+ = [+-]?\d+)[,)]/)?.[1] ?? '',
     attacker: rolls('attacker'),
     defender: rolls('defender'),
-    nullified: html.includes("Defender&#x27;s first win is nullified") ||
+    nullified: html.includes('Defender&#x27;s first win is nullified') ||
       html.includes("Defender's first win is nullified"),
     old: ['Both Players Roll', 'Damage Bonus', '×2', 'must win 2 of 3'].filter((text) =>
       html.includes(text)
@@ -88,7 +88,8 @@ export async function run(site: string, checks: Checks) {
     }
     await until(
       'Final Blows offered',
-      async () => (await drawn(b.page, `/api/room/fists?card=${DEFENDER}`)).includes('State Final Blows'),
+      async () =>
+        (await drawn(b.page, `/api/room/fists?card=${DEFENDER}`)).includes('State Final Blows'),
     );
     const offered = await drawn(b.page, `/api/room/fists?card=${DEFENDER}`);
     const own = await field(DEFENDER, 'die');
@@ -145,7 +146,8 @@ export async function run(site: string, checks: Checks) {
         document.querySelector('.ghost-toolbar')?.dispatchEvent(
           new KeyboardEvent('keydown', { bubbles: true }),
         );
-        (document.querySelector('button[aria-label="Toggle Fists Combat"]') as HTMLElement)?.click();
+        (document.querySelector('button[aria-label="Toggle Fists Combat"]') as HTMLElement)
+          ?.click();
       });
       await new Promise((done) => setTimeout(done, 900));
       await a.page.screenshot({ path: `${shots}/final_blows_result.png` });

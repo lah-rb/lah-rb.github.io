@@ -55,11 +55,15 @@ function tile(page: Page, label: string) {
 
 /** Tick or untick an item in the lookup. */
 function tick(page: Page, item: string) {
-  return page.evaluate((VIEW, item) => {
-    const box = document.querySelector(`${VIEW} input[data-engine-body="pick=${item}"]`);
-    if (!(box instanceof HTMLElement)) throw new Error(`no box for ${item}`);
-    box.click();
-  }, VIEW, item);
+  return page.evaluate(
+    (VIEW, item) => {
+      const box = document.querySelector(`${VIEW} input[data-engine-body="pick=${item}"]`);
+      if (!(box instanceof HTMLElement)) throw new Error(`no box for ${item}`);
+      box.click();
+    },
+    VIEW,
+    item,
+  );
 }
 
 /** The site menu's entries. */
@@ -72,10 +76,14 @@ function menu(page: Page) {
 /** A page without the binder's QR tile (an article, the rules book): wait for its engine and its book. */
 async function goPlain(page: Page, address: string) {
   await page.goto(address, { waitUntil: 'load' });
-  await until('the page and its book', () =>
-    page.evaluate(() =>
-      'kipukasViews' in globalThis && !!document.querySelector('[aria-label="Item recipes"]')
-    ), 40000);
+  await until(
+    'the page and its book',
+    () =>
+      page.evaluate(() =>
+        'kipukasViews' in globalThis && !!document.querySelector('[aria-label="Item recipes"]')
+      ),
+    40000,
+  );
   await sleep(500);
 }
 
@@ -148,7 +156,7 @@ export async function run(site: string, checks: Checks) {
     await goPlain(page, `${site}/plans_and_ideas#recipes`);
     const plans = await page.evaluate(() => location.hash);
     checks.check(
-      'recipes: #recipes on Plans and Ideas stays its section\'s anchor',
+      "recipes: #recipes on Plans and Ideas stays its section's anchor",
       !(await dialog(page)).open && plans === '#recipes',
       plans,
     );
@@ -160,15 +168,24 @@ export async function run(site: string, checks: Checks) {
       document.querySelector('a[aria-label="Game rules"]')?.getAttribute('href')
     );
     await tile(page, 'Game rules');
-    await until('the rules book', () => page.evaluate(() => location.pathname.startsWith('/game_rules/')));
-    checks.check('recipes: the graduation cap on a card page goes to the rules', href === '/game_rules/index.html', String(href));
+    await until(
+      'the rules book',
+      () => page.evaluate(() => location.pathname.startsWith('/game_rules/')),
+    );
+    checks.check(
+      'recipes: the graduation cap on a card page goes to the rules',
+      href === '/game_rules/index.html',
+      String(href),
+    );
 
     await goPlain(page, `${site}/game_rules/#recipes`);
     const rulesMenu = await page.evaluate(() =>
-      [...document.querySelectorAll('a')].filter((a) => /See the Rules|View Item Recipes/.test(a.textContent!)).length
+      [...document.querySelectorAll('a')].filter((a) =>
+        /See the Rules|View Item Recipes/.test(a.textContent!)
+      ).length
     );
     checks.check(
-      'recipes: the rules book\'s menu lists neither, and #recipes there does not open the dialog',
+      "recipes: the rules book's menu lists neither, and #recipes there does not open the dialog",
       rulesMenu === 0 && !(await dialog(page)).open,
     );
     await tile(page, 'Item recipes');
