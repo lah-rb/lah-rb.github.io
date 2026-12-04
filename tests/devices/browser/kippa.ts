@@ -7,8 +7,10 @@
  * alone, it fades with the toolbar's tiles, and a first tap then only wakes
  * the toolbar; the next opens the chat, on Kippa's greeting, and fetches the
  * Markdown scripts it draws answers with (not before). While the chat is open
- * the button does not fade. Nothing goes to Kippa's server: a question is
- * what opens a connection, and none is asked here.
+ * the button does not fade. The line the chat would send before a question
+ * names the page (the binder's home page, the card with its address, the
+ * rules book). Nothing goes to Kippa's server: a question is what opens a
+ * connection, and none is asked here.
  *
  *   deno run -A browser/kippa.ts [site]
  */
@@ -68,13 +70,20 @@ export async function run(site: string, checks: Checks) {
       if (/kippa\.kipukas\.us/.test(request.url())) toKippa.push(request.url());
     });
 
-    for (
-      const [name, address] of [
-        ['the binder home', `${site}/`],
-        ['a card page', `${site}/brox_the_defiant/`],
-        ['the rules book', `${site}/game_rules/`],
-      ]
-    ) {
+    const pages: [string, string, RegExp][] = [
+      ['the binder home', `${site}/`, /^the binder's home page, https:\/\/www\.kipukas\.cards\/$/],
+      [
+        'a card page',
+        `${site}/brox_the_defiant/`,
+        /^the page of the card Brox The Defiant, https:\/\/www\.kipukas\.cards\/brox_the_defiant\/$/,
+      ],
+      [
+        'the rules book',
+        `${site}/game_rules/#rogue`,
+        /^the rules book, at the section "Rogue Species", https:\/\/www\.kipukas\.cards\/game_rules\/index\.html#rogue$/,
+      ],
+    ];
+    for (const [name, address, expected] of pages) {
       if (name === 'the binder home') await go(page, address);
       else await goKippa(page, address);
       const first = await kippa(page);
@@ -108,6 +117,17 @@ export async function run(site: string, checks: Checks) {
         `kippa: on ${name} the next tap opens the chat on its greeting, fetches the Markdown scripts, and the button stays clear while it is open`,
         opened.open && opened.greeting && opened.markdown && stays.open && stays.opacity > 0.9,
         JSON.stringify({ opened, stays: stays.opacity }),
+      );
+      // The page the chat would send with a question asked now.
+      const line = await page.evaluate(() => {
+        const el = document.querySelector('[x-data="kippaChat"]') as HTMLElement;
+        // deno-lint-ignore no-explicit-any
+        return (globalThis as any).Alpine.$data(el)._pageNow() as string;
+      });
+      checks.check(
+        `kippa: on ${name} the line sent before a question names the page`,
+        expected.test(line),
+        line,
       );
       await tapKippa(page);
       await until('closed', async () => !(await kippa(page)).open);
