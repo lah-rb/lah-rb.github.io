@@ -21,10 +21,10 @@ import { device, drawn, post, startRelay } from './sync.ts';
 const ATTACKER = 'brox_the_defiant';
 const DEFENDER = 'liliel_healing_fairy';
 
-/** The archetype a card's file gives it. */
+/** The archetype a card's file gives it (its core adaptation). */
 async function archetypeOf(card: string) {
   const file = await Deno.readTextFile(new URL(`../../../cards/${card}.html`, import.meta.url));
-  return file.match(/^genetic_disposition:\s*"?(\w+)"?\s*$/m)?.[1] ?? '';
+  return file.match(/^core_adaptation:\s*"?(\w+)"?\s*$/m)?.[1] ?? '';
 }
 
 /** What a page's engine shows of the round, for the card its player plays. */

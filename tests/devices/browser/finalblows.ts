@@ -122,8 +122,8 @@ export async function run(site: string, checks: Checks) {
       JSON.stringify({ attacker: hers.attacker, defender: hers.defender }),
     );
     const [gene, against] = [
-      await field(ATTACKER, 'genetic_disposition'),
-      await field(DEFENDER, 'genetic_disposition'),
+      await field(ATTACKER, 'core_adaptation'),
+      await field(DEFENDER, 'core_adaptation'),
     ];
     const matchup = hers.genes.match(/= ([+-]?\d+)$/)?.[1] ?? '';
     checks.check(
