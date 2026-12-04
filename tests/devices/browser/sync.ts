@@ -210,16 +210,16 @@ export async function run(site: string, checks: Checks) {
       JSON.stringify(before.marked),
     );
 
-    // ── The menu leads to the page ──
+    // ── The applet drawer leads to the page ──
 
     const linked = await a.page.evaluate(() =>
-      [...document.querySelectorAll('#hamburger-menu a')].map((link) =>
+      [...document.querySelectorAll('#applet-drawer a')].map((link) =>
         `${link.textContent?.trim()}=${link.getAttribute('href')}`
       )
     );
     checks.check(
-      'sync: the menu has Player Data, a page',
-      linked.includes('Player Data=/player_data'),
+      'sync: the applet drawer has Data, the Player Data page',
+      linked.includes('Data=/player_data'),
       linked.join(', '),
     );
 

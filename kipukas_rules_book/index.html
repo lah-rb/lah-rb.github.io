@@ -62,29 +62,14 @@
          @click.capture="if (toolbarIdle && $event.target.closest('.toolbar-tile, .toolbar-tile-pill')) { $event.stopPropagation(); $event.preventDefault(); } pokeToolbar()"
          @keydown.capture="pokeToolbar()">
 
-        <!-- Site nav menu (top, per binder convention) -->
-        <div class="relative w-fit" @click.outside="showHamburger = false">
-            <button @click="showHamburger = !showHamburger" x-ref="hamburger"
-                    class="toolbar-tile text-kip-drk-goldenrod hover:text-kip-red relative"
-                    title="Site menu" aria-label="Site menu">
-                <span class="sr-only">Site menu</span>
-                <div class="block w-6 h-0.5 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                    <span class="block absolute h-0.5 w-6 bg-current transform transition duration-500" :class="{'rotate-45': showHamburger,'-translate-y-1.5': !showHamburger }"></span>
-                    <span class="block absolute h-0.5 w-6 bg-current transform transition duration-500" :class="{'opacity-0': showHamburger }"></span>
-                    <span class="block absolute h-0.5 w-6 bg-current transform transition duration-500" :class="{'-rotate-45': showHamburger,'translate-y-1.5': !showHamburger}"></span>
-                </div>
-            </button>
-            <div x-anchor.right-end.offset.10="$refs.hamburger" x-show="showHamburger" x-cloak x-transition.duration.350ms
-                 class="text-nowrap bg-amber-50 h-fit w-fit py-3 px-1 rounded-md shadow-lg ring-1 ring-black/5 z-50">
-                <div><a href="/" class="block p-2 text-left text-lg text-kip-drk-goldenrod rounded-lg hover:bg-amber-100 active:bg-amber-100 w-full">Binder Home</a></div>
-                <div><a href="/player_data" class="block p-2 text-left text-lg text-kip-drk-goldenrod rounded-lg hover:bg-amber-100 active:bg-amber-100 w-full">Player Data</a></div>
-                <div><a href="/settings" class="block p-2 text-left text-lg text-kip-drk-goldenrod rounded-lg hover:bg-amber-100 active:bg-amber-100 w-full">Settings</a></div>
-                <div><a href="/privacy_policy" class="block p-2 text-left text-lg text-kip-drk-goldenrod rounded-lg hover:bg-amber-100 active:bg-amber-100 w-full">Privacy Policy</a></div>
-                <div><a href="/about_articles" class="block p-2 text-left text-lg text-kip-drk-goldenrod rounded-lg hover:bg-amber-100 active:bg-amber-100 w-full">About Kipukas</a></div>
-            </div>
-        </div>
+        <!-- The applet drawer, at the top as on the binder's pages. The build
+             (scripts/build.ts) puts the binder's own drawer and the dialogs it
+             opens here (_includes/applet_drawer.html, recipe_tool.html), so
+             the two are one markup. Viewed straight from kipukas_rules_book/,
+             unbuilt, the page has no drawer. -->
+        <!-- applet-drawer -->
 
-        <!-- Branded Home tile (always visible, just below the hamburger) -->
+        <!-- Branded Home tile (always visible, just below the applet drawer) -->
         <a href="/" class="toolbar-tile" title="Binder home" aria-label="Binder home">
             <img src="/assets/utility_images/k_plain.svg" alt="Home" class="h-9 w-auto">
         </a>
@@ -171,41 +156,6 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
             </svg>
         </button>
-
-        <!-- Item recipes: the binder's recipe dialog (_includes/recipe_tool.html,
-             a copy, since this page is not built by Jekyll: change the two
-             together). Here #recipes is the rules' own section, so the address
-             does not open it. -->
-        <div x-data="{ showRecipes: false }" class="relative place-content-center">
-            <button @click="showRecipes = !showRecipes" class="toolbar-tile" aria-label="Item recipes" title="Item recipes">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                    class="toolbar-tile-icon stroke-kip-drk-goldenrod hover:stroke-kip-red">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-                </svg>
-            </button>
-            <div x-show="showRecipes" x-cloak
-                role="dialog" aria-modal="true" aria-labelledby="recipes-title"
-                x-trap.noautofocus="showRecipes" @keydown.escape.window="showRecipes = false"
-                class="fixed inset-0 flex items-start justify-center z-50 p-4 pt-[8vh]"
-                x-transition.duration.350ms>
-                <div class="absolute inset-0 bg-slate-300 opacity-75" @click="showRecipes = false"></div>
-                <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-lg max-h-[84vh] overflow-y-auto relative">
-                    <div class="p-4 text-kip-drk-goldenrod">
-                        <h2 id="recipes-title" class="text-xl font-bold mb-3">Item Recipes</h2>
-                        <div data-engine-view="/api/recipes" class="min-h-48"></div>
-                        <p class="text-sm">
-                            Tick one item to see what it does alone, or two or three to see what they craft. These are
-                            all the recipes for the items in the founder's double deck. For what we plan for recipes, see
-                            <a href="/plans_and_ideas#recipes" class="underline">Plans and Ideas</a>.
-                        </p>
-                    </div>
-                    <button @click="showRecipes = false"
-                      class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded-b text-sm">
-                      Close
-                    </button>
-                </div>
-            </div>
-        </div>
         </div><!-- /toolbar-tools -->
 
         <!-- Tools toggle (pill) -->

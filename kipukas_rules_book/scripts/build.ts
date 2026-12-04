@@ -287,8 +287,20 @@ html = html.replace(
   '<script src="js/vendor/purify.min.js"></script>',
 );
 
+// 9c. The applet drawer: the binder's own markup for it, and the dialogs it
+// opens, in place of the marker in the toolbar, so the two cannot drift
+// apart. They hold no Liquid (they say so), and the build stops if the
+// marker or a file is missing.
+const DRAWER_MARKER = '<!-- applet-drawer -->';
+if (!html.includes(DRAWER_MARKER)) throw new Error(`index.html has no ${DRAWER_MARKER} marker`);
+const drawer = ['applet_drawer.html', 'recipe_tool.html']
+  .map((name) => Deno.readTextFileSync(join(ROOT, '..', '_includes', name)))
+  .join('\n');
+if (/\{[%{]/.test(drawer)) throw new Error('the applet drawer files hold Liquid');
+html = html.replace(DRAWER_MARKER, () => drawer);
+
 Deno.writeTextFileSync(join(DIST, 'index.html'), html);
-console.log('   → dist/index.html');
+console.log('   → dist/index.html (with the applet drawer)');
 
 // ── 10. The forward from the old address ─────────────────────
 // The rules were at game_rules/rules.html until they moved to index.html.

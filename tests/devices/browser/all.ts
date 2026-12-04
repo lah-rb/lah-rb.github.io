@@ -11,7 +11,7 @@ import { run as control } from './control.ts';
 import { run as copies } from './copies.ts';
 import { run as finalblows } from './finalblows.ts';
 import { run as handover } from './handover.ts';
-import { run as recipes } from './recipes.ts';
+import { run as drawer } from './drawer.ts';
 import { run as rogues } from './rogues.ts';
 import { run as seat } from './seat.ts';
 import { BROWSER, Checks, serveBuiltSite } from './site.ts';
@@ -35,7 +35,7 @@ const all = [
   ['copies', copies],
   ['handover', handover],
   ['rogues', rogues],
-  ['recipes', recipes],
+  ['drawer', drawer],
 ] as const;
 for (const [name, run] of all) {
   try {

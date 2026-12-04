@@ -124,7 +124,6 @@ document.addEventListener('alpine:init', () => {
 
     // ── Toolbar (idle ghost on mobile) ────────────────────────
     toolbarIdle: false,
-    showHamburger: false,
     // Collapsible tools group (search/QR/PDF/TOC). Persisted so a collapse sticks
     // across reloads; global $persist needs an explicit key inside Alpine.data().
     showTools: Alpine.$persist(true).as('rulesShowTools'),
@@ -340,7 +339,10 @@ document.addEventListener('alpine:init', () => {
       if (!this._ghostEnabled()) return;
       this._idleTimer = setTimeout(() => {
         // Don't ghost while a panel is open — re-arm instead.
-        if (this.showSearchBar || this.tocOpen || this.showHamburger) {
+        // The applet drawer keeps whether it is open to itself
+        // (_includes/applet_drawer.html); its button says so.
+        const drawerOpen = !!document.querySelector('[aria-controls="applet-drawer"][aria-expanded="true"]');
+        if (this.showSearchBar || this.tocOpen || drawerOpen) {
           this.pokeToolbar();
         } else {
           this.toolbarIdle = true;

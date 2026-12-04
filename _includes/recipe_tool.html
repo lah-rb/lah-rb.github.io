@@ -1,10 +1,11 @@
-<!-- Item recipes (Pattern 11): the recipe lookup in a dialog, opened from the
-     book in the toolbar. The lookup is an engine-owned view (Pattern 13,
-     assets/js/kipukas-view.js) of /api/recipes: the engine holds what is
-     picked, the recipes and the rule that a recipe combines at most three
-     items (kipukas-server/src/game/recipes.rs), and draws it each time the
-     dialog opens. This file holds no copy of them. The dialog's opening and
-     closing stays Alpine.
+<!-- Item recipes (Pattern 11): the recipe lookup in a dialog, opened from
+     Recipes in the applet drawer (applet_drawer.html), which asks for it with
+     a "kipukas-applet" event named "recipes". The lookup is an engine-owned
+     view (Pattern 13, assets/js/kipukas-view.js) of /api/recipes: the engine
+     holds what is picked, the recipes and the rule that a recipe combines at
+     most three items (kipukas-server/src/game/recipes.rs), and draws it each
+     time the dialog opens. This file holds no copy of them. The dialog's
+     opening and closing stays Alpine.
 
      The lookup was a page of its own at /recipes until 2026-12-04. That
      address now forwards to the binder with #recipes, which opens the
@@ -12,18 +13,11 @@
      address, so a reload does not open it again. Only on the binder home:
      elsewhere #recipes is a section's anchor (Plans and Ideas, the rules).
 
-     The rules book has a copy of this dialog in its own toolbar
-     (kipukas_rules_book/index.html): change the two together. -->
+     The rules book's build puts this file into its page with the drawer, so
+     it holds no Liquid. -->
 <div x-data="{ showRecipes: false }"
      x-init="if (location.pathname === '/' && location.hash === '#recipes') { showRecipes = true; history.replaceState(null, '', location.pathname + location.search); }"
-     class="relative place-content-center">
-
-    <button @click="showRecipes = !showRecipes" class="toolbar-tile" aria-label="Item recipes" title="Item recipes">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-            class="toolbar-tile-icon stroke-kip-drk-goldenrod hover:stroke-kip-red">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-        </svg>
-    </button>
+     @kipukas-applet.window="if ($event.detail === 'recipes') showRecipes = true">
 
     <!-- Held near the top of the screen rather than in its middle: picking an
          item adds pictures below, and the boxes above them then stay where
