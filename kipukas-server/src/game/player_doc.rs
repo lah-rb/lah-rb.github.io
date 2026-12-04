@@ -22,6 +22,9 @@
 //! │             "color_set": String, "changed": f64 (ms, when last changed) }
 //! ├── "retired" (YMap) — timers removed lately while out of a room:
 //! │   └── "<timer id>": f64 (ms, when)
+//! ├── "rogues" (YArray<YMap>) — rogue souls this player has put on the map
+//! │   └── [0] { "id": String, "name": String, "spot": String (a stand of
+//! │             the map, "4" or "4a") } (`game::rogues`)
 //! ├── "affinity" (YMap) — the archetype declared for this game:
 //! │   └── "Brutal": { "level": 1, "last_declared": "YYYY-MM-DD" }
 //! ├── "loyalty" (YMap) — the days each card was played on:
@@ -39,8 +42,8 @@
 //!     └── "show_alarms" (bool)
 //! ```
 //!
-//! Cards, timers, what is retired and the affinity are the game in progress:
-//! New Game clears them. Loyalty, the merges, their sum and the ids of the
+//! Cards, timers, what is retired, the rogues and the affinity are the game
+//! in progress: New Game clears them (what is retired stays a day). Loyalty, the merges, their sum and the ids of the
 //! history let go are the player's record, which outlives every game. See
 //! `take_over`.
 //!
@@ -64,6 +67,7 @@ use yrs::{
     WriteTxn,
 };
 
+use crate::game::rogues::Rogue;
 use crate::game::state::{dated, is_valid_alarm_id, new_alarm_id, Alarm};
 
 thread_local! {
@@ -107,6 +111,7 @@ fn with_roots(doc: Doc) -> Doc {
         let mut txn = doc.transact_mut();
         txn.get_or_insert_map("cards");
         txn.get_or_insert_array("alarms");
+        txn.get_or_insert_array("rogues");
         txn.get_or_insert_map("affinity");
         txn.get_or_insert_map("loyalty");
         txn.get_or_insert_map("merges");
@@ -927,6 +932,98 @@ pub fn clear_alarms() {
         let len = alarms.len(&txn);
         for _ in 0..len {
             alarms.remove(&mut txn, 0);
+        }
+    });
+}
+
+// ── Rogue accessors ────────────────────────────────────────────────
+
+/// Put a rogue on the map: added after the ones already there.
+pub fn add_rogue(rogue: &Rogue) {
+    PLAYER_DOC.with(|cell| {
+        let doc = cell.borrow();
+        let rogues = doc.get_or_insert_array("rogues");
+        let mut txn = doc.transact_mut();
+        let entry = MapPrelim::from([
+            ("id".to_string(), Any::from(rogue.id.clone())),
+            ("name".to_string(), Any::from(rogue.name.clone())),
+            ("spot".to_string(), Any::from(rogue.spot.clone())),
+        ]);
+        let len = rogues.len(&txn);
+        rogues.insert(&mut txn, len, entry);
+    });
+}
+
+/// Where the rogue of this id is and the index of its entry, if it is there.
+fn find_rogue<T: ReadTxn>(rogues: &yrs::ArrayRef, txn: &T, id: &str) -> Option<(u32, MapRef)> {
+    (0..rogues.len(txn)).find_map(|i| match rogues.get(txn, i) {
+        Some(yrs::Out::YMap(map)) if matches!(map.get(txn, "id"), Some(yrs::Out::Any(Any::String(s))) if &*s == id) => {
+            Some((i, map))
+        }
+        _ => None,
+    })
+}
+
+/// Move the rogue of this id to `spot`. Returns whether there was one.
+pub fn move_rogue(id: &str, spot: &str) -> bool {
+    PLAYER_DOC.with(|cell| {
+        let doc = cell.borrow();
+        let rogues = doc.get_or_insert_array("rogues");
+        let mut txn = doc.transact_mut();
+        match find_rogue(&rogues, &txn, id) {
+            Some((_, map)) => {
+                map.insert(&mut txn, "spot", Any::from(spot.to_string()));
+                true
+            }
+            None => false,
+        }
+    })
+}
+
+/// Take the rogue of this id off the map.
+pub fn remove_rogue(id: &str) {
+    PLAYER_DOC.with(|cell| {
+        let doc = cell.borrow();
+        let rogues = doc.get_or_insert_array("rogues");
+        let mut txn = doc.transact_mut();
+        if let Some((i, _)) = find_rogue(&rogues, &txn, id) {
+            rogues.remove(&mut txn, i);
+        }
+    });
+}
+
+/// Every rogue on the map, in the order they were put there.
+pub fn get_rogues() -> Vec<Rogue> {
+    PLAYER_DOC.with(|cell| {
+        let doc = cell.borrow();
+        let rogues = doc.get_or_insert_array("rogues");
+        let txn = doc.transact();
+        let text = |map: &MapRef, key: &str| match map.get(&txn, key) {
+            Some(yrs::Out::Any(Any::String(s))) => s.to_string(),
+            _ => String::new(),
+        };
+        (0..rogues.len(&txn))
+            .filter_map(|i| match rogues.get(&txn, i) {
+                Some(yrs::Out::YMap(map)) => Some(Rogue {
+                    id: text(&map, "id"),
+                    name: text(&map, "name"),
+                    spot: text(&map, "spot"),
+                }),
+                _ => None,
+            })
+            .collect()
+    })
+}
+
+/// Take every rogue off the map: New Game.
+pub fn clear_rogues() {
+    PLAYER_DOC.with(|cell| {
+        let doc = cell.borrow();
+        let rogues = doc.get_or_insert_array("rogues");
+        let mut txn = doc.transact_mut();
+        let len = rogues.len(&txn);
+        if len > 0 {
+            rogues.remove_range(&mut txn, 0, len);
         }
     });
 }

@@ -136,6 +136,12 @@ background_color
         %}
     {% endif %}
 
+    {% if include.rogue_tool %}
+        {% include rogue_tool.html
+          menuClass=anchor-menu
+        %}
+    {% endif %}
+
     {% if include.multiplayer %}
       {% include multiplayer.html
         svgClass='h-12 w-12 z-auto hover:fill-kip-red active:fill-kip-drk-sienna'

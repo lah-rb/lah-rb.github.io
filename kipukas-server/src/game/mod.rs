@@ -22,6 +22,7 @@ mod history_sim;
 pub mod matchup;
 pub mod player_doc;
 pub mod recipes;
+pub mod rogues;
 pub mod room;
 pub mod state;
 pub mod turns;

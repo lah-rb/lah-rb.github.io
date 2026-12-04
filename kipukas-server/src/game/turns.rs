@@ -83,8 +83,8 @@ fn color_dot(color_set: &str) -> &str {
     }
 }
 
-const FIELD_CLASS: &str = "w-full border rounded px-2 py-1 text-sm text-kip-drk-sienna border-kip-drk-sienna focus:border-kip-red focus:ring-kip-red";
-const LABEL_CLASS: &str = "block text-xs font-bold mb-1";
+pub(crate) const FIELD_CLASS: &str = "w-full border rounded px-2 py-1 text-sm text-kip-drk-sienna border-kip-drk-sienna focus:border-kip-red focus:ring-kip-red";
+pub(crate) const LABEL_CLASS: &str = "block text-xs font-bold mb-1";
 
 /// The colors a timer can have, with the class that paints each one's dot in
 /// the form. The first is the one chosen to begin with.

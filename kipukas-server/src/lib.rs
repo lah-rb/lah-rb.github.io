@@ -71,6 +71,7 @@ pub fn handle_request(method: &str, path: &str, query: &str, body: &str) -> Stri
     router.insert("/api/game/damage", "game_damage").ok();
     router.insert("/api/game/turns", "game_turns").ok();
     router.insert("/api/game/turns/form", "game_turns_form").ok();
+    router.insert("/api/game/rogues", "game_rogues").ok();
 
     // The room: its dialog, the status pill, and fists
     router.insert("/api/room/status", "room_status").ok();
@@ -115,6 +116,8 @@ pub fn handle_request(method: &str, path: &str, query: &str, body: &str) -> Stri
 
             ("game_damage", "POST") => routes::game::handle_damage_post(body),
             ("game_turns", "POST") => routes::game::handle_turns_post(body),
+            ("game_rogues", "GET") => routes::game::handle_rogues_get(query),
+            ("game_rogues", "POST") => routes::game::handle_rogues_post(body),
 
             // The room: its dialog, the status pill, and fists
             ("room_status", "GET") => routes::room_status::handle_status_get(query),
@@ -275,6 +278,16 @@ mod tests {
         assert!(html.contains(r#"data-engine-post="/api/game/turns""#));
         // The list of timers is another view, at another address.
         assert_eq!(handle_request("GET", "/api/game/turns", "?display=alarms", ""), "");
+    }
+
+    #[test]
+    fn routes_game_rogues() {
+        crate::game::player_doc::init_player_doc();
+        let html = handle_request("GET", "/api/game/rogues", "", "");
+        assert!(html.contains("(+) Add Rogue"));
+        let html = handle_request("POST", "/api/game/rogues", "", "action=add&name=Sboi&camp=7");
+        assert!(html.contains("<strong>Sboi</strong>"));
+        crate::game::player_doc::init_player_doc();
     }
 
     #[test]

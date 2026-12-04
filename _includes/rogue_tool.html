@@ -1,0 +1,25 @@
+<!-- Rogue souls (Pattern 11): where each rogue this player put on the map
+     stands, moved one stand a tap along a path chosen at random. The box is
+     an engine-owned view (Pattern 13, assets/js/kipukas-view.js): the engine
+     renders it, holds the rogues in the player's own state and reads the map
+     (kipukas-server/src/game/rogues.rs, maps/main_play_map.txt). This file
+     holds no copy of them and no script. The popover's opening and closing
+     (showRogues) stays Alpine. Each player keeps their own rogues, in a room
+     or not. -->
+<div x-data="{ showRogues: false }">
+    <button @click="showRogues = !showRogues"
+        x-ref="rogueTool" aria-label="Rogue souls" class="toolbar-tile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            class="toolbar-tile-icon stroke-kip-drk-goldenrod hover:stroke-kip-red">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z" />
+        </svg>
+    </button>
+
+    <div x-show="showRogues" x-cloak
+    role="dialog" aria-label="Rogue souls" @keydown.escape.window="showRogues = false"
+    x-anchor.right-end.offset.10="$refs.rogueTool"
+    x-transition.duration.350ms
+    class="{{ include.menuClass }} grid grid-cols-1 h-fit w-72 max-w-[calc(100vw-6rem)] max-h-[80vh] overflow-y-auto"
+    data-engine-view="/api/game/rogues">
+    </div>
+</div>

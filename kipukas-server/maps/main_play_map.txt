@@ -1,0 +1,29 @@
+# The main play map: how its stands connect, for the rogue soul tool
+# (kipukas-server/src/game/rogues.rs reads this file when it is compiled).
+#
+# One line a stand: the stand, then in brackets every stand a path from it
+# leads to. A plain number is a base camp stand; a number and a letter is a
+# movement stand in that territory, "a" the one closest to the left edge.
+# Every path is listed from both of its ends. Lines starting with # are notes.
+#
+# The engine's tests refuse a map with a path listed from one end only, a
+# stand that is named but has no line, or a stand that cannot be reached.
+1(1a,2,2b)
+1a(1,2,2a)
+2(1,1a,2a,2b)
+2a(2,10,1a,3a)
+2b(1,2,3)
+3(2b,3a,4)
+3a(2a,4a,3)
+4(4a,3,5,5a,6)
+4a(10,3a,4)
+5(5a,4)
+5a(4,5,6)
+6(5a,4,10,7)
+7(7a,8b,6,10)
+7a(7,8)
+8(8a,8b,7a)
+8a(8,8b,9)
+8b(7,8,8a)
+9(8a)
+10(7,6,4a,2a)

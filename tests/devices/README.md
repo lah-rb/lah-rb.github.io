@@ -37,8 +37,9 @@ checking the built one: it is `_site` that is served.
 | `browser/finalblows.ts` | Two browsers in a room, one card with every KEAL means injured: its Final Blow must show, on both screens, the dice the two cards themselves roll, the genes' matchup as the chart has it, and what the motives do in the rules' words |
 | `browser/copies.ts` | More than one copy of a card in play: the button at the lower left of a card's page adds a copy, each copy takes its own damage, the page's address says which is shown, and a copy is taken out again once the player has said yes |
 | `browser/handover.ts` | Two browsers in a room: a card with damage on it is handed to the other player, arrives there as it was and says where it came from, and is the first player's own again when handed back |
+| `browser/rogues.ts` | The toolbar's rogue box, used as a player would: a rogue put down by name in a base camp, moved one stand a tap along the paths of the map file the engine reads, still there on the next page, taken off with X and by New Game; the box fits a phone's width |
 | `browser/site.ts` | What they share: the built site served locally, the browser, pretend cameras, the scanner's buttons and what it shows |
-| `browser/all.ts` | Runs the nine in turn |
+| `browser/all.ts` | Runs them all in turn |
 
 Things to know:
 

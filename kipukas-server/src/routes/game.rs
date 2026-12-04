@@ -4,7 +4,7 @@
 //! All game state is stored in PLAYER_DOC (yrs CRDT document).
 
 use crate::clock;
-use crate::game::{copies, damage, player_doc, room, turns};
+use crate::game::{copies, damage, player_doc, rogues, room, turns};
 use crate::routes::util::{get_param, parse_form_body, parse_query};
 
 // ── GET /api/game/damage ───────────────────────────────────────────
@@ -29,8 +29,8 @@ pub fn handle_damage_get(query: &str) -> String {
 ///   - card={slug}&action=effects&by={1|-1} → one more, or one less, from
 ///     card effects in play towards controlling a species
 ///   - card={slug}&action=clear  → clear damage for one card
-///   - action=new_game           → New Game: clear ALL damage and affinity, and the
-///     player's own timers (a room's timers stay)
+///   - action=new_game           → New Game: clear ALL damage and affinity, the
+///     rogues, and the player's own timers (a room's timers stay)
 ///
 /// Returns updated damage tracker HTML for the affected card. The page does
 /// not need it: after a change it re-renders each affected view from its own
@@ -49,6 +49,8 @@ pub fn handle_damage_post(body: &str) -> String {
         "new_game" => {
             damage::clear_all();
             player_doc::clear_affinity();
+            // The rogues this player put on the map are of the game too.
+            rogues::clear();
             // The player's own timers go, and are remembered as removed (a
             // copy the other player still holds does not bring them back to
             // the next room). A room's timers are both players': they stay.
@@ -172,6 +174,35 @@ pub fn handle_turns_post(body: &str) -> String {
     turns::render_alarm_list()
 }
 
+// ── /api/game/rogues ───────────────────────────────────────────────
+
+/// Handle GET /api/game/rogues: the rogue soul tool (`game::rogues`).
+pub fn handle_rogues_get(_query: &str) -> String {
+    rogues::render_tool()
+}
+
+/// Handle POST /api/game/rogues
+///
+/// Body params:
+///   - action=form                     → open or close the form for a new rogue
+///   - action=add&name={n}&camp={camp} → put a rogue in that base camp
+///   - action=move&id={id}             → move that rogue one stand
+///   - action=remove&id={id}           → take that rogue off the map
+///
+/// Returns the tool.
+pub fn handle_rogues_post(body: &str) -> String {
+    let params = parse_form_body(body);
+    let id = get_param(&params, "id").unwrap_or("");
+    match get_param(&params, "action").unwrap_or("") {
+        "form" => rogues::toggle_form(),
+        "add" => rogues::add(get_param(&params, "name").unwrap_or(""), get_param(&params, "camp").unwrap_or("")),
+        "move" => rogues::move_one(id),
+        "remove" => rogues::remove(id),
+        _ => {}
+    }
+    rogues::render_tool()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -255,6 +286,8 @@ mod tests {
         handle_damage_post("card=brox_the_defiant&slot=1");
         player_doc::declare_affinity("Brutal", "2026-02-25").unwrap();
         player_doc::add_alarm(NOW, 5, "timer", "red");
+        handle_rogues_post("action=add&name=Sboi&camp=4");
+        assert_eq!(player_doc::get_rogues().len(), 1);
 
         let html = handle_damage_post("action=new_game");
         assert!(html.contains("New game started"));
@@ -263,6 +296,24 @@ mod tests {
         assert!(!player_doc::has_card_state("brox_the_defiant"));
         assert!(player_doc::get_active_affinity().is_none());
         assert!(player_doc::get_alarms().is_empty());
+        assert!(player_doc::get_rogues().is_empty());
+        reset_state();
+    }
+
+    #[test]
+    fn the_rogue_tool_takes_its_taps_through_its_route() {
+        reset_state();
+        let html = handle_rogues_post("action=form");
+        assert!(html.contains(r#"aria-expanded="true""#));
+        let html = handle_rogues_post("action=add&name=Sboi%3A+Threat%2B%2B&camp=4");
+        assert!(html.contains("<strong>Sboi: Threat++</strong>"), "{}", html);
+        let id = player_doc::get_rogues()[0].id.clone();
+        handle_rogues_post(&format!("action=move&id={}", id));
+        let spot = player_doc::get_rogues()[0].spot.clone();
+        assert!(["4a", "3", "5", "5a", "6"].contains(&spot.as_str()), "one stand from 4: {}", spot);
+        let html = handle_rogues_post(&format!("action=remove&id={}", id));
+        assert!(player_doc::get_rogues().is_empty() && !html.contains("<ul"));
+        assert_eq!(handle_rogues_get(""), html);
         reset_state();
     }
 
