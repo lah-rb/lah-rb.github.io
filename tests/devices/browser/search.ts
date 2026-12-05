@@ -2,8 +2,10 @@
  * The binder's search, typed into as a player would. It finds as the rules
  * book's search does (`searched` in kipukas-server/src/routes/cards.rs):
  * whole words before parts of words, cards with it in their title first,
- * several words in any order, and nothing for what no card has. Closing it
- * gives the binder back.
+ * several words in any order, a word no card has taken as the closest by
+ * spelling (as Kippa matches card names), and nothing for what nothing is
+ * spelled like. Closing it gives the binder back. Then the rules book's
+ * search, which takes a misspelled word the same way and says so.
  *
  *   deno run -A browser/search.ts [site]
  */
@@ -38,6 +40,22 @@ async function type(page: Page, text: string) {
 }
 
 const same = (a: string[], b: string[]) => JSON.stringify(a) === JSON.stringify(b);
+
+type Rules = { summary: string; results: number; none: boolean };
+
+/** What the rules book's search shows: its summary line, how many results, "No results found". */
+const rules = (page: Page): Promise<Rules> =>
+  page.evaluate(() => {
+    const visible = (el: Element | null) => !!el && (el as HTMLElement).offsetParent !== null;
+    const summary = document.querySelector('[x-text="searchSummary"]');
+    return {
+      summary: visible(summary) ? (summary!.textContent || '').trim() : '',
+      results: [...document.querySelectorAll('[x-text="r.title"]')].filter(visible).length,
+      none: [...document.querySelectorAll('div')].some((d) =>
+        visible(d) && d.textContent?.trim() === 'No results found'
+      ),
+    };
+  });
 
 export async function run(site: string, checks: Checks) {
   const browser = await launch();
@@ -85,6 +103,17 @@ export async function run(site: string, checks: Checks) {
       ],
       ['words together as the address has them', 'sboi threat', ['sboi_threat_plus_plus']],
       ['small words left out', 'the otter', ['frost_tipped_arctic_otter']],
+      [
+        'where nothing is found as typed, a word taken as the closest by spelling',
+        'xboi',
+        ['sboi_threat_plus_plus'],
+      ],
+      ['a misspelled name', 'milela', ['mihela_cleanser_of_fields']],
+      [
+        'a misspelled word finds what the word would',
+        'fire dargon',
+        ['pyrostegia_dragon', 'sboi_threat_plus_plus'],
+      ],
     ];
     for (const [name, typed, expected] of tries) {
       await type(page, typed);
@@ -95,12 +124,16 @@ export async function run(site: string, checks: Checks) {
       checks.check(`search: ${name}`, same(shown, expected), `"${typed}": ${shown.join(', ')}`);
     }
 
-    // What no card has: nothing, and it stays nothing.
-    await type(page, 'xboi');
-    await until('"xboi"', async () => (await tiles(page)).length === 0, 8000).catch(() => {});
+    // What no card has, nor anything spelled like it: nothing, and it stays nothing.
+    await type(page, 'unicorn');
+    await until('"unicorn"', async () => (await tiles(page)).length === 0, 8000).catch(() => {});
     await sleep(800);
     const none = await tiles(page);
-    checks.check('search: what no card has finds nothing', none.length === 0, none.join(', '));
+    checks.check(
+      'search: what nothing is spelled like finds nothing',
+      none.length === 0,
+      none.join(', '),
+    );
 
     // Closed, the binder is back as it was.
     await pressSearch(page);
@@ -113,6 +146,66 @@ export async function run(site: string, checks: Checks) {
       same(back, first),
       `${back.length} tiles, ${first.length} before`,
     );
+
+    // ── The rules book's search ──
+
+    await page.goto(`${site}/game_rules/index.html`, { waitUntil: 'load' });
+    await until(
+      'the rules book',
+      () => page.evaluate(() => !!document.querySelector('input[placeholder="Search rules..."]')),
+    );
+    await sleep(500);
+    const rulesTries: [string, string, (r: Rules) => boolean][] = [
+      [
+        'as typed, it says how many places',
+        'initiative',
+        (r) => /^\d+ places? with “initiative”$/.test(r.summary) && r.results > 0,
+      ],
+      [
+        'a misspelled word: nothing for it, and the places with the word it is taken for',
+        'initative',
+        (r) =>
+          /^Nothing for “initative”\. \d+ places? with “initiative”$/.test(r.summary) &&
+          r.results > 0,
+      ],
+      [
+        'only the words the rules do not have are taken for others',
+        'brawl powr',
+        (r) =>
+          r.summary.startsWith('Nothing for “brawl powr”. ') &&
+          r.summary.includes('“brawl power”') && r.results > 0,
+      ],
+      [
+        'what nothing is spelled like finds nothing',
+        'xboi',
+        (r) => r.none && r.results === 0,
+      ],
+    ];
+    for (const [name, typed, ok] of rulesTries) {
+      await page.keyboard.down('Control');
+      await page.keyboard.press('k');
+      await page.keyboard.up('Control');
+      await until('the rules search focused', () =>
+        page.evaluate(() =>
+          document.activeElement ===
+            document.querySelector('input[placeholder="Search rules..."]')
+        ));
+      // Opening selects what is there a moment later; typing waits for it.
+      await sleep(400);
+      await page.evaluate(() =>
+        (document.querySelector('input[placeholder="Search rules..."]') as HTMLInputElement)
+          .select()
+      );
+      await page.keyboard.press('Backspace');
+      await page.keyboard.type(typed, { delay: 30 });
+      await until(`rules "${typed}"`, async () => ok(await rules(page)), 6000).catch(() => {});
+      const shown = await rules(page);
+      checks.check(
+        `search: rules book: ${name}`,
+        ok(shown),
+        `"${typed}": ${JSON.stringify(shown)}`,
+      );
+    }
 
     checks.check(
       'search: no script errors',
