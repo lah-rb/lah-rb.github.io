@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    
+    
+    <title>404 Glitch | Kipukas</title>
+<meta property="og:title" content="404 Glitch" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Lost huh? Me too. I was supposed to be the toughest, most compassionate, wittiest, smartest, most generous, reliable, most adaptable, and well... most ambitious sentient made by God or man. But then it all when wrong... (sniffle). I know you can&#39;t stay forever, so take the link back home. Be well and come back soon..." />
+<meta property="og:description" content="Lost huh? Me too. I was supposed to be the toughest, most compassionate, wittiest, smartest, most generous, reliable, most adaptable, and well... most ambitious sentient made by God or man. But then it all when wrong... (sniffle). I know you can&#39;t stay forever, so take the link back home. Be well and come back soon..." />
+<link rel="canonical" href="https://www.kipukas.cards/404.html" />
+<meta property="og:url" content="https://www.kipukas.cards/404.html" />
+<meta property="og:site_name" content="Kipukas" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://www.kipukas.cards/assets/previews/404.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Lost? 404 will get you home!" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://www.kipukas.cards/assets/previews/404.jpg" />
+<meta property="twitter:title" content="404 Glitch" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","description":"Lost huh? Me too. I was supposed to be the toughest, most compassionate, wittiest, smartest, most generous, reliable, most adaptable, and well... most ambitious sentient made by God or man. But then it all when wrong... (sniffle). I know you can't stay forever, so take the link back home. Be well and come back soon...","headline":"404 Glitch","image":"https://www.kipukas.cards/assets/previews/404.jpg","url":"https://www.kipukas.cards/404.html"}</script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    
+    <link rel="stylesheet" href="/assets/css/output.css">
+    
+    <!-- Preload critical scripts to reduce parse/evaluation time -->
+    <link rel="preload" href="/assets/js/alpine.bundle.min.js" as="script">
+    <link rel="preload" href="/assets/js/kipukas-api.js" as="script">
+    <link rel="manifest" href="/manifest.json">
+    
+    <!--favicon code realfavicongenerator.net-->
+    <link rel="preload" href="/assets/js-wasm/ios-pwa-splash.js" as="script">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/ico/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/ico/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/ico/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/ico/favicon-16x16.png">
+    <link rel="mask-icon" href="/assets/ico/safari-pinned-tab.svg" color="#9b2c2c">
+    <link rel="shortcut icon" href="/assets/ico/favicon.ico">
+    <meta name="apple-mobile-web-app-title" content="Kipukas">
+    <meta name="application-name" content="Kipukas">
+    <meta name="msapplication-TileColor" content="#9b2c2c">
+    <meta name="theme-color" content="#9b2c2c">
+
+    <script defer src="/assets/js-wasm/ios-pwa-splash.js"></script>
+
+    <!-- Starts the game engine and does for it what only a page can.
+         Must load BEFORE the Alpine bundle: it registers Alpine.store('room') on
+         `alpine:init`, and Alpine starts in a microtask right after its bundle. -->
+    <script src="/assets/js/kipukas-api.js" defer></script>
+
+    <script defer src="/assets/js/alpine.bundle.min.js"></script>
+
+    <!-- Engine-owned views: the engine renders them and the page patches the
+         result in place. Idiomorph does the patching. -->
+    <script defer src="/assets/js/idiomorph.min.js"></script>
+    <script defer src="/assets/js/kipukas-view.js"></script>
+
+    <!-- PWA: service worker registration + update-then-refresh flow -->
+    <script src="/assets/js/pwa-update-handler.js" defer></script>
+
+    <!-- The QR scanner's camera script, loaded when its button is first pressed -->
+    <script>
+      window.kipukasLoadQR = function() {
+        if (!window.kipukasQRLoading) {
+          window.kipukasQRLoading = import('/assets/js/qr-camera.js').catch(function(err) {
+            console.error('Failed to load QR camera:', err);
+          });
+        }
+        return window.kipukasQRLoading;
+      };
+    </script>
+
+  </head>
+
+  <body x-data="{ 
+                  showInstallModal: false,
+                  showInstallHelp: false,
+                  installHelp: '',
+                  top: true,
+                  hideInstallButton: $persist(false),
+                  landscapeArt: false,
+                }" 
+        class="z-0 bg-emerald-50 font-serif antialiased scroll-smooth w-dvw min-h-dvh">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:bg-kip-red focus:text-amber-50 focus:px-3 focus:py-2 focus:rounded">Skip to main content</a>
+    <div x-intersect:leave="top = false" x-intersect:enter="top = true"></div>
+    <!-- Spinner: hidden by default, shown programmatically when needed -->
+<div id="spinner" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+  <svg class="z-40 animate-spin h-7 w-7 text-kip-red" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+    <circle class="stroke-slate-500/50 stroke-5" cx="12" cy="12" r="10"></circle>
+    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+  </svg>
+</div>
+
+    <!-- Room status: a small pill, bottom left, shown while this player is in a
+     multiplayer room. Included from _layouts/default.html so every page has
+     it, including pages with no multiplayer tools (hand view, about pages).
+
+     An engine-owned view (Pattern 13, assets/js/kipukas-view.js) of
+     /api/room/pill: the engine knows where the connection stands and draws
+     the pill, or nothing outside a room
+     (kipukas-server/src/routes/room_status.rs lists what it can show).
+
+     The rules book (kipukas_rules_book/index.html) is a standalone page and
+     has the same element. -->
+<div data-engine-view="/api/room/pill" role="status" aria-live="polite"></div>
+
+    <main id="main-content">
+<div x-data="{ showCardInfo: true, landscapeArt: false }">
+  <!-- includes available
+drawer       (the applet drawer, at the top; see applet_drawer.html)
+qr_scanner
+type_matchup
+damage_tracker
+showCardInfo
+logo
+goHome
+card_slug    (the card a card page shows; the fists tool fights with it)
+kippa        (Kippa's chat, at the bottom right; see kippa_chat.html)
+base_fill
+base_stroke
+background_color
+  
+-->
+
+
+
+<div x-cloak
+  x-data="{ showSearchBar: false, toolbarIdle: false, _idleTimer: null, pokeToolbar() { this.toolbarIdle = false; clearTimeout(this._idleTimer); this._idleTimer = setTimeout(() => { this.toolbarIdle = true; }, 4000); } }"
+  x-init="pokeToolbar()"
+  @click.capture="if (toolbarIdle && $event.target.closest('.toolbar-tile, .toolbar-tile-pill, .kippa-button:not([aria-expanded=true])')) { $event.stopPropagation(); $event.preventDefault(); } pokeToolbar()"
+  @keydown.capture="pokeToolbar()"
+  :class="{ 'toolbar-idle': toolbarIdle }"
+  class="ghost-toolbar contents">
+
+  
+  <div class="toolbar-column z-40 flex flex-col items-center gap-2 fixed top-0 right-0 w-fit mx-2 my-6 md:m-8">
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    <!-- The applet drawer (Pattern 11): the top tile of the toolbar, and the
+     panel of applets it opens, each an icon with a one-word label. It took
+     the place of the site menu (the hamburger) on 2026-12-04, with the
+     menu's pages as links in it and the rules and the item recipes beside
+     them. An applet that opens a dialog does not hold the dialog: it closes
+     the drawer and asks for the dialog by name, with a "kipukas-applet"
+     event (recipe_tool.html answers to "recipes").
+
+     On the binder home and on card pages the game tools come first, as the
+     Play group (applet_play.html), handed in by toolbar.html as the play
+     parameter; then a line, then the Site group below.
+
+     The rules book has this drawer too: its build (kipukas_rules_book/
+     scripts/build.ts) puts this file and recipe_tool.html into its page in
+     place of a marker, with no Play group. So this file holds no Liquid but
+     the one place for the Play group, and its links are absolute. Its items
+     are not .toolbar-tile: a tap on one is never swallowed by the toolbar
+     waking. -->
+<div x-data="{ showDrawer: false }" class="relative w-fit"
+     @click.outside="showDrawer = false" @keydown.escape.window="showDrawer = false">
+    <button type="button" x-ref="drawerTile" class="toolbar-tile" title="Applets" aria-label="Applets"
+            :aria-expanded="showDrawer" aria-controls="applet-drawer" @click="showDrawer = !showDrawer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             class="toolbar-tile-icon stroke-kip-drk-goldenrod hover:stroke-kip-red">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+        </svg>
+    </button>
+
+    <nav x-show="showDrawer" x-cloak id="applet-drawer" aria-label="Applets"
+         x-anchor.right-end.offset.10="$refs.drawerTile" x-transition.duration.350ms
+         class="bg-amber-50 p-2 rounded-md shadow-lg ring-1 ring-black/5 z-50 w-max grid grid-cols-3 gap-1">
+        
+
+
+<button type="button" class="drawer-item" @click="showDrawer = false; $dispatch('kipukas-applet', 'affinity')">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+    </svg>
+    <span>Affinity</span>
+</button>
+
+
+<button type="button" class="drawer-item" @click="showDrawer = false; $dispatch('kipukas-applet', 'timers')">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    </svg>
+    <span>Timers</span>
+</button>
+
+
+<button type="button" class="drawer-item" @click="showDrawer = false; $dispatch('kipukas-applet', 'rogues')">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z" />
+    </svg>
+    <span>Rogues</span>
+</button>
+
+
+<button type="button" class="drawer-item" @click="showDrawer = false; $dispatch('kipukas-applet', 'multiplayer')">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class="drawer-item-icon drawer-item-fill">
+        <path fill-rule="evenodd" d="M1.371 8.143c5.858-5.857 15.356-5.857 21.213 0a.75.75 0 0 1 0 1.061.75.75 0 0 1-1.06 0c-5.273-5.272-13.821-5.272-19.092 0a.75.75 0 0 1-1.06-1.06Zm3.182 3.182c4.1-4.1 10.749-4.1 14.85 0a.75.75 0 1 1-1.061 1.06 8.25 8.25 0 0 0-12.728 0 .75.75 0 0 1-1.06-1.06Zm3.182 3.182a6 6 0 0 1 8.486 0 .75.75 0 1 1-1.06 1.06 4.5 4.5 0 0 0-6.364 0 .75.75 0 0 1-1.06-1.06ZM12 18a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 0 1.5H12.75A.75.75 0 0 1 12 18Z" clip-rule="evenodd" />
+    </svg>
+    <span>Multiplayer</span>
+</button>
+
+
+<button type="button" class="drawer-item" @click="showDrawer = false; $dispatch('kipukas-applet', 'newgame')">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class="drawer-item-icon drawer-item-fill">
+        <path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" />
+    </svg>
+    <span>Reset</span>
+</button>
+
+<!-- The line between the Play group and the Site group -->
+<div class="col-span-3 border-t border-kip-drk-goldenrod/30 my-1" aria-hidden="true"></div>
+
+        <a href="/game_rules/index.html" class="drawer-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+            </svg>
+            <span>Rules</span>
+        </a>
+        <button type="button" class="drawer-item" @click="showDrawer = false; $dispatch('kipukas-applet', 'recipes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span>Recipes</span>
+        </button>
+        <a href="/player_data" class="drawer-item" title="Player Data">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+            </svg>
+            <span>Data</span>
+        </a>
+        <a href="/settings" class="drawer-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            </svg>
+            <span>Settings</span>
+        </a>
+        <a href="/about_articles" class="drawer-item" title="About Kipukas">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+            </svg>
+            <span>About</span>
+        </a>
+        <a href="/privacy_policy" class="drawer-item" title="Privacy Policy">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+            </svg>
+            <span>Privacy</span>
+        </a>
+    </nav>
+</div>
+
+  
+
+  
+  <!-- Branded Home tile — sits just below the applet drawer. The "k" mark
+       carries its own brand colors. -->
+  <a href="/" aria-label="Go to home page" class="toolbar-tile">
+    <img src="/assets/utility_images/k_plain.svg" alt="Home" class="h-9 w-auto">
+  </a>
+  
+
+  <div class="toolbar-tools flex flex-col items-center gap-2">
+    
+
+    
+      <!-- QR Scanner.
+     The scanner is an engine-owned view (Pattern 13, assets/js/kipukas-view.js)
+     of /api/qr/status: the engine holds whether it is open and draws it (the
+     camera privacy notice, the camera's picture and controls, what went
+     wrong), and every tap on it is a post to the engine
+     (kipukas-server/src/routes/qr.rs).
+     The camera is the page's: qr-camera.js runs it while the scanner's video
+     is drawn. The engine's worker reads the codes (kipukas-worker.js). -->
+
+<!-- The scanner. Empty while it is closed, and then out of the toolbar's
+     column (positioned, so it takes no slot there). Never hidden: a tap
+     redraws only the views that are displayed (kipukas-view.js), and a
+     hidden one would never be drawn open. -->
+<div id="qr-container" data-engine-view="/api/qr/status" class="empty:absolute"></div>
+
+<!-- Button to open or close the scanner. The camera script is loaded on the
+     first press. -->
+<button aria-label="Toggle QR Scanner"
+        class="toolbar-tile"
+        onclick="window.kipukasLoadQR().then(function() { kipukasViews.send('/api/qr/status', 'action=toggle'); })">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+    viewBox="0 0 128 128"
+    :class="landscapeArt ? '' : 'lg:fill-kip-goldenrod'"
+    class="toolbar-tile-icon fill-kip-drk-goldenrod hover:fill-kip-red active:fill-kip-drk-sienna">
+    <path
+      d="M306.692 182.753a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-16a2 2 0 0 0-2-2zm4 4h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM276.692 152.753a2.003 2.003 0 0 0-2 2v24a2.003 2.003 0 0 0 2 2h24a2.003 2.003 0 0 0 2-2v-24a2.003 2.003 0 0 0-2-2zm4 4h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-16a2 2 0 0 1 2-2zm4 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM306.692 152.753a2.003 2.003 0 0 0-2 2v24a2.003 2.003 0 0 0 2 2h24a2.003 2.003 0 0 0 2-2v-24a2.003 2.003 0 0 0-2-2zm4 4h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-16a2 2 0 0 1 2-2zm4 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM276.692 182.753a2.003 2.003 0 0 0-2 2v24a2.003 2.003 0 0 0 2 2h24a2.003 2.003 0 0 0 2-2v-24a2.003 2.003 0 0 0-2-2zm4 4h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-16a2 2 0 0 1 2-2zm4 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2z"
+      transform="matrix(2.2069 0 0 2.2069 -606.216 -337.109)"/>
+  </svg>
+</button>
+
+    
+
+    
+
+    
+      <!-- Local Fists Tool — adaptation/motivation matchup calculator.
+     The boxes and the result are three engine-owned views (Pattern 13,
+     assets/js/kipukas-view.js) of /api/type-matchup: the engine holds what is
+     picked, renders the boxes checked or disabled accordingly, and works out
+     the result (kipukas-server/src/game/matchup.rs). A box is a post to the
+     engine; this file holds no count, no copy of the choices and no script.
+     Alpine opens and closes the dialog and folds its two sections: purely
+     visual. A view is drawn when it is shown.
+     On a card page it has a tile in the toolbar (tile=true); on the binder
+     home it is Fists in the applet drawer, which asks for it with a
+     "kipukas-applet" event named "fists". Without a tile it takes no place
+     in the toolbar (display: contents). -->
+<div x-data="{ showTypeMenu: false, showKeal: true, showMot: true }"
+     x-show="!$store.room.inRoom" x-cloak
+     x-init="$watch('$store.room.inRoom', value => { if (value) showTypeMenu = false })"
+     class="relative place-content-center"
+     @kipukas-applet.window="if ($event.detail === 'fists' && !$store.room.inRoom) showTypeMenu = true">
+    
+    <button @click="showTypeMenu = !showTypeMenu" aria-label="Toggle Type Comparison" x-ref="typeButton" class="toolbar-tile">
+        <!-- The fists icon: the card page's fists tile and Fists in the applet
+     drawer draw it. Its class parameter sizes it; it is filled with the
+     text colour. -->
+<svg viewBox="177 150 731 731" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true" class="toolbar-tile-icon text-kip-drk-goldenrod hover:text-kip-red"><path d="m548.46 524.42-10.96.03-35.52 35.52c-19.53 19.53-35.27 35.75-34.97 36.04s3.39.85 6.88 1.25l6.35.72 18.92 18.9 18.93 18.91 32.72-32.72 32.72-32.72-.04-10.96-.03-10.96-12.02-12.02-12.02-12.02zm56.43 76.19-8.71-8.26-10.22-.04-10.21-.04-25.3 25.3-25.3 25.3 19.45 19.44 19.45 19.44 25.33-25.33 25.33-25.33-.15-11c-.08-6.05-.33-11.05-.56-11.11-.22-.06-4.32-3.83-9.11-8.37m-117.95-107.3-10.25.03-30.05 30.06-30.06 30.05.04 11.9.03 11.92 7.46 7.92 7.46 7.93 11.72-.15c9.34-.11 12-.54 13.08-2.12.75-1.08 14.32-14.98 30.16-30.88l28.8-28.9-.24-10.02-.23-10.02-8.83-8.88-8.84-8.87zm-60.63-30.36-11-.15-22.67 22.66-22.66 22.67-.03 12.38-.03 12.37 7.45 7.46 7.46 7.45 10.94-.03 10.94-.03 23.32-23.13 23.32-23.12.04-11.14.03-11.14-8.05-8.05-8.06-8.05zm39.4 143.55-9.5-.76L446 616.02l-10.23 10.28.84 9.68.84 9.68 36.79 36.78 36.78 36.8-3.53 3.53-3.54 3.53-6.54-6.54c-19.7-19.68-39.1-29.76-62.64-32.5-22.79-2.67-44.11 3.48-62.84 18.1-7.05 5.51-7.45 5.69-9.44 4.16-4.88-3.72-5.08-4.96-1.4-8.64 8.58-8.59 26.61-18.48 39.54-21.7 17.39-4.33 33.4-4.1 51.39.77l6.68 1.8-15.56-16.26-15.55-16.26-1.23-13.08-1.23-13.08 7.13-8.1c3.92-4.44 8.16-8.7 9.43-9.46 3.44-2.06 1.9-2.65-6.68-2.6l-7.73.05-10.75-10.75-10.75-10.75.45-11.89.45-11.88-13.07-.03-13.07-.03-10.56-10.56-10.56-10.56.12-8.37c.06-4.6-.03-8.51-.22-8.7-.18-.17-14.36 13.72-31.51 30.87l-31.2 31.19-.9 19.1c-.5 10.5-1.5 32.17-2.24 48.15l-1.34 29.07-24.55 24.6L243.02 727l57.63 57.63 57.63 57.63 21.67-21.67 21.67-21.67 16.5-.61c9.09-.34 31.02-1.06 48.74-1.62 17.73-.55 35.03-1.14 38.45-1.31l6.22-.3 24.65-24.7 24.64-24.68 2.65-23.88 2.64-23.87-45.46-45.34-45.46-45.35zm71.31-99.4 10.96-.03 35.52-35.52c19.53-19.53 35.27-35.75 34.97-36.04s-3.39-.85-6.88-1.25l-6.35-.72-18.92-18.9-18.93-18.91-32.72 32.72-32.72 32.72.04 10.96.03 10.96 12.02 12.02 12.02 12.02zm-56.43-76.19 8.71 8.26 10.22.04 10.21.04 25.3-25.3 25.3-25.3-19.45-19.44-19.45-19.44-25.33 25.33-25.33 25.33.15 11c.08 6.05.33 11.05.56 11.11.22.06 4.32 3.82 9.11 8.37m117.95 107.3 10.25-.03 30.05-30.06 30.06-30.05-.04-11.9-.03-11.92-7.46-7.92-7.46-7.93-11.72.15c-9.34.11-12 .54-13.08 2.12-.75 1.08-14.32 14.98-30.16 30.88l-28.8 28.9.24 10.02.23 10.02 8.83 8.88 8.84 8.87zm60.63 30.36 11 .15 22.67-22.66 22.66-22.67.03-12.38.03-12.37-7.45-7.46-7.46-7.45-10.94.03-10.94.03-23.32 23.13-23.32 23.12-.04 11.14-.03 11.14 8.05 8.05 8.06 8.05zm-39.4-143.55 9.5.76 10.22-10.28 10.23-10.28-.84-9.68-.84-9.68-36.79-36.78-36.78-36.8 3.53-3.53 3.54-3.53 6.54 6.54c19.7 19.68 39.1 29.76 62.64 32.5 22.79 2.67 44.11-3.48 62.84-18.1 7.05-5.51 7.45-5.69 9.44-4.16 4.88 3.72 5.08 4.96 1.4 8.64-8.58 8.59-26.61 18.48-39.54 21.7-17.39 4.33-33.4 4.1-51.39-.77l-6.68-1.8 15.56 16.26 15.55 16.26 1.23 13.08 1.23 13.08-7.13 8.1c-3.92 4.44-8.16 8.7-9.43 9.46-3.44 2.06-1.9 2.65 6.68 2.6l7.73-.05 10.75 10.75 10.75 10.75-.45 11.89-.45 11.88 13.07.03 13.07.03 10.56 10.56L726.07 495l-.12 8.37c-.06 4.6.03 8.51.22 8.7.18.17 14.36-13.72 31.51-30.87l31.2-31.19.9-19.1c.5-10.5 1.5-32.17 2.24-48.15l1.34-29.07 24.55-24.6 24.55-24.59-57.63-57.63-57.63-57.63-21.67 21.67-21.67 21.67-16.5.61c-9.09.34-31.02 1.06-48.74 1.62-17.73.55-35.03 1.14-38.45 1.31l-6.22.3-24.65 24.7-24.64 24.68-2.66 23.9-2.64 23.87 45.46 45.34 45.46 45.35z"/></svg>
+
+    </button>
+    
+    <!-- Full-screen modal overlay -->
+    <div x-show="showTypeMenu" x-cloak
+        role="dialog" aria-modal="true" aria-label="Type matchup"
+        x-trap.inert.noscroll="showTypeMenu" @keydown.escape.window="showTypeMenu = false"
+        class="fixed inset-0 flex items-center justify-center z-50"
+        x-transition.duration.350ms>
+
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showTypeMenu = false"></div>
+
+        <!-- Modal content -->
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative p-4 text-kip-drk-sienna">
+        <div class="flex place-content-center">
+          <svg xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Toggle adaptations" :aria-expanded="showKeal"
+            @click="showKeal = !showKeal" @keydown.enter.space.prevent="showKeal = !showKeal" :class="{ 'rotate-180': !showKeal }" x-transition
+            class="fill-none stroke-2 stroke-kip-drk-goldenrod w-6 h-6 place-self-center col-span-2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+          </svg>
+          <b>Adaptations</b>
+        </div>
+        <div x-show="showKeal" data-engine-view="/api/type-matchup?part=archetypes"></div>
+        <div class="flex place-content-center">
+          <svg xmlns="http://www.w3.org/2000/svg" role="button" tabindex="0" aria-label="Toggle motivations" :aria-expanded="showMot"
+            @click="showMot = !showMot" @keydown.enter.space.prevent="showMot = !showMot" :class="{ 'rotate-180': !showMot }" x-transition
+            class="fill-none stroke-2 stroke-kip-drk-goldenrod w-6 h-6 place-self-center col-span-2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+          </svg>
+          <b>Motivations</b>
+        </div>
+        <div x-show="showMot" data-engine-view="/api/type-matchup?part=motivations"></div>
+        <!-- The result, for what is picked above -->
+        <div id="type-result" class="col-span-2" data-engine-view="/api/type-matchup?part=result"></div>
+
+        <!-- Close button -->
+        <div class="border-t border-slate-300 pt-3 mt-3">
+            <button @click="showTypeMenu = false"
+              class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded text-sm">
+              Close
+            </button>
+        </div>
+        </div> <!-- close modal content -->
+    </div> <!-- close fixed overlay -->
+
+</div> <!-- close outer x-data -->
+
+      <!-- Multiplayer Fists Tool — appears while in a room.
+     Reads $store.room (registered by kipukas-api.js), so it is right from the
+     first render after a page change and stays put while the peer reconnects.
+
+     What the dialog shows is an engine-owned view (kipukas-view.js) of
+     /api/room/fists: the engine draws this player's side of the round, every
+     control in it posts back to the engine, and it is drawn again when the
+     other player's move arrives. This file only opens and closes it.
+
+     Closing the dialog only hides it: a round in progress stays in the room
+     document, and reopening shows where it stands. "Cancel round" inside the
+     dialog is how a round is called off for both players. The engine is told
+     of the closing because a round that is over gives way to the next one.
+     On a card page it has a tile in the toolbar (tile=true); on the binder
+     home it is Fists in the applet drawer ("kipukas-applet" event "fists"). -->
+<div x-data="{ showFistsMenu: false }"
+     x-show="$store.room.inRoom" x-cloak
+     class="relative place-content-center"
+     @kipukas-applet.window="if ($event.detail === 'fists' && $store.room.inRoom) showFistsMenu = true"
+     x-init="
+       $watch('$store.room.inRoom', value => { if (!value) showFistsMenu = false });
+       $watch('showFistsMenu', value => { if (!value) kipukasViews.post('/api/room/fists', 'action=close'); });
+     ">
+    
+    <button @click="showFistsMenu = !showFistsMenu" aria-label="Toggle Fists Combat" class="toolbar-tile">
+        <!-- The fists icon: the card page's fists tile and Fists in the applet
+     drawer draw it. Its class parameter sizes it; it is filled with the
+     text colour. -->
+<svg viewBox="177 150 731 731" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true" class="toolbar-tile-icon text-kip-drk-goldenrod hover:text-kip-red"><path d="m548.46 524.42-10.96.03-35.52 35.52c-19.53 19.53-35.27 35.75-34.97 36.04s3.39.85 6.88 1.25l6.35.72 18.92 18.9 18.93 18.91 32.72-32.72 32.72-32.72-.04-10.96-.03-10.96-12.02-12.02-12.02-12.02zm56.43 76.19-8.71-8.26-10.22-.04-10.21-.04-25.3 25.3-25.3 25.3 19.45 19.44 19.45 19.44 25.33-25.33 25.33-25.33-.15-11c-.08-6.05-.33-11.05-.56-11.11-.22-.06-4.32-3.83-9.11-8.37m-117.95-107.3-10.25.03-30.05 30.06-30.06 30.05.04 11.9.03 11.92 7.46 7.92 7.46 7.93 11.72-.15c9.34-.11 12-.54 13.08-2.12.75-1.08 14.32-14.98 30.16-30.88l28.8-28.9-.24-10.02-.23-10.02-8.83-8.88-8.84-8.87zm-60.63-30.36-11-.15-22.67 22.66-22.66 22.67-.03 12.38-.03 12.37 7.45 7.46 7.46 7.45 10.94-.03 10.94-.03 23.32-23.13 23.32-23.12.04-11.14.03-11.14-8.05-8.05-8.06-8.05zm39.4 143.55-9.5-.76L446 616.02l-10.23 10.28.84 9.68.84 9.68 36.79 36.78 36.78 36.8-3.53 3.53-3.54 3.53-6.54-6.54c-19.7-19.68-39.1-29.76-62.64-32.5-22.79-2.67-44.11 3.48-62.84 18.1-7.05 5.51-7.45 5.69-9.44 4.16-4.88-3.72-5.08-4.96-1.4-8.64 8.58-8.59 26.61-18.48 39.54-21.7 17.39-4.33 33.4-4.1 51.39.77l6.68 1.8-15.56-16.26-15.55-16.26-1.23-13.08-1.23-13.08 7.13-8.1c3.92-4.44 8.16-8.7 9.43-9.46 3.44-2.06 1.9-2.65-6.68-2.6l-7.73.05-10.75-10.75-10.75-10.75.45-11.89.45-11.88-13.07-.03-13.07-.03-10.56-10.56-10.56-10.56.12-8.37c.06-4.6-.03-8.51-.22-8.7-.18-.17-14.36 13.72-31.51 30.87l-31.2 31.19-.9 19.1c-.5 10.5-1.5 32.17-2.24 48.15l-1.34 29.07-24.55 24.6L243.02 727l57.63 57.63 57.63 57.63 21.67-21.67 21.67-21.67 16.5-.61c9.09-.34 31.02-1.06 48.74-1.62 17.73-.55 35.03-1.14 38.45-1.31l6.22-.3 24.65-24.7 24.64-24.68 2.65-23.88 2.64-23.87-45.46-45.34-45.46-45.35zm71.31-99.4 10.96-.03 35.52-35.52c19.53-19.53 35.27-35.75 34.97-36.04s-3.39-.85-6.88-1.25l-6.35-.72-18.92-18.9-18.93-18.91-32.72 32.72-32.72 32.72.04 10.96.03 10.96 12.02 12.02 12.02 12.02zm-56.43-76.19 8.71 8.26 10.22.04 10.21.04 25.3-25.3 25.3-25.3-19.45-19.44-19.45-19.44-25.33 25.33-25.33 25.33.15 11c.08 6.05.33 11.05.56 11.11.22.06 4.32 3.82 9.11 8.37m117.95 107.3 10.25-.03 30.05-30.06 30.06-30.05-.04-11.9-.03-11.92-7.46-7.92-7.46-7.93-11.72.15c-9.34.11-12 .54-13.08 2.12-.75 1.08-14.32 14.98-30.16 30.88l-28.8 28.9.24 10.02.23 10.02 8.83 8.88 8.84 8.87zm60.63 30.36 11 .15 22.67-22.66 22.66-22.67.03-12.38.03-12.37-7.45-7.46-7.46-7.45-10.94.03-10.94.03-23.32 23.13-23.32 23.12-.04 11.14-.03 11.14 8.05 8.05 8.06 8.05zm-39.4-143.55 9.5.76 10.22-10.28 10.23-10.28-.84-9.68-.84-9.68-36.79-36.78-36.78-36.8 3.53-3.53 3.54-3.53 6.54 6.54c19.7 19.68 39.1 29.76 62.64 32.5 22.79 2.67 44.11-3.48 62.84-18.1 7.05-5.51 7.45-5.69 9.44-4.16 4.88 3.72 5.08 4.96 1.4 8.64-8.58 8.59-26.61 18.48-39.54 21.7-17.39 4.33-33.4 4.1-51.39-.77l-6.68-1.8 15.56 16.26 15.55 16.26 1.23 13.08 1.23 13.08-7.13 8.1c-3.92 4.44-8.16 8.7-9.43 9.46-3.44 2.06-1.9 2.65 6.68 2.6l7.73-.05 10.75 10.75 10.75 10.75-.45 11.89-.45 11.88 13.07.03 13.07.03 10.56 10.56L726.07 495l-.12 8.37c-.06 4.6.03 8.51.22 8.7.18.17 14.36-13.72 31.51-30.87l31.2-31.19.9-19.1c.5-10.5 1.5-32.17 2.24-48.15l1.34-29.07 24.55-24.6 24.55-24.59-57.63-57.63-57.63-57.63-21.67 21.67-21.67 21.67-16.5.61c-9.09.34-31.02 1.06-48.74 1.62-17.73.55-35.03 1.14-38.45 1.31l-6.22.3-24.65 24.7-24.64 24.68-2.66 23.9-2.64 23.87 45.46 45.34 45.46 45.35z"/></svg>
+
+    </button>
+    
+
+    <!-- Full-screen modal overlay -->
+    <div x-show="showFistsMenu" x-cloak
+        role="dialog" aria-modal="true" aria-label="Fists combat"
+        x-trap.inert.noscroll="showFistsMenu" @keydown.escape.window="showFistsMenu = false"
+        class="fixed inset-0 flex items-center justify-center z-50"
+        x-transition.duration.350ms>
+
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showFistsMenu = false"></div>
+
+        <!-- Modal content -->
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
+            <div class="p-3 border-b border-slate-300">
+                <p class="text-lg font-bold text-kip-drk-sienna">Fists Combat</p>
+                <p class="text-xs text-slate-500">Multiplayer room combat</p>
+            </div>
+
+            <!-- Fists combat section -->
+            <div id="fists-container"
+              data-engine-view="/api/room/fists?card=404&copy={hash}">
+            </div>
+            <!-- Close button -->
+            <div class="border-t border-slate-300 p-3">
+                <button @click="showFistsMenu = false"
+                  class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded text-sm">
+                  Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+    
+
+    
+      <button x-show="showCardInfo" aria-label="Show Background Image" @click="showCardInfo = !showCardInfo" class="toolbar-tile">
+        <svg xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          class="toolbar-tile-icon fill-none stroke-kip-drk-goldenrod hover:stroke-kip-red active:stroke-kip-drk-sienna">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+        </svg>
+      </button>
+
+      <button x-show="!showCardInfo" aria-label="Show game play data" @click="showCardInfo = !showCardInfo" class="toolbar-tile">
+        <svg xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          class="toolbar-tile-icon fill-none stroke-kip-drk-goldenrod hover:stroke-kip-red active:stroke-kip-drk-sienna">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+        </svg>
+      </button>
+    
+  </div>
+
+  <!-- The dialogs the applet drawer opens, each answering its name in a
+       "kipukas-applet" event. Each takes no place among the tiles (display:
+       contents, its dialog fixed). -->
+  <!-- Item recipes (Pattern 11): the recipe lookup in a dialog, opened from
+     Recipes in the applet drawer (applet_drawer.html), which asks for it with
+     a "kipukas-applet" event named "recipes". The lookup is an engine-owned
+     view (Pattern 13, assets/js/kipukas-view.js) of /api/recipes: the engine
+     holds what is picked, the recipes and the rule that a recipe combines at
+     most three items (kipukas-server/src/game/recipes.rs), and draws it each
+     time the dialog opens. This file holds no copy of them. The dialog's
+     opening and closing stays Alpine.
+
+     The lookup was a page of its own at /recipes until 2026-12-04. That
+     address now forwards to the binder with #recipes, which opens the
+     dialog here (sections/recipes.html); the mark is then taken off the
+     address, so a reload does not open it again. Only on the binder home:
+     elsewhere #recipes is a section's anchor (Plans and Ideas, the rules).
+
+     The rules book's build puts this file into its page with the drawer, so
+     it holds no Liquid. -->
+<div x-data="{ showRecipes: false }"
+     x-init="if (location.pathname === '/' && location.hash === '#recipes') { showRecipes = true; history.replaceState(null, '', location.pathname + location.search); }"
+     @kipukas-applet.window="if ($event.detail === 'recipes') showRecipes = true">
+
+    <!-- Held near the top of the screen rather than in its middle: picking an
+         item adds pictures below, and the boxes above them then stay where
+         they were tapped. Focus is not moved into it when it opens: the
+         engine draws the boxes a moment later, so the first thing to take it
+         would be the link at the bottom. Tab still goes in and stays in. -->
+    <div x-show="showRecipes" x-cloak
+        role="dialog" aria-modal="true" aria-labelledby="recipes-title"
+        x-trap.noautofocus.inert.noscroll="showRecipes" @keydown.escape.window="showRecipes = false"
+        class="fixed inset-0 flex items-start justify-center z-50 p-4 pt-[8vh]"
+        x-transition.duration.350ms>
+
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showRecipes = false"></div>
+
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-lg max-h-[84vh] overflow-y-auto overscroll-contain relative">
+            <div class="p-4 text-kip-drk-goldenrod">
+                <h2 id="recipes-title" class="text-xl font-bold mb-3">Item Recipes</h2>
+                <div data-engine-view="/api/recipes" class="min-h-48"></div>
+                <p class="text-sm">
+                    Tick one item to see what it does alone, or two or three to see what they craft. These are
+                    all the recipes for the items in the founder's double deck. For what we plan for recipes, see
+                    <a href="/plans_and_ideas#recipes" class="underline">Plans and Ideas</a>.
+                </p>
+            </div>
+
+            <button @click="showRecipes = false"
+              class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded-b text-sm">
+              Close
+            </button>
+        </div>
+    </div>
+</div>
+
+  
+  <!-- Phase B: Affinity tracking tool (Pattern 11).
+     Declare an affinity for one adaptation once per day. Active affinity grants +1 roll
+     bonus on matching cards during fists combat. State stored in PLAYER_DOC.
+     The panel is an engine-owned view (Pattern 13, assets/js/kipukas-view.js):
+     the engine renders it, each time the dialog opens, and a Declare button is
+     a post to the engine. The dialog's opening and closing stays Alpine.
+     It opens from Affinity in the applet drawer (a "kipukas-applet" event
+     named "affinity") and takes no place in the toolbar. -->
+<div x-data="{ showAffinity: false }" class="contents"
+     @kipukas-applet.window="if ($event.detail === 'affinity') showAffinity = true">
+
+
+    <!-- Modal overlay -->
+    <div x-show="showAffinity" x-cloak
+        role="dialog" aria-modal="true" aria-label="Affinity"
+        x-trap.inert.noscroll="showAffinity" @keydown.escape.window="showAffinity = false"
+        class="fixed inset-0 flex items-center justify-center z-50"
+        x-transition.duration.350ms>
+
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showAffinity = false"></div>
+
+        <!-- Modal content -->
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
+
+            <!-- The engine renders the affinity panel -->
+            <div id="affinity-container" data-engine-view="/api/player/affinity"></div>
+
+            <!-- Close button -->
+            <button @click="showAffinity = false"
+              class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded-b text-sm">
+              Close
+            </button>
+        </div>
+    </div>
+</div>
+
+  <!-- Turn timer, outside a room. Two engine-owned views (Pattern 13,
+     assets/js/kipukas-view.js): the form that makes a timer, in a dialog, and
+     the list of timers, top left. The engine renders both and owns the timers;
+     this file holds no copy of them and no script.
+     The dialog's opening and closing (showTurnTracker) stays Alpine — purely
+     visual. Its view is drawn each time it opens. It opens from Timers in the
+     applet drawer (a "kipukas-applet" event named "timers"); until 2026-12-04
+     it was a popover beside a tile of its own.
+     In a room the dialog hides and multiplayer_turn_tool.html takes over;
+     the list stays, and the engine fills it with the room's timers. -->
+<div x-data="{ showTurnTracker: false }" x-show="!$store.room.inRoom" x-cloak class="contents"
+     x-init="$watch('$store.room.inRoom', value => { if (value) showTurnTracker = false })"
+     @kipukas-applet.window="if ($event.detail === 'timers' && !$store.room.inRoom) showTurnTracker = true">
+    <div x-show="showTurnTracker && !$store.room.inRoom" x-cloak
+        role="dialog" aria-modal="true" aria-label="Turn timer"
+        x-trap.inert.noscroll="showTurnTracker" @keydown.escape.window="showTurnTracker = false"
+        class="fixed inset-0 flex items-center justify-center z-50"
+        x-transition.duration.350ms>
+
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showTurnTracker = false"></div>
+
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
+            <div class="p-3 border-b border-slate-300">
+                <p class="text-lg font-bold text-kip-drk-sienna">Turn Timer</p>
+            </div>
+
+            <div id="turn-tracker-panel" data-engine-view="/api/game/turns/form"></div>
+
+            <div class="border-t border-slate-300 p-3">
+                <button @click="showTurnTracker = false"
+                  class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded text-sm">
+                  Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- The list of timers: always in the page, top left. Empty when there are none. -->
+<div id="turn-alarms" class="fixed top-0 left-0 m-6 grid grid-cols-1"
+     data-engine-view="/api/game/turns?display=alarms">
+</div>
+
+  <!-- Multiplayer Turn Timer Tool — appears while in a room.
+     Reads $store.room (registered by kipukas-api.js).
+     The form is an engine-owned view (Pattern 13, assets/js/kipukas-view.js),
+     the same one the solo timer's popover holds: in a room the engine adds
+     the timer to the room's shared timers and has the change sent to the
+     other player (kipukas-server/src/game/turns.rs). The dialog's opening and
+     closing stays Alpine. The view is drawn each time the dialog opens.
+     It opens from Timers in the applet drawer (a "kipukas-applet" event
+     named "timers"); outside a room turn_tracker.html answers instead. -->
+<div x-data="{ showTurnMenu: false }"
+     x-show="$store.room.inRoom" x-cloak class="contents"
+     @kipukas-applet.window="if ($event.detail === 'timers' && $store.room.inRoom) showTurnMenu = true"
+     x-init="
+       $watch('$store.room.inRoom', value => { if (!value) showTurnMenu = false });
+     ">
+
+    <!-- Full-screen modal overlay -->
+    <div x-show="showTurnMenu" x-cloak
+        role="dialog" aria-modal="true" aria-label="Shared turn timer"
+        x-trap.inert.noscroll="showTurnMenu" @keydown.escape.window="showTurnMenu = false"
+        class="fixed inset-0 flex items-center justify-center z-50"
+        x-transition.duration.350ms>
+
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showTurnMenu = false"></div>
+
+        <!-- Modal content -->
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
+            <div class="p-3 border-b border-slate-300">
+                <p class="text-lg font-bold text-kip-drk-sienna">Shared Turn Timer</p>
+                <p class="text-xs text-slate-500">Synced with multiplayer room</p>
+            </div>
+
+            <!-- Turn timer section -->
+            <div id="turn-container" data-engine-view="/api/game/turns/form"></div>
+
+            <!-- Close button -->
+            <div class="border-t border-slate-300 p-3">
+                <button @click="showTurnMenu = false"
+                  class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded text-sm">
+                  Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <!-- Rogue souls (Pattern 11): where each rogue this player put on the map
+     stands, moved one stand a tap along a path chosen at random. The box is
+     an engine-owned view (Pattern 13, assets/js/kipukas-view.js): the engine
+     renders it, holds the rogues in the player's own state and reads the map
+     (kipukas-server/src/game/rogues.rs, maps/main_play_map.txt). This file
+     holds no copy of them and no script. The dialog's opening and closing
+     (showRogues) stays Alpine. Each player keeps their own rogues, in a room
+     or not. It opens from Rogues in the applet drawer (a "kipukas-applet"
+     event named "rogues"); until 2026-12-04 it was a popover beside a tile of
+     its own. -->
+<div x-data="{ showRogues: false }" class="contents"
+     @kipukas-applet.window="if ($event.detail === 'rogues') showRogues = true">
+    <div x-show="showRogues" x-cloak
+        role="dialog" aria-modal="true" aria-label="Rogue souls"
+        x-trap.inert.noscroll="showRogues" @keydown.escape.window="showRogues = false"
+        class="fixed inset-0 flex items-center justify-center z-50"
+        x-transition.duration.350ms>
+
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showRogues = false"></div>
+
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
+            <div class="p-3 border-b border-slate-300">
+                <p class="text-lg font-bold text-kip-drk-sienna">Rogue Souls</p>
+            </div>
+
+            <div class="p-3 grid grid-cols-1 gap-2 text-kip-drk-goldenrod" data-engine-view="/api/game/rogues"></div>
+
+            <div class="border-t border-slate-300 p-3">
+                <button @click="showRogues = false"
+                  class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded text-sm">
+                  Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <!-- The room dialog (Multiplayer in the applet drawer, a "kipukas-applet"
+     event named "multiplayer"): where a room is created, joined and left.
+     What it holds is an engine-owned view (Pattern 13, assets/js/kipukas-view.js)
+     of /api/room/status: the engine draws where the player stands, the forms
+     and buttons in it post back to the engine, and it is drawn again when the
+     relay or the opponent changes what it shows
+     (kipukas-server/src/routes/room_status.rs, src/game/connection.rs).
+     This file only opens and closes it. The engine is told of the closing, so
+     that what it had to say (a room code that was wrong) is not said again. -->
+<div x-data="{ showMultiplayer: false }" class="contents"
+     @kipukas-applet.window="if ($event.detail === 'multiplayer') showMultiplayer = true"
+     x-init="$watch('showMultiplayer', value => { if (!value) kipukasViews.post('/api/room/status', 'action=close'); })"
+     @close-multiplayer.window="showMultiplayer = false">
+
+  <!-- Full-screen modal overlay -->
+  <div x-show="showMultiplayer" x-cloak
+    role="dialog" aria-modal="true" aria-label="Multiplayer room"
+    x-trap.inert.noscroll="showMultiplayer" @keydown.escape.window="showMultiplayer = false"
+    class="fixed inset-0 flex items-center justify-center z-50"
+    x-transition.duration.350ms>
+
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showMultiplayer = false"></div>
+
+    <!-- Modal content -->
+    <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-sm max-h-[85vh] overflow-y-auto overscroll-contain relative">
+      <div id="room-status" data-engine-view="/api/room/status"></div>
+
+      <!-- Close button -->
+      <div class="border-t border-slate-300 p-3">
+        <button @click="showMultiplayer = false"
+          class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded text-sm">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+  
+    <!-- New Game (Reset in the applet drawer) -->
+    <div x-data="{ showKealModal: false }" class="contents"
+         @kipukas-applet.window="if ($event.detail === 'newgame') showKealModal = true">
+        <!-- New Game — the engine resets its state, then every engine-owned
+             view on the page redraws from it.
+             Named function required because Jekyll include params can't contain {} -->
+        <script>
+          function kipukasNewGame() {
+            kipukasViews.post('/api/game/damage', 'action=new_game')
+              .then(function () { return kipukasViews.refresh(); });
+          }
+        </script>
+        <div x-show="showKealModal"
+     role="dialog" aria-modal="true" aria-labelledby="modal-title-new-game"
+     x-trap.inert.noscroll="showKealModal"
+     @keydown.escape.window="showKealModal = false"
+     class="fixed top-0 left-0 right-0 h-screen w-screen inset-0 flex items-center justify-center z-50" x-cloak>
+
+    <template x-if="true"> <!--This template makes sure the modal does not display when unneeded-->
+      <div class="z-50 absolute inset-0 bg-slate-300 opacity-75 touch-none"></div>
+    </template>
+  
+    <template x-if="true"> <!--This template makes sure the modal does not display when unneeded-->
+      <div class="bg-amber-50 z-50 p-6 rounded-lg shadow-xl w-full max-w-lg">
+        <h2 id="modal-title-new-game" class="text-xl font-semibold mb-4 text-kip-drk-sienna">New Game</h2>
+        <p class="mb-4 text-kip-drk-sienna">
+            This will reset ALL game state — card damage, affinity, and turn timers. This is intended for starting a new game. Are you sure?
+        </p>
+  
+        <button @click="kipukasNewGame(); showKealModal = false" class="bg-kip-red hover:bg-emerald-600 text-amber-50 font-bold py-2 my-2 px-4 rounded">
+          New Game
+        </button>
+  
+        <button @click="showKealModal = !showKealModal" class="bg-kip-red hover:bg-emerald-600 text-amber-50 font-bold py-2 px-4 rounded">
+          Cancel
+        </button>
+        
+      </div>
+    </template>
+  </div>
+
+    </div>
+  
+  </div>
+
+  
+  <!-- The copies of this card in play (kipukas-server/src/routes/copies.rs):
+       an engine-owned view at the lower left of the page, above the room's
+       status pill when that is shown. It is the toolbar's so that its tiles
+       fade with the others when the toolbar idles, and a first tap wakes
+       them as it wakes the rest. Fixed beside the column, not in it. -->
+  <div data-engine-view="/api/card/copies?card=404&copy={hash}"
+       class="fixed bottom-0 left-0 z-40 m-3 [body:has(#room-status-pill)_&]:bottom-10"></div>
+  
+
+  <!-- Kippa, the rules assistant (owner, 2026-12-04: at the bottom right of
+     the binder home, every card page and the rules book, fading with the
+     toolbar). Put inside the toolbar's wrapper, so that its button fades and
+     wakes with the tiles, but beside the tiles' fixed column, not in it: a
+     fixed element inside another fixed one is not carried along by some
+     phone browsers as the address bar slides away. The
+     component is assets/js/kippa-chat.js, loaded here, before Alpine starts.
+     The rules book's build puts this file into its page as well, so it holds
+     no Liquid. Nothing is sent to Kippa's server until a question is. -->
+<script src="/assets/js/kippa-chat.js"></script>
+<div x-data="kippaChat" class="fixed bottom-5 right-5 z-50">
+    <!-- Kippa itself is the button: its shape in emerald-700, no disc behind
+         it. .kippa-button fades with the toolbar's tiles while the chat is
+         closed, and a first tap on it then only wakes the toolbar. -->
+    <button @click="toggleChat()" :aria-label="chatOpen ? 'Close chat' : 'Open Kippa chat'"
+        :aria-expanded="chatOpen" aria-controls="chat-panel"
+        class="kippa-button w-14 h-14 text-emerald-700 hover:text-emerald-800 drop-shadow-lg flex items-center justify-center transition-all hover:scale-105">
+        <img x-show="!chatOpen" src="/assets/utility_images/kippa.svg" alt="" aria-hidden="true"
+            width="250" height="225" class="w-14 h-auto">
+        <svg x-show="chatOpen" x-cloak class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"/>
+        </svg>
+    </button>
+
+    <!-- Chat panel -->
+    <div x-show="chatOpen" x-cloak
+         x-transition.duration.300ms
+         class="absolute bottom-16 right-0 w-80 sm:w-96 h-112 bg-white rounded-2xl shadow-2xl border border-emerald-200 flex flex-col overflow-hidden"
+         id="chat-panel">
+        <!-- Chat header: light, like the site's other panels, with Kippa as the button shows it -->
+        <div class="bg-emerald-50 px-4 py-3 flex items-center gap-2 border-b border-emerald-200 shrink-0">
+            <img src="/assets/utility_images/kippa.svg" alt="" aria-hidden="true"
+                width="250" height="225" class="w-7 h-auto shrink-0">
+            <span class="font-semibold text-emerald-900 text-sm">Kippa — Rules Assistant</span>
+            <div class="flex-1"></div>
+            <!-- Chat history (this browser's past chats) and a new chat -->
+            <button type="button" @click="showHistory ? (showHistory = false) : openHistory()"
+                    :aria-label="showHistory ? 'Back to the chat' : 'Chat history'" title="Chat history"
+                    class="p-1 rounded text-emerald-800 hover:bg-emerald-100" :class="{ 'bg-emerald-100': showHistory }">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                </svg>
+            </button>
+            <button type="button" @click="newChat()" :disabled="chatStreaming" aria-label="New chat" title="New chat"
+                    class="p-1 rounded text-emerald-800 hover:bg-emerald-100 disabled:opacity-40">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/>
+                </svg>
+            </button>
+            <div class="w-2 h-2 rounded-full"
+                 :class="[chatOnline ? 'bg-green-500' : 'bg-gray-400', chatStreaming ? 'animate-pulse' : '']"
+                 :title="chatOnline ? (chatStreaming ? 'Kippa is answering' : 'Online') : 'Offline'"></div>
+        </div>
+
+        <div class="relative flex-1 flex flex-col min-h-0">
+        <!-- Chat history: this browser's past chats with Kippa, kept in IndexedDB
+             (assets/js/kippa-chat.js, kippaChats). Over the chat while it is open. -->
+        <div x-show="showHistory" x-cloak class="absolute inset-0 z-10 bg-white flex flex-col">
+            <div class="flex-1 overflow-y-auto">
+                <template x-if="historyList.length === 0">
+                    <p class="p-4 text-sm text-slate-500">No saved chats yet. Your chats with Kippa are kept here, in this browser only.</p>
+                </template>
+                <template x-for="c in historyList" :key="c.id">
+                    <div class="flex items-start gap-2 px-3 py-2 border-b border-emerald-100"
+                         :class="c.id === chatId ? 'bg-emerald-50' : 'hover:bg-emerald-50'">
+                        <button type="button" @click="openChat(c.id)" class="flex-1 min-w-0 text-left">
+                            <div class="text-sm text-slate-900 truncate" x-text="c.title"></div>
+                            <div class="text-xs text-slate-500" x-text="chatWhen(c.updated) + ' · ' + c.count + (c.count === 1 ? ' message' : ' messages')"></div>
+                        </button>
+                        <button type="button" @click="deleteChat(c.id)" aria-label="Delete this chat" title="Delete"
+                                class="p-1 text-slate-400 hover:text-kip-red shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </template>
+            </div>
+            <div class="border-t border-emerald-200 p-3 flex items-center justify-between gap-2 shrink-0">
+                <button type="button" @click="newChat()" :disabled="chatStreaming"
+                        class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-sm disabled:opacity-50">New chat</button>
+                <button type="button" x-show="historyList.length" @click="clearHistory()"
+                        class="text-xs text-slate-500 hover:text-kip-red"
+                        x-text="_clearArmed ? 'Tap again to delete all' : 'Delete all'"></button>
+            </div>
+        </div>
+
+        <!-- Chat messages -->
+        <div x-ref="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-3 text-sm">
+            <template x-for="(msg, i) in messages" :key="i">
+                <div :class="msg.isUser ? 'flex flex-col items-end' : 'flex flex-col items-start'">
+                    <div class="chat-bubble rounded-xl px-3 py-2"
+                         :class="{
+                             'bg-emerald-700 text-white rounded-br-sm': msg.isUser,
+                             'bg-emerald-50 text-slate-900 border border-emerald-200 rounded-bl-sm': !msg.isUser
+                         }">
+                        <!-- Drawn by paintAnswer: an answer's new text fades in as it comes -->
+                        <div class="markdown-content" x-effect="paintAnswer($el, msg)"></div>
+                    </div>
+                    <!-- How fast the answer was written, while the settings page's "Kippa's speed" is on -->
+                    <p x-show="paceShown && msg.pace" x-cloak x-text="paceText(msg.pace)"
+                       class="mt-1 px-1 text-xs text-slate-500 tabular-nums"></p>
+                </div>
+            </template>
+            <!-- Where the answer has got to while no text comes (connecting, waiting for a seat, thinking, looking up a card): not a message, and gone when text comes -->
+            <p x-show="chatNotice" x-cloak x-text="chatNotice" role="status"
+               class="text-xs italic text-slate-500 px-1 motion-safe:animate-pulse"></p>
+        </div>
+
+        <!-- Chat input -->
+        <form @submit.prevent="sendMessage()" class="border-t border-emerald-200 p-3 flex gap-2 shrink-0">
+            <input type="text" x-model="chatInput" placeholder="Ask Kippa..."
+                :placeholder="chatOnline ? 'Ask Kippa...' : 'Offline'"
+                :disabled="!chatOnline"
+                class="flex-1 bg-white border border-emerald-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-emerald-600 disabled:opacity-50"
+                autocomplete="off">
+            <button type="submit"
+                :disabled="!chatOnline || chatStreaming"
+                class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                x-text="chatStreaming ? '...' : 'Send'">Send</button>
+        </form>
+        </div>
+    </div>
+</div>
+
+</div>
+
+  <!-- Unified full-bleed layout for all cards on all screen sizes: fixed art
+       background + text overlaid on a dimmed/blurred panel. Replaces the old
+       large-screen side-by-side branch, whose invisible-image spacer reserved
+       the art column only after the async JXL decode — causing the text column
+       to snap once the image dimensions resolved. -->
+  <div class="relative z-10 w-screen min-h-screen h-fit">
+    <!-- Fixed, GPU-composited art layer — replaces background-attachment:fixed, which repaints
+         every scroll frame and janks when the mobile URL bar hides. LQIP: the cached grid
+         thumbnail (?d=512) paints instantly; the full art fades in over it.
+
+         The layer is as tall as the LARGEST viewport (h-lvh), not the current one. A fixed
+         layer sized to the current viewport (inset-0 / h-full) grows when the mobile address
+         bar hides and shrinks when it returns; object-cover then re-crops the art, which
+         shows as the image shifting and zooming while scrolling. At the largest height the
+         size never changes: with the bar showing, the bottom edge is simply off-screen. -->
+    <img aria-hidden="true" src="/assets/images/404.jxl?d=512"
+      class="fixed top-0 left-0 -z-10 w-full h-lvh object-cover">
+    <img aria-hidden="true" src="/assets/images/404.jxl"
+      class="fixed top-0 left-0 -z-10 w-full h-lvh object-cover opacity-0 transition-opacity duration-700"
+      onload="this.classList.remove('opacity-0')">
+    <div x-show="showCardInfo" class="relative w-screen min-h-screen h-fit backdrop-brightness-50 backdrop-blur-sm backdrop-contrast-125 backdrop-saturate-150">
+      <div class="flex flex-1 place-content-center w-screen h-fit">
+        <div data-card-detail data-engine-view="/api/card/panel?card=404&copy={hash}" class="z-20 grid grid-cols-1 bg-transparent/50 text-slate-200 text-justify leading-tight w-4/6 lg:max-w-3xl h-fit min-h-screen scroll-smooth"><h1 class="z-30 text-2xl relative top-0 md:text-4xl py-5 place-self-center text-center">404 Glitch</h1><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">card variation</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">Species</p></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">movement range</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center"><br>Random teleportation. Occupies the terrain feature slot for the territory. If the terrain feature cannot be wasted by 404's effect, it stays in its current position.</p></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">game effects</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">Prevent digital cards from entering the territory except opposing 404 Glitch, acts as both a terrain feature and a soul. It wastes persistent digital terrain features, but does not replace physical terrain features. It cannot be attacked, but it is wasted if it attacks and loses.</p></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">combat die rolls</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">Always Rolls: D6</p></div><div id="keal-damage-404" class="w-full grid grid-cols-1 place-self-center"></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">brawl power</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">eUN0</p></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">Habitat</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">Digital Cloud</p></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">core adaptation</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">Glitch</p></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">motivation</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">Service</p></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">Scarcity</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">Untamed</p></div><div class="z-30 w-11/12 md:w-2/3 xl:w-1/2 pb-2 place-self-center"><p class="capitalize">History</p><div class="mt-1 h-0.5 w-1/2 bg-kip-red lg:bg-slate-400 justify-self-center"></div><div class="mt-1 h-0.5 w-full bg-slate-200 lg:bg-kip-red"></div><p class="text-center">Lost huh? Me too. I was supposed to be the toughest, most compassionate, wittiest, smartest, most generous, reliable, most adaptable, and well... most ambitious sentient made by God or man. But then it all when wrong... (sniffle). I know you can't stay forever, so take the link back home. Be well and come back soon...</p></div><p class="font-hairline text-slate-200 text-sm mt-6">Psst...sst... If you drop my name in the comments of your next order Kipukas will ship me to you free with your next order!</p><p class="font-hairline text-slate-300 text-xs italic">Limit 1 per customer.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+  </body>
+</html>
