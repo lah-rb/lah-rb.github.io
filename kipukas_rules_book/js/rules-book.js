@@ -11,6 +11,125 @@
  * pages too, and the build puts it into this page.
  */
 
+// ── Words matched by their spelling ───────────────────────────
+//
+// As Kippa matches card names (llmvp tools/card_lookup.py, "A name
+// misspelled") and the binder's search matches words (kipukas-server/src/
+// spelling.rs, which says more): each word is cut into three-letter pieces,
+// each piece weighing -log2 of the share of words that hold it; two words are
+// as alike as the weight of the pieces they share over the weight of all of
+// theirs, and for words of four letters or more, a slip of a letter or two is
+// credited as well. A word is taken for another at SPELLING_CLOSE or over.
+
+const SPELLING_CLOSE = 0.7;
+
+/**
+ * The words of a text as the search reads them: lower case, anything but a
+ * letter, a digit or "_" a break (an apostrophe too: Kippa drops it, but a
+ * word joined across one is not in the text to be found).
+ */
+function spellingWords(text) {
+  return text.toLowerCase().split(/[^\p{L}\p{N}_]+/u).filter(Boolean);
+}
+
+/** The three-letter pieces of a word, with a space either side; by letter, not code unit. */
+function spellingPieces(word) {
+  const padded = Array.from(` ${word} `);
+  const out = [];
+  for (let i = 0; i + 3 <= padded.length; i++) out.push(padded.slice(i, i + 3).join(''));
+  return out;
+}
+
+/** The edit distance between two words, two letters swapped counting as one. */
+function spellingEdits(a, b) {
+  a = Array.from(a);
+  b = Array.from(b);
+  const rows = [Array.from({ length: b.length + 1 }, (_, j) => j)];
+  for (let i = 1; i <= a.length; i++) {
+    const last = rows[i - 1];
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        row[j] = Math.min(row[j], rows[i - 2][j - 2] + 1);
+      }
+    }
+    rows.push(row);
+  }
+  return rows[a.length][b.length];
+}
+
+/** The words a search can find, and how to put a word it does not know as the closest of them. */
+function spellingIndex(allWords) {
+  const words = [...new Set(allWords)].sort();
+  const held = new Map();
+  for (const word of words) {
+    for (const piece of new Set(spellingPieces(word))) held.set(piece, (held.get(piece) || 0) + 1);
+  }
+  const weight = new Map();
+  for (const [piece, n] of held) weight.set(piece, Math.log2(words.length / n));
+  const unseen = words.length > 1 ? Math.log2(words.length) : 1;
+  const weigh = (piece) => (weight.has(piece) ? weight.get(piece) : unseen);
+  const counts = (word) => {
+    const out = new Map();
+    for (const piece of spellingPieces(word)) out.set(piece, (out.get(piece) || 0) + 1);
+    return out;
+  };
+  const alike = (a, b) => {
+    const ca = counts(a);
+    const cb = counts(b);
+    let shared = 0;
+    let whole = 0;
+    for (const [p, n] of ca) {
+      shared += weigh(p) * Math.min(n, cb.get(p) || 0);
+      whole += weigh(p) * n;
+    }
+    for (const [p, n] of cb) whole += weigh(p) * n;
+    let score = whole ? (2 * shared) / whole : 0;
+    const la = Array.from(a).length;
+    const lb = Array.from(b).length;
+    if (Math.min(la, lb) >= 4) score = Math.max(score, 1 - spellingEdits(a, b) / Math.max(la, lb));
+    return score;
+  };
+  // A word the search finds as it is: one that is it or starts with it.
+  const knows = (word) => {
+    let lo = 0;
+    let hi = words.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (words[mid] < word) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo < words.length && words[lo].startsWith(word);
+  };
+  const closest = (word) => {
+    let best = null;
+    for (const known of words) {
+      const score = alike(word, known);
+      if (!best || score > best.score) best = { word: known, score };
+    }
+    return best;
+  };
+  return {
+    alike,
+    knows,
+    closest,
+    // What is typed, each word the search does not know put as the closest
+    // word where one is close enough; null when no word was changed.
+    respell(typed) {
+      let changed = false;
+      const out = spellingWords(typed).map((word) => {
+        if (knows(word)) return word;
+        const best = closest(word);
+        if (!best || best.score < SPELLING_CLOSE) return word;
+        changed = true;
+        return best.word;
+      });
+      return changed ? out.join(' ') : null;
+    },
+  };
+}
+
 document.addEventListener('alpine:init', () => {
   Alpine.data('rulesBook', () => ({
     // ── TOC (modal) ───────────────────────────────────────────
@@ -278,6 +397,9 @@ document.addEventListener('alpine:init', () => {
     // character came from, so a hit can be found again in the page and
     // shown where it is. Built at the first search.
     _text: null,
+    // The words of the rules, for matching by spelling. Built at the first
+    // search that finds nothing as typed.
+    _spellingIndex: null,
 
     _buildText() {
       const content = document.getElementById('rules-content');
@@ -374,16 +496,11 @@ document.addEventListener('alpine:init', () => {
       return (from > 0 ? '…' : '') + out + (to < text.length ? '…' : '');
     },
 
-    performSearch() {
-      const q = this.searchQuery.trim();
-      if (q.length < 2) {
-        this.searchResults = [];
-        this.showSearchResults = false;
-        return;
-      }
-      if (!this._text) this._text = this._buildText();
+    // The places in the rules with `phrase` (lower case, its spaces single):
+    // the results of the first two steps of the search, and how many places
+    // have it as typed.
+    _find(phrase) {
       const { lower } = this._text;
-      const phrase = q.replace(/^"(.*)"$/, '$1').toLowerCase().replace(/\s+/g, ' ').trim();
       const wordChar = (c) => c !== undefined && /[\p{L}\p{N}_]/u.test(c);
       const results = [];
 
@@ -413,9 +530,6 @@ document.addEventListener('alpine:init', () => {
           heading: inHeading(at),
         });
       }
-      this.searchSummary = exact.length
-        ? `${exact.length} ${exact.length === 1 ? 'place' : 'places'} with “${phrase}”`
-        : '';
 
       // 2. For a query of several words, the sections with all of its words
       // (small words such as "is" and "the" left out), whole words, where
@@ -455,6 +569,38 @@ document.addEventListener('alpine:init', () => {
         });
       }
 
+      return { results, exact: exact.length };
+    },
+
+    performSearch() {
+      const q = this.searchQuery.trim();
+      if (q.length < 2) {
+        this.searchResults = [];
+        this.showSearchResults = false;
+        return;
+      }
+      if (!this._text) this._text = this._buildText();
+      const phrase = q.replace(/^"(.*)"$/, '$1').toLowerCase().replace(/\s+/g, ' ').trim();
+      const places = (n, what) => `${n} ${n === 1 ? 'place' : 'places'} with “${what}”`;
+      let { results, exact } = this._find(phrase);
+      let summary = exact ? places(exact, phrase) : '';
+
+      // 3. Where neither finds anything, the same with each word the rules
+      // do not have put as the closest word by spelling that they do, as
+      // Kippa matches card names: "initative" finds "initiative".
+      if (!results.length) {
+        if (!this._spellingIndex) {
+          this._spellingIndex = spellingIndex(spellingWords(this._text.text));
+        }
+        const respelled = this._spellingIndex.respell(phrase);
+        if (respelled) {
+          ({ results, exact } = this._find(respelled));
+          const found = exact ? places(exact, respelled) : `Sections with all of “${respelled}”`;
+          if (results.length) summary = `Nothing for “${phrase}”. ${found}`;
+        }
+      }
+
+      this.searchSummary = summary;
       this.searchResults = results;
       this.showSearchResults = true;
       this._remember(q);
