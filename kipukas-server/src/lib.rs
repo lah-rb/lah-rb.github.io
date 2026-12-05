@@ -21,6 +21,7 @@ pub mod page;
 pub mod routes;
 pub mod scan;
 pub mod settings;
+pub mod spelling;
 pub mod store;
 pub mod typing;
 pub mod wire;

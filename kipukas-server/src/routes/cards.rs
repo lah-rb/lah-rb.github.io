@@ -43,6 +43,7 @@ use std::cell::RefCell;
 use crate::catalog::{Card, CARDS};
 use crate::game::matchup::{ARCHETYPES, MOTIVATIONS};
 use crate::routes::util::{get_param, parse_form_body, parse_query, BOX_CLASS};
+use crate::spelling;
 
 /// How many rows of tiles are added at a time.
 pub const ROWS: usize = 3;
@@ -239,6 +240,9 @@ fn has_whole_word(text: &str, word: &str) -> bool {
 /// 2. For several words, then the cards with all of them as whole words, in
 ///    any order and any part of the card, small words such as "the" left
 ///    out.
+/// 3. Where neither finds a card, the same with each word no card has put as
+///    the closest word by spelling that one does, as Kippa matches card names
+///    (`crate::spelling`): "xboi" finds Sboi, "fire dargon" the fire dragons.
 ///
 /// Capitals, the space around what is typed and quotes around it do not
 /// matter. Nothing typed is no card.
@@ -249,6 +253,30 @@ fn searched(search: &str) -> Vec<&'static Card> {
     if phrase.is_empty() {
         return Vec::new();
     }
+    let found = found_for(&phrase);
+    if !found.is_empty() {
+        return found;
+    }
+    match SPELLING.with(|index| index.respell(&phrase)) {
+        Some(respelled) => found_for(&respelled),
+        None => found,
+    }
+}
+
+thread_local! {
+    /// Every word of the cards a search reads, for matching by spelling.
+    static SPELLING: spelling::Index = spelling::Index::new(
+        CARDS
+            .iter()
+            .filter(|card| !card.hidden)
+            .flat_map(search_fields)
+            .flat_map(|field| spelling::words(&field)),
+    );
+}
+
+/// The cards with `phrase` (lower case, its spaces single), as typed or all
+/// its words: the first two steps of [`searched`].
+fn found_for(phrase: &str) -> Vec<&'static Card> {
     let cards: Vec<(&'static Card, [String; 3])> =
         CARDS.iter().filter(|card| !card.hidden).map(|card| (card, search_fields(card))).collect();
 
@@ -256,8 +284,8 @@ fn searched(search: &str) -> Vec<&'static Card> {
     let hits: Vec<(Option<u8>, Option<u8>)> = cards
         .iter()
         .map(|(_, fields)| {
-            let in_title = best_hit(&fields[0], &phrase);
-            let anywhere = fields.iter().filter_map(|f| best_hit(f, &phrase)).min();
+            let in_title = best_hit(&fields[0], phrase);
+            let anywhere = fields.iter().filter_map(|f| best_hit(f, phrase)).min();
             (in_title, anywhere)
         })
         .collect();
@@ -958,10 +986,31 @@ mod tests {
         assert_eq!(search_for("tech city"), ["sboi_threat_plus_plus"]);
         // Quotes around it change nothing.
         assert_eq!(search_for("\"otter\""), ["frost_tipped_arctic_otter"]);
-        // What no card has finds nothing.
-        assert!(search_for("xboi").is_empty());
+        // What no card has, nor anything spelled like it, finds nothing.
+        assert!(search_for("unicorn").is_empty());
         assert!(search_for("fire unicorn").is_empty());
         assert!(search_for("\"\"").is_empty());
+    }
+
+    #[test]
+    fn where_nothing_is_found_as_typed_a_word_is_taken_as_the_closest_by_spelling() {
+        assert_eq!(search_for("xboi"), ["sboi_threat_plus_plus"]);
+        assert_eq!(search_for("Milela"), ["mihela_cleanser_of_fields"]);
+        assert_eq!(search_for("pirostegia"), ["pyrostegia_dragon"]);
+        // As the word it is taken for would: every dragon, the title first.
+        assert_eq!(search_for("dargon"), search_for("dragon"));
+        assert_eq!(search_for("dargon").len(), 6);
+        // Only the words no card has: "brox" stays, "defient" is "defiant";
+        // "tiped" is "tipped", not Brox's "ripped".
+        assert_eq!(search_for("brox defient"), ["brox_the_defiant"]);
+        assert_eq!(search_for("frost tiped otter"), ["frost_tipped_arctic_otter"]);
+        assert_eq!(search_for("fire dargon"), ["pyrostegia_dragon", "sboi_threat_plus_plus"]);
+        // Not where something is found as typed: "drag" is a word being typed.
+        assert_eq!(search_for("drag"), search_for("dragon"));
+        // Nor for what nothing is spelled like.
+        for nothing in ["pizza", "qwerty", "banana", "zzz"] {
+            assert!(search_for(nothing).is_empty(), "{}", nothing);
+        }
     }
 
     #[test]
