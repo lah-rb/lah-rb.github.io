@@ -14,6 +14,7 @@ import { run as handover } from './handover.ts';
 import { run as kippa } from './kippa.ts';
 import { run as drawer } from './drawer.ts';
 import { run as rogues } from './rogues.ts';
+import { run as search } from './search.ts';
 import { run as seat } from './seat.ts';
 import { BROWSER, Checks, serveBuiltSite } from './site.ts';
 import { run as switchCamera } from './switch.ts';
@@ -38,6 +39,7 @@ const all = [
   ['rogues', rogues],
   ['drawer', drawer],
   ['kippa', kippa],
+  ['search', search],
 ] as const;
 for (const [name, run] of all) {
   try {
