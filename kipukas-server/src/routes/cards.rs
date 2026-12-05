@@ -26,7 +26,9 @@
 //!
 //! A search shows the cards that match what is typed, whatever the menu
 //! says, and nothing while nothing is typed. Closing the search bar gives
-//! back what the menu says.
+//! back what the menu says. It finds as the rules book's search does
+//! (`kipukas_rules_book/js/rules-book.js`, `performSearch`): see
+//! [`searched`].
 //!
 //! A tile belongs to the page once drawn (`data-engine-keep`, and an id): its
 //! art has loaded and faded in, and later drawings leave it alone. So adding
@@ -129,18 +131,18 @@ pub fn reset() {
     BINDER.with(|binder| *binder.borrow_mut() = Binder::default());
 }
 
-/// The cards the binder is showing, in catalog order. Hidden cards (the 404
-/// Glitch's two pages) are never among them.
+/// The cards the binder is showing: in catalog order, or a search's best
+/// first. Hidden cards (the 404 Glitch's two pages) are never among them.
 fn selected(binder: &Binder) -> Vec<&'static Card> {
+    // A search decides by what is typed, and nothing typed is no card.
+    if binder.searching {
+        return searched(&binder.search);
+    }
     CARDS
         .iter()
         .filter(|card| {
             if card.hidden {
                 return false;
-            }
-            // A search decides by what is typed, and nothing typed is no card.
-            if binder.searching {
-                return !binder.search.is_empty() && card_matches_search(card, &binder.search);
             }
             if binder.all {
                 return true;
@@ -180,15 +182,113 @@ fn card_matches_filters(card: &Card, filters: &[&str]) -> bool {
     false
 }
 
-/// Check if a card matches a search query (case-insensitive substring match on tags + slug + title).
-fn card_matches_search(card: &Card, search: &str) -> bool {
-    if search.is_empty() {
-        return true;
+/// Small words a search of several words leaves out: the rules book's list.
+const SMALL_WORDS: [&str; 48] = [
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "has",
+    "have", "i", "if", "in", "into", "is", "it", "its", "my", "no", "not", "of", "on", "or", "so",
+    "that", "the", "their", "them", "then", "there", "they", "this", "to", "was", "what", "when",
+    "where", "which", "who", "will", "with", "you", "your",
+];
+
+/// A letter or digit of a word, as the rules book's search counts them.
+fn word_char(c: Option<char>) -> bool {
+    c.is_some_and(|c| c.is_alphanumeric() || c == '_')
+}
+
+/// What a search reads of a card, lower case, each part apart so that no
+/// hit runs from one into the next: the title, the tags, and the address
+/// with its underscores as spaces (`sboi threat plus plus`).
+fn search_fields(card: &Card) -> [String; 3] {
+    [card.title.to_lowercase(), card.tags.to_lowercase(), card.slug.replace('_', " ").to_lowercase()]
+}
+
+/// How well `phrase` stands in `text`, at best: 0 as whole words, 1 as the
+/// start of a word (a word still being typed), 2 anywhere; None if not at all.
+fn best_hit(text: &str, phrase: &str) -> Option<u8> {
+    let starts = !word_char(phrase.chars().next());
+    let ends = !word_char(phrase.chars().next_back());
+    let mut best = None;
+    let mut from = 0;
+    while let Some(found) = text[from..].find(phrase) {
+        let at = from + found;
+        let end = at + phrase.len();
+        let starts_word = starts || !word_char(text[..at].chars().next_back());
+        let ends_word = ends || !word_char(text[end..].chars().next());
+        let tier = if starts_word && ends_word { 0 } else if starts_word { 1 } else { 2 };
+        best = Some(best.map_or(tier, |b: u8| b.min(tier)));
+        if tier == 0 {
+            break;
+        }
+        from = at + text[at..].chars().next().map_or(1, char::len_utf8);
     }
-    let search_lower = search.to_ascii_lowercase();
-    // Match against tags + slug + title (same fields the Alpine regex searched)
-    let haystack = format!("{}{}{}", card.tags, card.slug, card.title).to_ascii_lowercase();
-    haystack.contains(&search_lower)
+    best
+}
+
+/// Whether `word` stands in `text` as a whole word.
+fn has_whole_word(text: &str, word: &str) -> bool {
+    best_hit(text, word) == Some(0)
+}
+
+/// The cards a search finds, best first, as the rules book's search finds
+/// places in the rules:
+///
+/// 1. The cards with what is typed, as typed: as whole words if any card
+///    has it so ("is" is not "this"), else as the start of a word, else
+///    anywhere. Those with it in their title first, as the rules book puts a
+///    hit in a heading first; each group in catalog order.
+/// 2. For several words, then the cards with all of them as whole words, in
+///    any order and any part of the card, small words such as "the" left
+///    out.
+///
+/// Capitals, the space around what is typed and quotes around it do not
+/// matter. Nothing typed is no card.
+fn searched(search: &str) -> Vec<&'static Card> {
+    let search = search.trim();
+    let unquoted = search.strip_prefix('"').and_then(|s| s.strip_suffix('"')).unwrap_or(search);
+    let phrase = unquoted.to_lowercase().split_whitespace().collect::<Vec<_>>().join(" ");
+    if phrase.is_empty() {
+        return Vec::new();
+    }
+    let cards: Vec<(&'static Card, [String; 3])> =
+        CARDS.iter().filter(|card| !card.hidden).map(|card| (card, search_fields(card))).collect();
+
+    // 1. As typed: each card's best hit, and the best any card has.
+    let hits: Vec<(Option<u8>, Option<u8>)> = cards
+        .iter()
+        .map(|(_, fields)| {
+            let in_title = best_hit(&fields[0], &phrase);
+            let anywhere = fields.iter().filter_map(|f| best_hit(f, &phrase)).min();
+            (in_title, anywhere)
+        })
+        .collect();
+    let tier = hits.iter().filter_map(|(_, anywhere)| *anywhere).min();
+    let mut found: Vec<&'static Card> = Vec::new();
+    if let Some(tier) = tier {
+        let at_tier = |hit: Option<u8>| hit.is_some_and(|h| h <= tier);
+        for title_first in [true, false] {
+            for ((card, _), (in_title, anywhere)) in cards.iter().zip(&hits) {
+                if at_tier(*anywhere) && at_tier(*in_title) == title_first {
+                    found.push(card);
+                }
+            }
+        }
+    }
+
+    // 2. All the words, in any order, where they do not stand together as typed.
+    let words: Vec<&str> = phrase
+        .split(' ')
+        .filter(|w| w.chars().count() > 1 && !SMALL_WORDS.contains(w))
+        .collect();
+    if words.len() > 1 || (words.len() == 1 && phrase.contains(' ')) {
+        for (card, fields) in &cards {
+            if !found.iter().any(|f| f.slug == card.slug)
+                && words.iter().all(|w| fields.iter().any(|f| has_whole_word(f, w)))
+            {
+                found.push(card);
+            }
+        }
+    }
+    found
 }
 
 /// Longest-side pixel cap for grid thumbnails. The Service Worker fetches the
@@ -803,6 +903,65 @@ mod tests {
         handle_post("searching=open");
         assert_eq!(handle("?columns=2"), "");
         reset();
+    }
+
+    /// The cards shown for what is typed in an open search, in order.
+    fn search_for(typed: &str) -> Vec<String> {
+        reset();
+        handle_post("searching=open");
+        handle_post(&format!("search={}", typed.replace(' ', "%20").replace('"', "%22")));
+        let shown = tiles(&handle("?columns=500"));
+        reset();
+        shown
+    }
+
+    #[test]
+    fn a_search_finds_whole_words_before_parts_of_words_as_the_rules_search_does() {
+        // "ice" is a tag of three cards, and inside "Artificer": a whole word
+        // somewhere, so not the inside of one.
+        assert_eq!(search_for("ice"), ["arctechnic_wonderer", "freezing_of_the_heart", "frost_tipped_arctic_otter"]);
+        // "tech" is Sboi's tag; the Wonderer only has it inside "Arctechnic".
+        assert_eq!(search_for("tech"), ["sboi_threat_plus_plus"]);
+        // A word still being typed: the start of a word...
+        assert_eq!(search_for("arctech"), ["arctechnic_wonderer"]);
+        // ...and "cat" starts "Cats" and "Catch", so not the "cat" in "Location".
+        assert_eq!(search_for("cat"), ["enchantress_of_cats", "to_catch_a_spirit"]);
+        // Only where nothing has it as a word or the start of one: anywhere.
+        assert_eq!(search_for("chnic"), ["arctechnic_wonderer"]);
+    }
+
+    #[test]
+    fn a_search_puts_the_cards_with_it_in_their_title_first() {
+        assert_eq!(
+            search_for("dragon"),
+            [
+                "pyrostegia_dragon", // in its title
+                "hidden_portal_of_lower_dreadmont_cave",
+                "oshliath_and_osileth",
+                "sboi_threat_plus_plus",
+                "timebattle",
+                "ushered_through_sabina_emporium",
+            ]
+        );
+    }
+
+    #[test]
+    fn a_search_of_several_words_finds_them_in_any_order_and_leaves_small_words_out() {
+        // Together as typed: the title says "Sboi: Threat++", the address
+        // "sboi_threat_plus_plus".
+        assert_eq!(search_for("sboi threat"), ["sboi_threat_plus_plus"]);
+        // In another order, or one a tag and one in the title.
+        assert_eq!(search_for("threat sboi"), ["sboi_threat_plus_plus"]);
+        assert_eq!(search_for("fire dragon"), ["pyrostegia_dragon", "sboi_threat_plus_plus"]);
+        assert_eq!(search_for("the otter"), ["frost_tipped_arctic_otter"]);
+        // Each as a whole word: "tech" is not in "Arctechnic".
+        assert_eq!(search_for("tech city"), ["sboi_threat_plus_plus"]);
+        // Quotes around it change nothing.
+        assert_eq!(search_for("\"otter\""), ["frost_tipped_arctic_otter"]);
+        // What no card has finds nothing.
+        assert!(search_for("xboi").is_empty());
+        assert!(search_for("fire unicorn").is_empty());
+        assert!(search_for("\"\"").is_empty());
     }
 
     #[test]
