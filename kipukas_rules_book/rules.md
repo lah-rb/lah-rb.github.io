@@ -156,6 +156,12 @@ While it may seem counter intuitive for night not to follow day, don't think of 
   
 **Each diel roll, and its actions, apply to all players for that turn.**
 
+### Passive Damage {#passive_damage}
+
+Passive damage is damage that falls without anyone acting: a storm's, a habitat's (such as volcanic ground's), and a card's that is dealt each turn (such as Shard's Desert's). Applying it is the first step of every turn, day, night or storm alike, and of the first three turns too: before any player takes an action that turn, both players apply all of the passive damage that reaches their souls. Initiative plays no part in it. Each injury goes to a KEAL means of the damaged card's controller's choice, and a downed soul that takes passive damage is wasted. See [KEAL Means Damage, Healing, and Tolerance](#keal_means_DHT).
+
+Passive damage reaches the souls that are in its place as the turn begins. A soul that moves into a damaging territory during a turn takes its damage at the start of the next turn, if it is still there; one that crosses the territory and leaves within the turn takes none of it.
+
 ### Initiative {#initiative}
 
 Taking initiative claims the first action of the next turn (see [Day Actions](#day) and [Night Actions](#night)). Only one player can claim it in a turn. A player who has taken initiative is only permitted reactionary actions for the rest of that turn:
@@ -167,13 +173,14 @@ A counterattack is not one of these reactions: a player who has taken initiative
 
 ### Day Actions (Blazing Sun) {#day}
 
-1.  The turn starts with the player holding initiative.
-2.  You may take initiative right off the bat, even with enemies in your territory. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you! See [Initiative](#initiative).
-3.  Otherwise, if enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
-4.  Once you have dealt with contention carried over from the previous day the active player has five options: 
+1.  Apply passive damage first, before anyone acts. See [Passive Damage](#passive_damage).
+2.  The turn starts with the player holding initiative.
+3.  You may take initiative right off the bat, even with enemies in your territory. Remember, you forego your turn of attack and your ability to take any more actions for this day by taking initiative. Be prepared for whatever actions your opponent might take against you! See [Initiative](#initiative).
+4.  Otherwise, if enemies are in your territory, choose to attack or retreat. See [Attack, Defense, Retreat, and Healing](#ADRH) as well as [Maps (The Kipukas): Claiming Territories: Contention](#contention)
+5.  Once you have dealt with contention carried over from the previous day the active player has five options: 
     The active player may place one card into play. Cards available for play during day are terrain features, traps, and souls in revealed or unrevealed position on a territory you control. See [Card Variations](#card_variations).
     **OR**
-    The active player reveals anor moves 1 soul to adjacent stands within their movement range. See [Maps (The Kipukas): Movement](#movement)
+    The active player reveals anor moves 1 soul to adjacent stands within their movement range. Each soul moves at most once a day. See [Maps (The Kipukas): Movement](#movement)
     -   Upon movement into a territory where your opponent has unrevealed cards or a revealed trap, your opponent will have you roll a D20 for trap activation/detection. If one of these cards becomes activated, deal with the consequences. See [Card Activation Sequence](#card_activation) and [Trap Cards](#traps).
     -   If the movement or territory stand that you moved onto is occupied, then attack the soul(s) on that stand. See [Attack, Defense, Retreat, and Healing](#ADRH)
     -   If the stand occupied is a territory stand, and it is not under contention, place or replace a base camp token on the territory. See [Maps (The Kipukas): Claiming Territories](#claiming_territories).
@@ -184,14 +191,14 @@ A counterattack is not one of these reactions: a player who has taken initiative
     The active player uses their personal effect. See [Personal Effect Cards](#personal_effects).
     **OR**
     The active player heals with one of their healers. See [Healing](#healing).
-5.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally take one of the options of step 4 (play a card, move a soul, make a ranged attack, use their personal effect or heal) and resolve any resulting contention.
-6.  Steps 2-5 repeat until one player decides they have no moves left. That player can then take initiative, unless it has already been claimed. A player who has taken initiative takes no more actions this day, only reactions (see [Initiative](#initiative)). The other player may then repeat steps 3-5 as many times as they desire.
-7.  Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
+6.  After any new contention is resolved (i.e. keal means bout was won or put on pause due to loss) play moves to the other player. Now they resolve any existing conflicts (choosing to fight or retreat), then optionally take one of the options of step 5 (play a card, move a soul, make a ranged attack, use their personal effect or heal) and resolve any resulting contention.
+7.  Steps 3-6 repeat until one player decides they have no moves left. That player can then take initiative, unless it has already been claimed. A player who has taken initiative takes no more actions this day, only reactions (see [Initiative](#initiative)). The other player may then repeat steps 4-6 as many times as they desire.
+8.  Once both players have exhausted the moves they want to make, either player may roll for the next diel cycle.
 
 
 ### Night Actions (Crescent Moon) {#night}
 
-Like during the day, the player holding initiative begins the turn. The active player can take one of the following actions before the other player takes an action. Each player may only perform each action once per night, but can choose the order the actions are taken
+As every turn does, the night starts with [passive damage](#passive_damage), applied before anyone acts. Then, like during the day, the player holding initiative begins the turn. The active player can take one of the following actions before the other player takes an action. Each player may only perform each action once per night, but can choose the order the actions are taken
 
 -   If you so desire, you can move your hand to the bottom of the deck. (Do not refill your hand this action)
 -   You may draw cards to fill your hand back to 3 cards if your hand is diminished.
@@ -206,7 +213,7 @@ Once both players have exhausted the moves they want to make, either player may 
 
 ### Storm Actions (Lightning / Wind) {#storm}
 
-Take Shelter! If a storm is rolled, any card caught in it (not within a capital or base camp) will take KEAL means damage, to a KEAL means of its controller's choice, and any downed cards will be wasted. See [KEAL Means Damage, Healing, and Tolerance](#keal_means_DHT). Some habitats change the damage a storm does; see [Habitat Effects](#habitat_effects).  
+Take Shelter! If a storm is rolled, any card caught in it (not within a capital or base camp) will take KEAL means damage, to a KEAL means of its controller's choice, and any downed cards will be wasted. See [KEAL Means Damage, Healing, and Tolerance](#keal_means_DHT). Some habitats change the damage a storm does; see [Habitat Effects](#habitat_effects). Storm damage is passive damage: it is applied at the start of the turn, together with any other passive damage. See [Passive Damage](#passive_damage).  
 
 **Note:**  
 > Storm rolls apply to both players at the same time.  
@@ -448,7 +455,7 @@ For details on using the affinity, loyalty, and tameability tools on kipukas.car
 
 ### Defeating a Soul (combat lifecycle) {#combat_lifecycle}
 
-In order to defeat a soul, you must first weaken them by injuring or breaking their KEAL means. This is accomplished by attacking with your soul’s KEAL means. Each soul has a certain KEAL means tolerance that it can take before becoming vulnerable to a [Final Blow](#final_blow). Modifiers are applied based on the KEAL means being used. See [Character and Species (Soul): KEAL Means](#keal_means). After an unsuccessful blow, the player loses their ability to attack with that card for this diel cycle. On the defender's next turn, they must choose to attack or retreat. If an effect says souls take X damage, then the damage will apply to either the KEAL means or the Final Blow. If it applies to the Final Blow, the card becomes wasted and is [discarded](#discarding_runout) without a Final Blow. KEAL means damage dealt by an effect, like that of a terrain feature or a storm, is dealt to the KEAL means of the damaged card's controller's choice, unless otherwise stated.
+In order to defeat a soul, you must first weaken them by injuring or breaking their KEAL means. This is accomplished by attacking with your soul’s KEAL means. Each soul has a certain KEAL means tolerance that it can take before becoming vulnerable to a [Final Blow](#final_blow). Modifiers are applied based on the KEAL means being used. See [Character and Species (Soul): KEAL Means](#keal_means). After an unsuccessful blow, the player loses their ability to attack with that card for this diel cycle. This holds for a counterattack as it does for an attack: a card whose counterattack fails cannot attack again this diel cycle either. On the defender's next turn, they must choose to attack or retreat. If an effect says souls take X damage, then the damage will apply to either the KEAL means or the Final Blow. If it applies to the Final Blow, the card becomes wasted and is [discarded](#discarding_runout) without a Final Blow. KEAL means damage dealt by an effect, like that of a terrain feature or a storm, is dealt to the KEAL means of the damaged card's controller's choice, unless otherwise stated.
 
 
 ### KEAL Means Damage, Healing, and Tolerance {#keal_means_DHT}
@@ -464,7 +471,7 @@ Track injuries in the **Combat section** of each card's page on kipukas.cards. A
 
 Souls can be healed by other souls, terrain features, or items with a healing ability. The soul must be within the same territory as the healing entity or within its specified healing range. Healers can only heal a certain number of KEAL means within a certain number of diel cycles. Most healers have the ability to heal themselves under the same conditions mentioned above, unless they are downed.
 
--   **When:** healing is done on your own turn, as your option at step 4 of [Day Actions](#day) or as one of your [Night Actions](#night).
+-   **When:** healing is done on your own turn, as your option at step 5 of [Day Actions](#day) or as one of your [Night Actions](#night).
 -   **Where:** healing is limited to cards in territories not under contention, unless the game effect states otherwise.
 
 
@@ -674,7 +681,7 @@ These cards are played at the beginning of the game and cannot be changed. They 
   
 **Place any card from the deck in front of the player. Play it in 5 diel cycles.**
 
-A personal effect is used on your own turn: as your option at step 4 of [Day Actions](#day), in place of placing a card or moving a soul, or as one of your [Night Actions](#night). An effect that sets a time of its own, like the default's five diel cycles, keeps it.
+A personal effect is used on your own turn: as your option at step 5 of [Day Actions](#day), in place of placing a card or moving a soul, or as one of your [Night Actions](#night). An effect that sets a time of its own, like the default's five diel cycles, keeps it.
 
 ### Play Effect Examples {#pe_example}
 
@@ -767,6 +774,8 @@ Maps are 3D representations of territory and control. Each map hosts stands that
 ### Movement {#movement}
 
 Each territory contains stands for placing base camp tokens and soul tokens. When a card enters the map it starts at one of the player controlled base camps or their capital, either unrevealed or revealed, dependent on the player's choice. A soul played revealed is free to move in the same day it was played. See [No Summoning Sickness](#summoning_sickness). As it becomes strategically advantageous, each player should choose to move their souls in play. This can be done by following the lower lines which connect between the circular movement stands and the square territory stands. Every territory hosts a max of 3 souls (per player), and each soul has a finite number of stands which it can traverse. When a soul moves, the card is placed on the mat slot with the same number as the territory moved into. In order to move, you must reveal the soul unless the card says otherwise. If an enemy is on the same stand that you moved to, you must engage an attack. Also, you cannot move past an enemy waiting on a movement stand unless a card effect permits doing so. See [Attack, Defense, Retreat, and Healing](#ADRH); otherwise, read [claiming territories](#claiming_territories) below if you just moved on to a territory stand.  
+  
+**Each soul moves once a day.** A soul's movement is available to it once per day: on a day turn, revealed (unless its card says otherwise), up to the Movement Range on its card, less any penalty that applies (a [mountain](#habitat_effects), [being downed](#moving_downed_souls)). The move is one action, made in one go, and it ends where the soul stops, whether or not it has used all of its range. A soul that moves onto a stand with an enemy ends its move there and attacks. Splitting a soul's range between actions (moving part of the way, taking another action, then moving on) is not canonical, and neither is carrying range left unused over to the next day: unused range is lost.  
   
 If a revealed soul is in a base camp, then no soul token is used. If the soul is currently on a movement stand, a soul token is used to represent this. If more than one soul is on the same movement stand, stack the individual tokens to represent the group. If you have two souls in the same territory on different movement stands, flip a soul token over and declare which soul is represented by that token. If your soul moves back into a base camp, then keep the card revealed, but remove its soul token from the board. With the exception of being totally destroyed, capitals cannot be taken until all other territories on the board are taken. However, any soul that needs to move through the opposing player's capital may do so without entering contention. It can land there on one day and needs to move out the next day. If it does not, it is the capital owner's option to take the loitering soul prisoner. See [Character and Species (Souls): Imprisoned Souls](#prison). For a capital that a card removes, moves or hands over, see [Capitals and Base Camps](#capitals_base_camps).
 
