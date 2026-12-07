@@ -3,7 +3,7 @@ layout: default
 permalink: /known_issues
 title: "Browser Support & Troubleshooting"
 description: "Known, environment-side quirks and their quick fixes — hardened-browser
-speed, gray card tiles, multiplayer on VPNs, and clearing stale content."
+speed, gray card tiles, multiplayer on VPNs, browsers that erase themselves, and clearing stale content."
 bg-terra: "bg-hero-pattern "
 ---
 {% include toolbar.html
@@ -70,12 +70,29 @@ bg-terra: "bg-hero-pattern "
       <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
         Multiplayer rooms sync over a lightweight relay connection. Some VPNs block the underlying
         WebSocket traffic that relay needs, so the room never connects (a tester first hit this
-        on <span class="italic">Riseup VPN</span>). Everything else — browsing the binder, single-device
+        on <span class="italic">Riseup VPN</span>). Not every VPN does: multiplayer was confirmed to work
+        well over <span class="italic">1.1.1.1</span>. Everything else — browsing the binder, single-device
         tools, and offline play — is unaffected, since none of it touches the network.
       </p>
       <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
         <b>Fix:</b> turn the VPN off while playing multiplayer, or use split-tunneling / an allowlist
         to exempt <span class="italic">kipukas.cards</span> from the tunnel. Re-join the room afterward.
+      </p>
+
+      <!-- ─── Browsers that erase themselves (Firefox Focus) ─── -->
+      <h2 class="z-20 text-xl md:text-2xl pt-6 pb-2 place-self-center">The binder starts over every time on Firefox Focus</h2>
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        <b>Firefox Focus</b> and browsers like it delete their history and site data when they are closed,
+        and some when the phone sleeps. The binder keeps everything on your device, so each purge takes
+        all of it: your saved progress, the app the binder caches to load quickly, and the multiplayer room
+        you were in. Every visit starts over as a first visit, so even getting back to the site is slow
+        and laborious, and a multiplayer game breaks each time the browser closes or sleeps.
+      </p>
+      <p class="z-20 w-5/6 md:w-4/6 place-self-center pb-2">
+        <b>Fix:</b> play Kipukas in a browser that keeps site data, or, if yours allows it, exempt
+        <span class="italic">kipukas.cards</span> from the purge or turn the purge off while you play. If
+        you do play in one, export an encrypted backup before closing it
+        (<span class="italic">Player Data</span>, Data in the applet drawer) and import it the next time.
       </p>
 
       <!-- ─── Stale content / force update ─── -->

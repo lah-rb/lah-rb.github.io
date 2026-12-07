@@ -562,7 +562,7 @@ An effect targets what its card names, or what the player using it picks: a soul
 -   **Habitats never target.** A habitat's effect is the place itself, which is why a capital or base camp does not shelter from it. Volcanic ground's damage reaches the souls in a capital as it does the rest of its territory. See [Passive Damage](#passive_damage).
 -   **Terrain features** target what their card names, or what their player picks. Shard's Desert's damage falls on all souls in its territory, and it targets none of them, nor a capital there.
 -   **A random territory is not a target.** A card that falls on a [random territory](#random_territory) targets nothing there, a capital included: Meteor Shower removes a capital it lands on, and the Colony does not stop it.
--   **An effect that names a capital targets it,** as Timebattle's move and What Do You See in the Breach's virus do. The Colony nullifies both.
+-   **An effect that names a capital targets it,** as Timebattle's move and What Do You See in the Breach's virus do. The Colony nullifies both. While it nullifies such effects, the capital is what the standing rules make it, the same for every soul.
 
 
 ### An Example Combat Round ( Contention Resolution ) {#contention_ex}
