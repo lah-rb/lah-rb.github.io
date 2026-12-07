@@ -223,7 +223,7 @@ pub fn type_matchup(
             society_mod = Some("\nDefender's first win is nullified");
         }
         if is_self(def_mot) {
-            self_mod = Some("\nDefender may attempt a retreat before the Final Blow");
+            self_mod = Some("\nDefender may attempt a retreat after the dice fall");
         }
         if is_set(def_mot) {
             set_mod = Some("\nAttacker's first win is nullified");

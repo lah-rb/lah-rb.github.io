@@ -102,7 +102,7 @@ mod tests {
     fn with_motives() {
         let html = handle("atk[]=Cenozoic&def[]=Cenozoic&motAtk=Spirit&motDef=Survival");
         assert!(html.contains("Defender's first win is nullified"));
-        assert!(html.contains("Defender may attempt a retreat before the Final Blow"));
+        assert!(html.contains("Defender may attempt a retreat after the dice fall"));
     }
 
     #[test]
