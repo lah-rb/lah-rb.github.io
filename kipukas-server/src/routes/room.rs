@@ -746,9 +746,18 @@ fn declared_affinity() -> Option<String> {
     player_doc::get_active_affinity().map(|(archetype, _)| archetype)
 }
 
-/// A Character or Species card used in combat grows more loyal, once a day.
-fn count_loyalty(card: &crate::catalog::Card) {
-    if card.layout == "Character" || card.layout == "Species" {
+/// A Character or Species card used in combat grows more loyal, once a day,
+/// while it is under this player's control (the owner, 2026-12-06): handling
+/// a rogue in a bout, its card handed over for it included, builds none.
+/// `key` is the copy fighting (`game::copies`).
+fn count_loyalty(card: &crate::catalog::Card, key: &str) {
+    let held = crate::game::control::of(card, key).map_or(true, |control| {
+        matches!(
+            control.standing,
+            crate::game::control::Standing::Free | crate::game::control::Standing::Held
+        )
+    });
+    if held && (card.layout == "Character" || card.layout == "Species") {
         let plays = || player_doc::get_loyalty(card.slug).map(|(plays, _)| plays);
         let before = plays();
         let _ = player_doc::increment_loyalty(card.slug, &clock::today());
@@ -783,7 +792,7 @@ fn lock_in(slug: &str) {
         return;
     };
 
-    count_loyalty(card);
+    count_loyalty(card, slug);
 
     let (me, peer) = player_ids();
     let submission = FistsSubmission {
@@ -810,7 +819,7 @@ fn state_final_blows(slug: &str) {
         return;
     }
 
-    count_loyalty(card);
+    count_loyalty(card, slug);
 
     let (me, peer) = player_ids();
     let submission = room::FinalBlowsSubmission {
@@ -1893,6 +1902,28 @@ mod tests {
         lock_in_brox("defending");
         assert_eq!(player_doc::get_loyalty("brox_the_defiant").unwrap().0, 1);
         assert_eq!(handed_over(), (1, vec![]));
+        reset();
+    }
+
+    #[test]
+    fn a_rogue_species_fought_in_a_room_builds_no_loyalty_until_it_is_held() {
+        // Orb's Trail has a tameability of 3; this player brings nothing to it.
+        reset();
+        enter_room();
+        let lock_in = || {
+            assert_eq!(handle_fists_post("action=choose&card=orbs_trail&role=defending"), "");
+            assert_eq!(handle_fists_post("action=choose&card=orbs_trail&keal=1"), "");
+            assert_eq!(handle_fists_post("action=lock&card=orbs_trail"), "");
+        };
+        lock_in();
+        room::with_room(|r| assert!(r.fists.local.is_some(), "a rogue still fights"));
+        assert!(player_doc::get_loyalty("orbs_trail").is_none(), "but builds no loyalty");
+
+        // Card effects of 3 bring it under control: now the day counts.
+        handle_fists_post("action=reset");
+        player_doc::set_effects("orbs_trail", 3);
+        lock_in();
+        assert_eq!(player_doc::get_loyalty("orbs_trail").unwrap().0, 1);
         reset();
     }
 
