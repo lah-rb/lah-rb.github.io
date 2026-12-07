@@ -13,7 +13,7 @@
         "Feathers"
       ],
       "makes": "Was something killed?",
-      "does": "Drop in a territory you control. Traps there keep their activation numbers and gain one more: the largest number nearest to the trap's set of activation numbers (a standard trap activates on 1 to 5; a trap that activates on 3, 4, 5, 6 activates on 3 to 7)."
+      "does": "Drop in a territory you control. Traps there keep their activation numbers and gain one more: the largest number nearest to the trap's set of activation numbers (a standard trap activates on 1 to 5 instead of 1 to 4; a trap that activates on 3, 4, 5, 6 activates on 3 to 7)."
     },
     {
       "items": [

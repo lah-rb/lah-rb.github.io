@@ -95,7 +95,7 @@
     "scarcity": "Founder's Double Deck",
     "tags": "ice arctic witch seal light aurora lantern city tundra lantern",
     "history": "Most people shrink from the idea of living in an area where all soil is foreign ground. A place where the annual high temperature rarely exceeds that of frozen water by more than a few degrees. Yet, some individuals, driven by desperation or a unique vision, seek to this place to create paradise. Over many years of settlement, new arts have sprouted amidst the barren backdrop, much like seedlings nourished by the struggles of their people. Some of these arts shape the culture, bringing joy amidst the bitter surroundings. Others shape daily life and struggle, aiming to make tomorrow a bit easier. The culmination of these artistic and technological advancements is found at the capital city's Arctechnic Institute, dedicated to advancing this free people's paradise. <br> <br> In one of the Arctechnic Institute's study tracks, it is customary for students and professors to periodically demonstrate their mastery of life on the frozen terrain. This practice is of great interest to those who wish to test new equipment designs, validate environmental theories, or gain a deeper understanding of their harsh surroundings. Like many adventurers, they return with stories of love and loss, of great heroics or immense tragedy. Some pack out or even adorn artifacts from their excursions as proof of their tales, exaggerated or not. Among the favored study sites are the open-pit volcanoes that dot the interior of the wasteland. These rare warm spots attract astonishing numbers of flora and fauna, drawing both researchers and traders. <br> <br> The most captivating creatures drawn to these volcanic oases are the seals of light (loosely translated from the local dialect). These translucent beings shimmer with an ethereal glow, their bodies pulsating with light which mirrors the lava pools below. They are entirely dependent on external sources of heat and light for survival, thriving in the unique microclimates around the volcanoes. <br> <br> The seals of light have become an integral part of life in this frozen landscape. Their presence is not just a testament to nature's resilience, but also a symbol of hope and adaptability for the settlers. In harsh environs, where every resource must be carefully managed, these creatures offer a sustainable solution. <br> <br> During expeditions, Arctechnic wonderers often carry special lanterns which cast an especially enticing volcanic glow. The seals of light find this most alluring, so they tend to gather near. At night, around campfires, the translucent bodies of the seals create a mesmerizing display of soft, dancing shadows on the snow anor ice. <br> <br> In modern times, traveling with seals of light has become commonplace. These translucent beings are not only a source of sustenance but also a symbol of the deep connection between the people and the area they have chosen to call home. As travelers journey through the frozen wasteland, the seals of light serve as guides, leading them to the warm oases that sustain natural life in this harsh environment.",
-    "game_effects": "Arctechnic Wonderer is protected for one storm roll as she moves between camps: she takes no damage from it. Once used, the protection is restored when she enters another base camp. She may move on a storm roll.",
+    "game_effects": "Arctechnic Wonderer is protected for one storm roll while on movement stands: she takes no damage from it. Once used, the protection is restored when she enters another base camp. She may move on a storm roll.",
     "url": "https://www.kipukas.cards/arctechnic_wonderer/"
   },
   {
@@ -323,7 +323,7 @@
     "scarcity": "Founder's Double Deck",
     "tags": "feather bird sky down float",
     "history": "Was something killed? Should I be cautious?",
-    "game_effects": "Drop in a territory you control. Traps there keep their activation numbers and gain one more: the largest number nearest to the trap's set of activation numbers (a standard trap activates on 1 to 5; a trap that activates on 3, 4, 5, 6 activates on 3 to 7).",
+    "game_effects": "Drop in a territory you control. Traps there keep their activation numbers and gain one more: the largest number nearest to the trap's set of activation numbers (a standard trap activates on 1 to 5 instead of 1 to 4; a trap that activates on 3, 4, 5, 6 activates on 3 to 7).",
     "url": "https://www.kipukas.cards/feathers/"
   },
   {
@@ -739,7 +739,7 @@
     "scarcity": "Founder's Double Deck",
     "tags": "death grave skull fairy woman dagger",
     "history": "Mihela was the first of the fairies to be produced. She despised having come from no lineage. As she was studied, her hatred of the situation grew, and she became obsessed with creating or finding a past and grew fascinated with the concept of death. In death, the past only concerned the memory of the living. After eventually becoming released, she began to frequent graveyards, turning over every headstone, so to say, to dig up the past of those left without a future. She began to encounter people who called her a grave robber. As such, run-ins with the law became frequent. She used her limited flight capability in the dead of night to evade those who misjudged her, but eventually she was captured. Under protest, she was sent to the war of the first kipuka to assist in managing the battlefield's dead once the fighting passed. The more she killed and buried, her obsession grew. She began to wear clothes with greater eccentricity that honored the death that surrounded her. Some began to call her the mistress of death.",
-    "game_effects": "Wastes souls when she engages them if they are downed.",
+    "game_effects": "By engaging a downed soul it is wasted without a fight.",
     "url": "https://www.kipukas.cards/mihela_cleanser_of_fields/"
   },
   {
@@ -1474,7 +1474,7 @@
     "game_effects": null,
     "criteria": "<b>Activation:</b> D20: 1, 2, 3, 4, 5, 6 <br> <b>Detection:</b> D20: 15, 16, 17, 18, 19, 20",
     "activation": "Turns a soul into a trap card now called the bottle card. It becomes unable to use until activated. The bottle card attempts to activate when a soul steps into the same territory and when player decides to exchange the soul who entered the territory to free bottle card soul. If it does not activate, it stays on the field, as traps normally do. Once exchanged, the original bottle card is restored: the freed soul is played this turn by the player who made the exchange, under their control, and the other card becomes the new bottle card. If that player cannot control the freed soul (see its tameability), it is played as a rogue. Once activated, this card is kept in play until removed by the effect of another card. Neither player controls this card.",
-    "detection": "Same as activation",
+    "detection": "Knowledge does not escape the curse... detection applies the same effect as activation.",
     "url": "https://www.kipukas.cards/to_catch_a_spirit/"
   },
   {
