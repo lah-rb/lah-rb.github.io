@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    
+    <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Player Data | Kipukas</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Player Data" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Carry a game on to another device, keep a backup of your game progress, or restore from one." />
+<meta property="og:description" content="Carry a game on to another device, keep a backup of your game progress, or restore from one." />
+<link rel="canonical" href="https://www.kipukas.cards/player_data" />
+<meta property="og:url" content="https://www.kipukas.cards/player_data" />
+<meta property="og:site_name" content="Kipukas" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Player Data" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Carry a game on to another device, keep a backup of your game progress, or restore from one.","headline":"Player Data","url":"https://www.kipukas.cards/player_data"}</script>
+<!-- End Jekyll SEO tag -->
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <title>Player Data</title>
+    <link rel="stylesheet" href="/assets/css/output.css">
+    
+    <!-- Preload critical scripts to reduce parse/evaluation time -->
+    <link rel="preload" href="/assets/js/alpine.bundle.min.js" as="script">
+    <link rel="preload" href="/assets/js/kipukas-api.js" as="script">
+    <link rel="manifest" href="/manifest.json">
+    
+    <!--favicon code realfavicongenerator.net-->
+    <link rel="preload" href="/assets/js-wasm/ios-pwa-splash.js" as="script">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/ico/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/ico/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/ico/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/ico/favicon-16x16.png">
+    <link rel="mask-icon" href="/assets/ico/safari-pinned-tab.svg" color="#9b2c2c">
+    <link rel="shortcut icon" href="/assets/ico/favicon.ico">
+    <meta name="apple-mobile-web-app-title" content="Kipukas">
+    <meta name="application-name" content="Kipukas">
+    <meta name="msapplication-TileColor" content="#9b2c2c">
+    <meta name="theme-color" content="#9b2c2c">
+
+    <script defer src="/assets/js-wasm/ios-pwa-splash.js"></script>
+
+    <!-- Starts the game engine and does for it what only a page can.
+         Must load BEFORE the Alpine bundle: it registers Alpine.store('room') on
+         `alpine:init`, and Alpine starts in a microtask right after its bundle. -->
+    <script src="/assets/js/kipukas-api.js" defer></script>
+
+    <script defer src="/assets/js/alpine.bundle.min.js"></script>
+
+    <!-- Engine-owned views: the engine renders them and the page patches the
+         result in place. Idiomorph does the patching. -->
+    <script defer src="/assets/js/idiomorph.min.js"></script>
+    <script defer src="/assets/js/kipukas-view.js"></script>
+
+    <!-- PWA: service worker registration + update-then-refresh flow -->
+    <script src="/assets/js/pwa-update-handler.js" defer></script>
+
+    <!-- The QR scanner's camera script, loaded when its button is first pressed -->
+    <script>
+      window.kipukasLoadQR = function() {
+        if (!window.kipukasQRLoading) {
+          window.kipukasQRLoading = import('/assets/js/qr-camera.js').catch(function(err) {
+            console.error('Failed to load QR camera:', err);
+          });
+        }
+        return window.kipukasQRLoading;
+      };
+    </script>
+
+  </head>
+
+  <body x-data="{ 
+                  showInstallModal: false,
+                  showInstallHelp: false,
+                  installHelp: '',
+                  top: true,
+                  hideInstallButton: $persist(false),
+                  landscapeArt: false,
+                }" 
+        class="bg-hero-pattern z-0 bg-emerald-50 font-serif antialiased scroll-smooth w-dvw min-h-dvh">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:bg-kip-red focus:text-amber-50 focus:px-3 focus:py-2 focus:rounded">Skip to main content</a>
+    <div x-intersect:leave="top = false" x-intersect:enter="top = true"></div>
+    <!-- Spinner: hidden by default, shown programmatically when needed -->
+<div id="spinner" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+  <svg class="z-40 animate-spin h-7 w-7 text-kip-red" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+    <circle class="stroke-slate-500/50 stroke-5" cx="12" cy="12" r="10"></circle>
+    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+  </svg>
+</div>
+
+    <!-- Room status: a small pill, bottom left, shown while this player is in a
+     multiplayer room. Included from _layouts/default.html so every page has
+     it, including pages with no multiplayer tools (hand view, about pages).
+
+     An engine-owned view (Pattern 13, assets/js/kipukas-view.js) of
+     /api/room/pill: the engine knows where the connection stands and draws
+     the pill, or nothing outside a room
+     (kipukas-server/src/routes/room_status.rs lists what it can show).
+
+     The rules book (kipukas_rules_book/index.html) is a standalone page and
+     has the same element. -->
+<div data-engine-view="/api/room/pill" role="status" aria-live="polite"></div>
+
+    <main id="main-content"><!-- The sections are engine-owned views (Pattern 13,
+     assets/js/kipukas-view.js). The engine holds where each stands, draws
+     it, and does the work: /api/player/sync moves a game to another device
+     (kipukas-server/src/game/device_sync.rs, src/routes/device_sync.rs) and
+     /api/player/backup makes and restores backups (src/game/backup.rs,
+     src/routes/backup.rs).
+
+     The sync view's route carries what follows the # of this page's
+     address ({hash}): the QR code a device shows to hand its game over is
+     this page's address with the invitation there. The engine asks the
+     player before it does anything with one.
+
+     A third view, /api/player/history, draws nothing unless the address is
+     /player_data#history. It is then the record of what each sync and
+     import compared (src/routes/player.rs). No link leads there: nothing
+     uses the numbers yet.
+
+     This page holds no state. Its one script is the scan button's, which
+     loads the camera script before it opens the scanner, as the toolbar's
+     button does. The button is shown while the sync section is as it opens,
+     which the engine marks (data-sync-idle). The scanner itself is the
+     toolbar's (qr_scanner.html), and is not among tools that can be hidden,
+     so that it can always be drawn. -->
+<div class="flex place-content-center w-screen h-fit">
+  <div class="z-10 grid grid-cols-1 content-start bg-amber-50 outline outline-kip-drk-goldenrod text-kip-drk-goldenrod text-left leading-normal pb-8 px-10 w-5/6 h-fit min-h-screen scroll-smooth">
+    <!-- includes available
+drawer       (the applet drawer, at the top; see applet_drawer.html)
+qr_scanner
+type_matchup
+damage_tracker
+showCardInfo
+logo
+goHome
+card_slug    (the card a card page shows; the fists tool fights with it)
+kippa        (Kippa's chat, at the bottom right; see kippa_chat.html)
+base_fill
+base_stroke
+background_color
+  
+-->
+
+
+
+<div x-cloak
+  x-data="{ showSearchBar: false, toolbarIdle: false, _idleTimer: null, pokeToolbar() { this.toolbarIdle = false; clearTimeout(this._idleTimer); this._idleTimer = setTimeout(() => { this.toolbarIdle = true; }, 4000); } }"
+  x-init="pokeToolbar()"
+  @click.capture="if (toolbarIdle && $event.target.closest('.toolbar-tile, .toolbar-tile-pill, .kippa-button:not([aria-expanded=true])')) { $event.stopPropagation(); $event.preventDefault(); } pokeToolbar()"
+  @keydown.capture="pokeToolbar()"
+  :class="{ 'toolbar-idle': toolbarIdle }"
+  class="ghost-toolbar contents">
+
+  
+  <div class="toolbar-column z-40 flex flex-col items-center gap-2 fixed top-0 right-0 w-fit mx-2 my-6 md:m-8">
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    <!-- The applet drawer (Pattern 11): the top tile of the toolbar, and the
+     panel of applets it opens, each an icon with a one-word label. It took
+     the place of the site menu (the hamburger) on 2026-12-04, with the
+     menu's pages as links in it and the rules and the item recipes beside
+     them. An applet that opens a dialog does not hold the dialog: it closes
+     the drawer and asks for the dialog by name, with a "kipukas-applet"
+     event (recipe_tool.html answers to "recipes").
+
+     On the binder home and on card pages the game tools come first, as the
+     Play group (applet_play.html), handed in by toolbar.html as the play
+     parameter; then a line, then the Site group below.
+
+     The rules book has this drawer too: its build (kipukas_rules_book/
+     scripts/build.ts) puts this file and recipe_tool.html into its page in
+     place of a marker, with no Play group. So this file holds no Liquid but
+     the one place for the Play group, and its links are absolute. Its items
+     are not .toolbar-tile: a tap on one is never swallowed by the toolbar
+     waking. -->
+<div x-data="{ showDrawer: false }" class="relative w-fit"
+     @click.outside="showDrawer = false" @keydown.escape.window="showDrawer = false">
+    <button type="button" x-ref="drawerTile" class="toolbar-tile" title="Applets" aria-label="Applets"
+            :aria-expanded="showDrawer" aria-controls="applet-drawer" @click="showDrawer = !showDrawer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             class="toolbar-tile-icon stroke-kip-drk-goldenrod hover:stroke-kip-red">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+        </svg>
+    </button>
+
+    <nav x-show="showDrawer" x-cloak id="applet-drawer" aria-label="Applets"
+         x-anchor.right-end.offset.10="$refs.drawerTile" x-transition.duration.350ms
+         class="bg-amber-50 p-2 rounded-md shadow-lg ring-1 ring-black/5 z-50 w-max grid grid-cols-3 gap-1">
+        
+        <a href="/game_rules/index.html" class="drawer-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+            </svg>
+            <span>Rules</span>
+        </a>
+        <button type="button" class="drawer-item" @click="showDrawer = false; $dispatch('kipukas-applet', 'recipes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span>Recipes</span>
+        </button>
+        <a href="/player_data" class="drawer-item" title="Player Data">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+            </svg>
+            <span>Data</span>
+        </a>
+        <a href="/settings" class="drawer-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            </svg>
+            <span>Settings</span>
+        </a>
+        <a href="/about_articles" class="drawer-item" title="About Kipukas">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+            </svg>
+            <span>About</span>
+        </a>
+        <a href="/privacy_policy" class="drawer-item" title="Privacy Policy">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="drawer-item-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+            </svg>
+            <span>Privacy</span>
+        </a>
+    </nav>
+</div>
+
+  
+
+  
+  <!-- Branded Home tile — sits just below the applet drawer. The "k" mark
+       carries its own brand colors. -->
+  <a href="/" aria-label="Go to home page" class="toolbar-tile">
+    <img src="/assets/utility_images/k_plain.svg" alt="Home" class="h-9 w-auto">
+  </a>
+  
+
+  <div class="toolbar-tools flex flex-col items-center gap-2">
+    
+      <script>
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+    // Prevent the default behavior (which would be to show the install prompt automatically)
+    e.preventDefault();
+    // Stash the event so it can be triggered later.
+    deferredPrompt = e;
+    });
+
+    // ============================================
+    // AUTO-HIDE: detect if the PWA is already installed
+    // ============================================
+
+    // Layer 1: If running in standalone / fullscreen mode, the PWA is installed.
+    if (window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        navigator.standalone === true) {
+      // We need to wait for Alpine to initialise the data stack before setting.
+      document.addEventListener('alpine:init', () => {
+        Alpine.store('__pwaInstalled', true);
+      });
+      // Also set via DOM once body x-data is ready (belt-and-suspenders)
+      document.addEventListener('DOMContentLoaded', () => {
+        const body = document.body;
+        if (body && body._x_dataStack) {
+          body._x_dataStack[0].hideInstallButton = true;
+        }
+      });
+      // Installed PWA launch: warm/resume the offline cache (idempotent — skips
+      // already-cached entries, so re-running each launch finishes an interrupted warm).
+      if (navigator.serviceWorker) {
+        navigator.serviceWorker.ready.then((reg) => {
+          if (reg.active) reg.active.postMessage({ type: 'WARM_OFFLINE_CACHE' });
+        });
+      }
+    }
+
+    // Layer 2: Listen for the appinstalled event (fires when user completes install).
+    window.addEventListener('appinstalled', () => {
+      console.log('[PWA] App installed — hiding install button');
+      // Set Alpine persisted state so the button stays hidden on future visits
+      const body = document.body;
+      if (body && body._x_dataStack) {
+        body._x_dataStack[0].hideInstallButton = true;
+      }
+      deferredPrompt = null;
+
+      // Notify the Service Worker so it can track install state independently,
+      // and ask it to warm the full offline cache (card art + QR decoder).
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'PWA_INSTALLED' });
+        navigator.serviceWorker.controller.postMessage({ type: 'WARM_OFFLINE_CACHE' });
+      }
+    });
+
+    // Layer 3: Ask the Service Worker if it already knows the PWA was installed.
+    // This covers cases where localStorage was cleared but the SW persists.
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.ready.then((registration) => {
+        if (!registration.active) return;
+        const ch = new MessageChannel();
+        ch.port1.onmessage = (msg) => {
+          if (msg.data && msg.data.installed === true) {
+            const body = document.body;
+            if (body && body._x_dataStack) {
+              body._x_dataStack[0].hideInstallButton = true;
+            }
+          }
+        };
+        registration.active.postMessage({ type: 'PWA_INSTALL_CHECK' }, [ch.port2]);
+      });
+    }
+
+    // Check if the deferred prompt isn't null, then show the prompt
+    function handlePWAInstall() {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+
+        // Wait for the user to make a choice
+        deferredPrompt.userChoice.then((choiceResult) => {
+            console.log('[PWA] Install choice:', choiceResult.outcome);
+            if (choiceResult.outcome === 'accepted') {
+                // The appinstalled event will fire and handle hiding,
+                // but set it here too for immediate feedback.
+                const body = document.body;
+                if (body && body._x_dataStack) {
+                    body._x_dataStack[0].hideInstallButton = true;
+                }
+            }
+            // We've used the prompt, and can't use it again, so set this to null
+            deferredPrompt = null;
+        });
+    } else {
+        // No install prompt from the browser: Firefox never gives one, Safari
+        // neither, and Chromium not once the app is installed. Say how this
+        // browser installs a web app instead (its own menu), and keep the
+        // button: the help can be asked for again.
+        const body = document.body;
+        if (body && body._x_dataStack) {
+            body._x_dataStack[0].installHelp = installHelpText();
+            body._x_dataStack[0].showInstallHelp = true;
+        }
+    }
+}
+
+// How this browser installs a web app from its own menu.
+function installHelpText() {
+    const ua = navigator.userAgent;
+    const iOS = /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const android = /Android/.test(ua);
+    const firefox = /Firefox\/|FxiOS/.test(ua);
+    const chromium = /Chrome\/|Chromium\/|Edg\//.test(ua);
+    const safariMac = !iOS && /Macintosh/.test(ua) && /Safari\//.test(ua) && !chromium;
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+        return 'You are already using the installed app.';
+    }
+    if (iOS) {
+        return 'Tap the Share button, then Add to Home Screen. The app keeps its own copy of the binder, made the first time you open it (with a connection).';
+    }
+    if (android && firefox) {
+        return "Open Firefox's menu (the three dots) and tap Add app to Home screen. When you open the app, it fetches everything it needs to work offline.";
+    }
+    if (android) {
+        return "Open your browser's menu (the three dots) and tap Install app or Add to Home screen. If the app is already installed, open it from your home screen.";
+    }
+    if (safariMac) {
+        return 'In Safari, choose File, then Add to Dock.';
+    }
+    if (firefox) {
+        return "Look in Firefox's menu for an option to add the binder as an app. If there is none, the binder works in the browser as it is, and offline after your first visit; Chrome, Edge or Safari can install it.";
+    }
+    return "Your browser did not offer an install. Look in its menu for Install app or Add to Home screen. If the app is already installed, open it from your home screen or app list.";
+}
+    
+</script>
+<template x-if="true">
+    <button class="toolbar-tile" x-show="!hideInstallButton" @click="showInstallModal = !showInstallModal" aria-label="Install app">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"
+            class="toolbar-tile-icon fill-none stroke-kip-drk-goldenrod hover:stroke-kip-red active:stroke-kip-drk-sienna">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+    </button>
+</template>
+
+
+
+<div x-show="showInstallModal"
+     role="dialog" aria-modal="true" aria-labelledby="modal-title-install-notice"
+     x-trap.inert.noscroll="showInstallModal"
+     @keydown.escape.window="showInstallModal = false"
+     class="fixed top-0 left-0 right-0 h-screen w-screen inset-0 flex items-center justify-center z-50" x-cloak>
+
+    <template x-if="true"> <!--This template makes sure the modal does not display when unneeded-->
+      <div class="z-50 absolute inset-0 bg-slate-300 opacity-75 touch-none"></div>
+    </template>
+  
+    <template x-if="true"> <!--This template makes sure the modal does not display when unneeded-->
+      <div class="bg-amber-50 z-50 p-6 rounded-lg shadow-xl w-full max-w-lg">
+        <h2 id="modal-title-install-notice" class="text-xl font-semibold mb-4 text-kip-drk-sienna">Install Notice</h2>
+        <p class="mb-4 text-kip-drk-sienna">
+            This website is designed as a progressive web app or pwa. This means that it can be installed on your device, which allows you a native like experience on any platform. This also allows for a better offline experience. This does not mean that we collect any data from you, should you decide to install our pwa.
+        </p>
+  
+        <button @click="showInstallModal = !showInstallModal, handlePWAInstall()" class="bg-kip-red hover:bg-emerald-600 text-amber-50 font-bold py-2 my-2 px-4 rounded">
+          Install
+        </button>
+  
+        <button @click="showInstallModal = !showInstallModal" class="bg-kip-red hover:bg-emerald-600 text-amber-50 font-bold py-2 px-4 rounded">
+          I'll use the website as is.
+        </button>
+        
+  <div><input type="checkbox" @click="hideInstallButton = !hideInstallButton" id="hideInstall" class="text-kip-red rounded mr-2 focus:ring-1 focus:ring-kip-red disabled:bg-slate-100"><label for="hideInstall">Hide the install button for subsequent visits, please.</label></div>
+
+      </div>
+    </template>
+  </div>
+
+
+<div x-show="showInstallHelp"
+     role="dialog" aria-modal="true" aria-labelledby="modal-title-how-to-install"
+     x-trap.inert.noscroll="showInstallHelp"
+     @keydown.escape.window="showInstallHelp = false"
+     class="fixed top-0 left-0 right-0 h-screen w-screen inset-0 flex items-center justify-center z-50" x-cloak>
+
+    <template x-if="true"> <!--This template makes sure the modal does not display when unneeded-->
+      <div class="z-50 absolute inset-0 bg-slate-300 opacity-75 touch-none"></div>
+    </template>
+  
+    <template x-if="true"> <!--This template makes sure the modal does not display when unneeded-->
+      <div class="bg-amber-50 z-50 p-6 rounded-lg shadow-xl w-full max-w-lg">
+        <h2 id="modal-title-how-to-install" class="text-xl font-semibold mb-4 text-kip-drk-sienna">How to install</h2>
+        <p class="mb-4 text-kip-drk-sienna">
+            <span x-text="installHelp"></span>
+        </p>
+  
+        <button @click="showInstallHelp = false" class="bg-kip-red hover:bg-emerald-600 text-amber-50 font-bold py-2 my-2 px-4 rounded">
+          Got it
+        </button>
+  
+        <button @click="showInstallHelp = false, hideInstallButton = true" class="bg-kip-red hover:bg-emerald-600 text-amber-50 font-bold py-2 px-4 rounded">
+          Hide the install button
+        </button>
+        
+      </div>
+    </template>
+  </div>
+
+
+    
+
+    
+      <!-- QR Scanner.
+     The scanner is an engine-owned view (Pattern 13, assets/js/kipukas-view.js)
+     of /api/qr/status: the engine holds whether it is open and draws it (the
+     camera privacy notice, the camera's picture and controls, what went
+     wrong), and every tap on it is a post to the engine
+     (kipukas-server/src/routes/qr.rs).
+     The camera is the page's: qr-camera.js runs it while the scanner's video
+     is drawn. The engine's worker reads the codes (kipukas-worker.js). -->
+
+<!-- The scanner. Empty while it is closed, and then out of the toolbar's
+     column (positioned, so it takes no slot there). Never hidden: a tap
+     redraws only the views that are displayed (kipukas-view.js), and a
+     hidden one would never be drawn open. -->
+<div id="qr-container" data-engine-view="/api/qr/status" class="empty:absolute"></div>
+
+<!-- Button to open or close the scanner. The camera script is loaded on the
+     first press. -->
+<button aria-label="Toggle QR Scanner"
+        class="toolbar-tile"
+        onclick="window.kipukasLoadQR().then(function() { kipukasViews.send('/api/qr/status', 'action=toggle'); })">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+    viewBox="0 0 128 128"
+    :class="landscapeArt ? '' : 'lg:fill-kip-goldenrod'"
+    class="toolbar-tile-icon fill-kip-drk-goldenrod hover:fill-kip-red active:fill-kip-drk-sienna">
+    <path
+      d="M306.692 182.753a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-16a2 2 0 0 0-2-2zm4 4h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM276.692 152.753a2.003 2.003 0 0 0-2 2v24a2.003 2.003 0 0 0 2 2h24a2.003 2.003 0 0 0 2-2v-24a2.003 2.003 0 0 0-2-2zm4 4h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-16a2 2 0 0 1 2-2zm4 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM306.692 152.753a2.003 2.003 0 0 0-2 2v24a2.003 2.003 0 0 0 2 2h24a2.003 2.003 0 0 0 2-2v-24a2.003 2.003 0 0 0-2-2zm4 4h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-16a2 2 0 0 1 2-2zm4 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM276.692 182.753a2.003 2.003 0 0 0-2 2v24a2.003 2.003 0 0 0 2 2h24a2.003 2.003 0 0 0 2-2v-24a2.003 2.003 0 0 0-2-2zm4 4h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-16a2 2 0 0 1 2-2zm4 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2z"
+      transform="matrix(2.2069 0 0 2.2069 -606.216 -337.109)"/>
+  </svg>
+</button>
+
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+
+  <!-- The dialogs the applet drawer opens, each answering its name in a
+       "kipukas-applet" event. Each takes no place among the tiles (display:
+       contents, its dialog fixed). -->
+  <!-- Item recipes (Pattern 11): the recipe lookup in a dialog, opened from
+     Recipes in the applet drawer (applet_drawer.html), which asks for it with
+     a "kipukas-applet" event named "recipes". The lookup is an engine-owned
+     view (Pattern 13, assets/js/kipukas-view.js) of /api/recipes: the engine
+     holds what is picked, the recipes and the rule that a recipe combines at
+     most three items (kipukas-server/src/game/recipes.rs), and draws it each
+     time the dialog opens. This file holds no copy of them. The dialog's
+     opening and closing stays Alpine.
+
+     The lookup was a page of its own at /recipes until 2026-12-04. That
+     address now forwards to the binder with #recipes, which opens the
+     dialog here (sections/recipes.html); the mark is then taken off the
+     address, so a reload does not open it again. Only on the binder home:
+     elsewhere #recipes is a section's anchor (Plans and Ideas, the rules).
+
+     The rules book's build puts this file into its page with the drawer, so
+     it holds no Liquid. -->
+<div x-data="{ showRecipes: false }"
+     x-init="if (location.pathname === '/' && location.hash === '#recipes') { showRecipes = true; history.replaceState(null, '', location.pathname + location.search); }"
+     @kipukas-applet.window="if ($event.detail === 'recipes') showRecipes = true">
+
+    <!-- Held near the top of the screen rather than in its middle: picking an
+         item adds pictures below, and the boxes above them then stay where
+         they were tapped. Focus is not moved into it when it opens: the
+         engine draws the boxes a moment later, so the first thing to take it
+         would be the link at the bottom. Tab still goes in and stays in. -->
+    <div x-show="showRecipes" x-cloak
+        role="dialog" aria-modal="true" aria-labelledby="recipes-title"
+        x-trap.noautofocus.inert.noscroll="showRecipes" @keydown.escape.window="showRecipes = false"
+        class="fixed inset-0 flex items-start justify-center z-50 p-4 pt-[8vh]"
+        x-transition.duration.350ms>
+
+        <div class="absolute inset-0 bg-slate-300 opacity-75 touch-none" @click="showRecipes = false"></div>
+
+        <div class="bg-amber-50 z-50 rounded-lg shadow-xl w-full max-w-lg max-h-[84vh] overflow-y-auto overscroll-contain relative">
+            <div class="p-4 text-kip-drk-goldenrod">
+                <h2 id="recipes-title" class="text-xl font-bold mb-3">Item Recipes</h2>
+                <div data-engine-view="/api/recipes" class="min-h-48"></div>
+                <p class="text-sm">
+                    Tick one item to see what it does alone, or two or three to see what they craft. These are
+                    all the recipes for the items in the founder's double deck. For what we plan for recipes, see
+                    <a href="/plans_and_ideas#recipes" class="underline">Plans and Ideas</a>.
+                </p>
+            </div>
+
+            <button @click="showRecipes = false"
+              class="w-full bg-slate-400 hover:bg-slate-500 text-amber-50 font-bold py-2 px-4 rounded-b text-sm">
+              Close
+            </button>
+        </div>
+    </div>
+</div>
+
+  
+    
+    
+  
+  
+  
+  
+  
+  
+  
+  </div>
+
+  
+
+  
+</div>
+
+    <h1 class="text-3xl font-bold my-4">Player Data</h1>
+    <p class="max-w-prose">
+      Your game progress is kept on this device and nowhere else: the damage
+      on your cards, your timers, your affinity, and each card's loyalty.
+      From here you can carry it to another device, or keep a copy of it.
+    </p>
+
+    <h2 class="text-2xl font-bold mt-8 mb-2">Sync a device</h2>
+    <p class="max-w-prose mb-2">
+      Carry a game on from one device to another. The device you start on
+      shows a code, and the other device scans it. The game in progress on
+      the other device is replaced. Your record is merged: each card's
+      loyalty is added together, so nothing either device knows is lost.
+      If you are in a room with another player, your place in it goes with
+      the game, and the other device carries on there.
+    </p>
+    <p class="max-w-prose mb-4 text-sm">
+      The two devices talk through our relay, which cannot read what they
+      say: it is encrypted with a key that only the code carries.
+    </p>
+    <div class="group w-full max-w-sm">
+      <div data-engine-view="/api/player/sync?link={hash}" class="min-h-24"></div>
+      <!-- Shown while the section is as it opens (the engine marks that). -->
+      <button type="button"
+              class="hidden group-has-[[data-sync-idle]]:block w-full mt-2 bg-slate-500 hover:bg-slate-600 active:bg-slate-700 text-amber-50 font-bold py-2 px-4 rounded text-sm"
+              onclick="window.kipukasLoadQR().then(function() { kipukasViews.send('/api/qr/status', 'action=toggle'); })">
+        Or scan the code it shows
+      </button>
+    </div>
+
+    <h2 class="text-2xl font-bold mt-10 mb-2">Backup</h2>
+    <p class="max-w-prose mb-4">
+      A backup is a file, locked with a passphrase you choose. Keep one
+      before you clear this browser's data, or to move to a device you
+      cannot have beside this one.
+    </p>
+    <div class="w-full max-w-sm">
+      <div data-engine-view="/api/player/backup" class="min-h-24"></div>
+    </div>
+
+    <div data-engine-view="/api/player/history?show={hash}"></div>
+  </div>
+</div>
+</main>
+  </body>
+</html>
